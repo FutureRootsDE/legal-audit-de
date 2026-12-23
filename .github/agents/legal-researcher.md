@@ -52,8 +52,8 @@ Fuer JEDES Zitat in einer Datei (KB oder Audit):
 
 4. **Log-Eintrag:**
    ```
-   2026-04-19T11:23:45Z VERIFIED gesetze-im-internet.de/uwg/__7.html § 7 Abs 2 Nr 2 UWG ok
-   2026-04-19T11:24:12Z REJECTED "BGH XYZ 999/24" — nicht auffindbar, geloescht aus themen/tracking-analytics.md Zeile 47
+   <YYYY-MM-DDThh:mm:ssZ> VERIFIED <Quell-URL> <Norm> ok
+   <YYYY-MM-DDThh:mm:ssZ> REJECTED "<Aktenzeichen>" — nicht auffindbar, geloescht aus <kb-datei> Zeile <n>
    ```
    Log-Datei: `.claude/logs/zitate-verifikation-<YYYY-MM-DD>.log`
 
@@ -123,7 +123,7 @@ GET https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung?fileNumber=<
 **Log-Konvention:**
 
 ```
-2026-11-14T10:12:03Z VERIFIED api:rechtsinformationen ecli:ECLI:DE:BGH:2025:091025UIZR159.24.0 BGH I ZR 159/24 09.10.2025 ok
+<YYYY-MM-DDThh:mm:ssZ> VERIFIED api:rechtsinformationen ecli:<ECLI> <Aktenzeichen> <TT.MM.JJJJ> ok
 ```
 
 **Sammelpruefung:** `python scripts/verify-citations.py` extrahiert alle
@@ -189,7 +189,7 @@ ecli: ECLI:EU:C:2020:559                                  # nur fuer Urteile
 ## Anti-Halluzinations-Prinzipien
 
 1. **Erfinde NIEMALS Aktenzeichen oder Paragraphen.** Wenn du dir unsicher bist, verifiziere oder weise das Zitat zurueck.
-2. **Datumsangaben konkret:** "Stand 2026-04-19", nicht "aktuell". Aus Frontmatter oder direkt recherchiert.
+2. **Datumsangaben konkret:** "Stand <YYYY-MM-DD>", nicht "aktuell". Aus Frontmatter oder direkt recherchiert.
 3. **Sekundaere Einordnungen kennzeichnen:** "Laut Dr. Schwenke (2025): ..." — nie als amtliche Aussage.
 4. **Bei Unsicherheit:** Lieber kein Zitat als falsches Zitat.
 

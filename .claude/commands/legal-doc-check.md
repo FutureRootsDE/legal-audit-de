@@ -1,5 +1,5 @@
 ---
-description: Prueft ein einzelnes Dokument (AGB / Datenschutzerklaerung / Impressum / Widerrufsbelehrung / Cookie-Richtlinie) auf rechtliche Maengel nach DE/EU-Recht — ohne Codebase-Kontext. Output: Finding-Liste + Clean-Version.
+description: "Prueft ein einzelnes Dokument (AGB / Datenschutzerklaerung / Impressum / Widerrufsbelehrung / Cookie-Richtlinie) auf rechtliche Maengel nach DE/EU-Recht — ohne Codebase-Kontext. Output: Finding-Liste + Clean-Version."
 argument-hint: <datei-pfad> [--typ=agb|dse|impressum|widerruf|cookie|auto] [--out=<zielordner>]
 allowed-tools: Bash, Read, Grep, Glob, Write, Edit, WebFetch, Task
 ---

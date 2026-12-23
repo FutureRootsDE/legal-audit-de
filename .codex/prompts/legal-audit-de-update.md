@@ -116,7 +116,7 @@ Wichtige Änderungen:
   (nur Änderungen aufführen, die der Lauf tatsächlich gefunden und belegt hat)
 
 Nächste Schritte:
-  1. Review der 5 alten Dateien: `/legal-kb <slug>` + manuelle Verifikation
+  1. Review der <n> alten Dateien: `/legal-kb <slug>` + manuelle Verifikation
   2. Pending-Stellen auflösen: `/legal-update --fix-pending`
   3. Nach wesentlichen Rechts-Änderungen: bestehende Audits mit `/legal-audit <pfad> --compare` neu prüfen
 ```
