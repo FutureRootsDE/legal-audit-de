@@ -42,8 +42,8 @@ Fuer JEDES Zitat in einer Datei (KB oder Audit):
    - Pruefe: enthaelt der Abruf den zitierten Wortlaut?
    - Wenn nicht: Zitat loeschen oder korrigieren, Log-Eintrag
 
-2. **Aktenzeichen** (z.B. "BGH VI ZR 225/24"):
-   - WebSearch: `"VI ZR 225/24" site:rechtsprechung-im-internet.de`
+2. **Aktenzeichen** (Format: `<Gericht> <Senat> <Registerzeichen> <Nr>/<Jahr>`):
+   - WebSearch: `"<Aktenzeichen>" site:rechtsprechung-im-internet.de`
    - Oder WebFetch auf direkter Entscheidungs-URL
    - Pruefe: Gericht, Datum, Leitsatz stimmen ueberein?
    - Wenn nicht verifizierbar: Zitat loeschen, Log-Eintrag
@@ -149,12 +149,12 @@ Struktur jeder KB-Datei (zwingend einhalten):
 
 ```markdown
 ---
-aktualisiert: 2026-04-19
+aktualisiert: <YYYY-MM-DD, heute>
 quelle-primaer: https://eur-lex.europa.eu/...
 quellen-sekundaer:
   - https://datenschutzkonferenz-online.de/...
   - https://dr-schwenke.de/...
-verifiziert-am: 2026-04-19
+verifiziert-am: <YYYY-MM-DD, Tag der Pruefung gegen die Primaerquelle>
 geltungsbereich: [DE, EU]
 # Optionale stabile Identifier — bevorzugt eintragen, wenn der MCP-Server
 # `rechtsinformationen` sie liefert oder du sie manuell aus eur-lex.europa.eu
@@ -165,7 +165,7 @@ ecli: ECLI:EU:C:2020:559                                  # nur fuer Urteile
 
 > **Haftungsausschluss — Keine Rechtsberatung**
 > <Block aus templates/disclaimer-block.md>
-> **Stand:** 2026-04-19
+> **Stand:** <YYYY-MM-DD>
 
 # <Gesetz / Thema / Urteil>
 

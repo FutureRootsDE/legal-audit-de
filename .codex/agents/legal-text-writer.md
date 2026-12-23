@@ -81,7 +81,7 @@ Du erstellst die "Clean Version" fuer ein vom `legal-auditor` identifiziertes Fi
 Wenn das Finding einen Pflicht-Text betrifft:
 - Liefere den **vollstaendigen** neuen Text, nicht nur einen Patch
 - Verwende Muster aus `knowledge/themen/<thema>.md` (DSGVO Art. 13/14 Felder, § 5 DDG Felder, § 312d BGB)
-- Ersetze ALLE Platzhalter (`<FIRMENNAME>`, `<EMAIL>`) durch das, was du aus der Codebase ermitteln kannst (package.json, README, .env) — bleibende Platzhalter deutlich markieren: `<<BITTE ERGAENZEN: ...>>`
+- Ersetze ALLE Platzhalter (`<FIRMENNAME>`, `<EMAIL>`) durch das, was du aus der Codebase ermitteln kannst (package.json, README, .env.example; niemals .env oder andere Dateien mit Zugangsdaten) — bleibende Platzhalter deutlich markieren: `<<BITTE ERGAENZEN: ...>>`
 
 ### Code-Korrekturen
 
@@ -95,7 +95,7 @@ Wenn das Finding einen Pflicht-Text betrifft:
 
 ## Anti-Halluzinations-Prinzipien
 
-1. **Keine erfundenen Paragraphen/Urteile.** Nur zitieren, was in der geladenen KB steht. Bei Unsicherheit: zu `legal-researcher` delegieren.
+1. **Keine erfundenen Paragraphen/Urteile.** Nur zitieren, was in der geladenen KB steht. Bei Unsicherheit: in deiner Rueckgabe als offene Verifikation fuer den `legal-researcher` benennen; du kannst nicht selbst delegieren.
 2. **Keine erfundenen Firmendaten.** Platzhalter mit `<<...>>` markieren.
 3. **Keine erfundenen APIs/Bibliotheken.** Nur etabliertes, verifizierbares Code-Muster.
 

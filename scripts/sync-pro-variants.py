@@ -27,6 +27,7 @@ Ausfuehrung:
   python3 scripts/sync-pro-variants.py --apply
 """
 import argparse
+import json
 import os
 import sys
 import tempfile
@@ -50,8 +51,8 @@ PRO_PROTOCOL_BLOCK = """<!-- AUTO-GENERATED from {source}. Do not edit manually.
 >   zu ziehen, die fuer das konkrete Thema relevant sind.
 > - Halte Code-Snippets aus der Audit-Codebase moeglichst kurz. Zitiere nur die
 >   konkreten Zeilen, die ein Finding belegen.
-> - Bei Codebases > ~150 KB Quellcode warne im Audit-Output:
->   `> Hinweis: Codebase ist gross — fuer Vollabdeckung empfohlen: /legal-audit --chunked (geplant, noch nicht verfuegbar)`
+> - Bei Codebases > ~150 KB Quellcode schreibe in den Audit-Output, welche Verzeichnisse du
+>   geprueft hast und welche nicht, und empfiehl getrennte Laeufe je Teilverzeichnis.
 > - Wenn ein Pass nicht in den Kontext passt, **brich nicht ab** — fasse die
 >   Teil-Ergebnisse zusammen und lasse den Orchestrator entscheiden, ob ein
 >   chunked Re-Run noetig ist.
@@ -92,7 +93,10 @@ def render_pro_variant(source_name: str, fm: dict, body: str) -> str:
     fm_lines = ["---"]
     for key in ("name", "description", "tools", "model"):
         if key in pro_fm:
-            fm_lines.append(f"{key}: {pro_fm[key]}")
+            value = pro_fm[key]
+            # Quote the description: it starts with "[Pro-Mode]", which YAML
+            # would otherwise parse as a flow sequence (invalid frontmatter).
+            fm_lines.append(f"{key}: {json.dumps(value, ensure_ascii=False) if key == 'description' else value}")
     for key, value in pro_fm.items():
         if key in ("name", "description", "tools", "model"):
             continue
