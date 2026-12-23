@@ -68,12 +68,11 @@ Alternativer Output-Ordner. Default: `<cwd>/legal-audit-live/<hostname>-<timesta
 
 Hinweis: Die Werkzeugnamen unten gelten fuer die Plugin-Installation; bei direkter Einrichtung per `claude mcp add` heissen sie `mcp__chrome-devtools__<werkzeug>`.
 
-1. `mcp__plugin_chrome-devtools-mcp_chrome-devtools__new_page` — neuer, isolierter Browser-Kontext (keine Vor-Cookies).
-2. `mcp__plugin_chrome-devtools-mcp_chrome-devtools__navigate_page` → URL.
-3. `mcp__plugin_chrome-devtools-mcp_chrome-devtools__wait_for` auf `networkidle` (oder 3s Fallback).
-4. `take_screenshot` → `01-initial.png`.
-5. `list_network_requests` → als `01-pre-consent.json` speichern.
-6. `evaluate_script`:
+1. `mcp__plugin_chrome-devtools-mcp_chrome-devtools__new_page` mit `url` und `isolatedContext: "erstbesuch"`. Nur mit `isolatedContext` ist der Tab frei von Cookies und Speicher frueherer Paesse.
+2. Warten, bis die Seite geladen ist: `new_page` wartet selbst auf das Laden; bei nachladenden Seiten `wait_for` auf einen Text, der erst nach dem Laden erscheint.
+3. `take_screenshot` → `01-initial.png`.
+4. `list_network_requests` → als `01-pre-consent.json` speichern.
+5. `evaluate_script`:
    ```js
    ({
      cookies: document.cookie,
@@ -84,7 +83,7 @@ Hinweis: Die Werkzeugnamen unten gelten fuer die Plugin-Installation; bei direkt
        .filter(src => !src.includes(location.hostname))
    })
    ```
-7. **Analyse:** gab es Requests an bekannte Drittanbieter (siehe Liste unten) VOR Consent? → CRIT.
+6. **Analyse:** gab es Requests an bekannte Drittanbieter (siehe Liste unten) VOR Consent? → CRIT.
 
 ### Pass 2 — Banner-Analyse
 
@@ -114,7 +113,7 @@ Hinweis: Die Werkzeugnamen unten gelten fuer die Plugin-Installation; bei direkt
 ### Pass 3 — Reject-Pfad
 
 1. Falls Banner erkannt: `click` auf "Alle ablehnen"-Button (via uid).
-2. `wait_for networkidle`.
+2. Warten, bis die Seite nach dem Klick zur Ruhe gekommen ist (`wait_for` auf einen sichtbaren Text oder das Verschwinden des Banners im Snapshot).
 3. `take_screenshot` → `03-rejected.png`.
 4. `list_network_requests` nach Klick → `02-post-reject.json`.
 5. `evaluate_script` (wie Pass 1 fuer Cookies/Storage).
@@ -122,9 +121,9 @@ Hinweis: Die Werkzeugnamen unten gelten fuer die Plugin-Installation; bei direkt
 
 ### Pass 4 — Accept-Pfad
 
-1. `new_page` (frische Session).
+1. `new_page` mit `isolatedContext: "akzeptieren"` (frische Session ohne die Ablehnung aus Pass 3).
 2. Navigate + Banner → click "Alle akzeptieren".
-3. `wait_for networkidle` + Screenshot + Network-Log → `03-post-accept.json`.
+3. Warten wie in Pass 3, dann Screenshot + Network-Log → `03-post-accept.json`.
 4. Pruefung: nur erwartbare Tools geladen? Oder laufen Tools, die **nicht** in der Datenschutzerklaerung stehen?
 
 ### Pass 5 — Google-Fonts-Check
@@ -159,7 +158,7 @@ Spezial-Test, da haeufigster Abmahnpunkt (LG Muenchen I 3 O 17493/20):
 
 ### Pass 8 — Mobile-Emulation
 
-1. `emulate` → iPhone 14 Pro.
+1. `emulate` mit einem mobilen `viewport` (zum Beispiel `393x852x3,mobile,touch`) und passendem `userAgent`, in einem eigenen `isolatedContext`.
 2. Navigate neu. Screenshot.
 3. Pruefen: Banner touch-freundlich, "Ablehnen" noch sichtbar auf Mobile-Viewport?
 
@@ -261,4 +260,4 @@ Wenn vorher `/legal-audit <pfad>` gelaufen ist:
 
 ## Disclaimer-Injection
 
-`LiveAudit.md` beginnt mit Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook validiert das.
+`LiveAudit.md` beginnt mit Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft diesen Output-Pfad nicht (er deckt nur `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` ab): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.

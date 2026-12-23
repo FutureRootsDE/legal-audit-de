@@ -21,7 +21,7 @@
 | **Geprueft auf** | DSGVO · BDSG · TDDDG · UWG · PAngV · BGB/AGB · DDG · DSA · DMA · AI Act · BFSG · UrhG · MarkenG · NIS2 |
 | **NICHT geprueft** | Strafrecht, Arbeitsrecht, Steuerrecht (ausser Aufbewahrungsfristen § 257 HGB, § 147 AO, § 14b UStG), Gesellschaftsrecht, Nicht-EU-Rechtsordnungen |
 | **Gesamt-Severity** | CRIT: N · HIGH: N · MED: N · LOW: N |
-| **Audit-Engine** | legal-audit-de v1.0 / legal-auditor (haiku) + legal-researcher (sonnet) + legal-text-writer (sonnet) |
+| **Audit-Engine** | legal-audit-de v<Version aus .claude-plugin/plugin.json> / legal-auditor + legal-researcher + legal-text-writer (Modell: <tatsaechlich verwendetes Modell>) |
 | **Zitat-Verifikations-Log** | `.claude/logs/zitate-verifikation-<YYYY-MM-DD>.log` |
 
 ## Zusammenfassung
@@ -40,7 +40,7 @@
 
 ## Findings
 
-### Finding F-NNN: <pragnante 1-Zeilen-Beschreibung>
+## Finding F-NNN: <pragnante 1-Zeilen-Beschreibung>
 
 **Severity:** CRIT | HIGH | MED | LOW
 **Rechtsgebiet:** <Gesetz + Paragraph / Artikel>

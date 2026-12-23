@@ -150,7 +150,7 @@ am Ende dieser Datei). Default bleibt 1M.
 
 ## Disclaimer-Injection
 
-Jede Output-Datei (`DocCheck.md`, `clean.md`, `evidence.md`) beginnt mit dem Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook validiert das.
+Jede Output-Datei (`DocCheck.md`, `clean.md`, `evidence.md`) beginnt mit dem Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft den Default-Output-Ordner `legal-doc-check/` nicht (er deckt nur `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` ab): pruefe vor jedem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
 
 ## Output-Verifikation
 

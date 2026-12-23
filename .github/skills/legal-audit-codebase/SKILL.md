@@ -22,9 +22,9 @@ Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit eine
 ```
 1. Codebase-Typ klassifizieren (package.json / Dateistruktur)
 2. Passende Checkliste aus knowledge/checklisten/ laden
-3. Dispatch legal-auditor-Agent (haiku) — erstellt Finding-Liste
+3. Dispatch legal-auditor-Agent — erstellt Finding-Liste
 4. Pro Finding:
-   a. Dispatch legal-text-writer-Agent (sonnet) → docs/legal-audit/clean/F-NNN-*.md
+   a. Dispatch legal-text-writer-Agent → docs/legal-audit/clean/F-NNN-*.md
    b. Bei unklarer Rechtslage: Zwischenfrage an legal-researcher
 5. Zitat-Verifikation via legal-researcher (Tier-1-Primaerquellen)
 6. LegalAudit.md + SUMMARY.md zusammenstellen

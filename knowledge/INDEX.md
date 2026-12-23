@@ -74,7 +74,7 @@ Unter `anwaelte-tools/`:
 ## Bearbeitungs-Hinweise
 
 - Primaer-Befuellung erfolgt durch `legal-researcher`-Agent via `/legal-update`
-- Manuelle Eingriffe sind erlaubt, muessen aber `verifiziert-am:` im Frontmatter aktualisieren
+- Manuelle Eingriffe sind erlaubt und setzen `aktualisiert:` neu. `verifiziert-am:` aendert sich nur, wenn die Datei dabei gegen die Primaerquelle geprueft wurde
 - Sekundaerquellen (Schwenke, Haerting, e-recht24) NIE als Zitat-Grundlage, nur zur Einordnung
 
 ## Update-Historie (letzter `--all`-Run)

@@ -44,7 +44,7 @@ Gib konkrete Empfehlungen, wer und/oder welches Tool die KI-Analyse zu `$ARGUMEN
 1. Pre-Audit mit Selbst-Check-Tool
 2. Anwalts-Termin (2-4h fuer Review von LegalAudit.md + Clean-Versionen)
 3. Iteration bis Freigabe
-4. Dokumentation der Pruefung (fuer § 5 Abs. 2 BDSG Rechenschaftspflicht)
+4. Dokumentation der Pruefung (fuer die Rechenschaftspflicht nach Art. 5 Abs. 2 DSGVO)
 ```
 
 4. **Disclaimer:** Beende die Antwort mit dem Hinweis, dass Kanzlei-Empfehlungen keine Mandats-Vermittlung sind und konkrete Mandatsverhaeltnisse selbst zu schliessen sind.

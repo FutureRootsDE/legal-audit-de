@@ -1,6 +1,6 @@
 ---
 name: legal-update-sources
-description: Aktualisiert KB-Artikel gegen Primaerquellen. Nutze diese Skill wenn /legal-update aufgerufen wird ODER wenn die Verifikation eines KB-Artikels 90 Tage oder aelter ist und im aktuellen Arbeitskontext verwendet wird.
+description: Aktualisiert KB-Artikel gegen Primaerquellen. Nutze diese Skill wenn /legal-update aufgerufen wird ODER wenn die Verifikation eines im aktuellen Arbeitskontext verwendeten KB-Artikels 90 Tage oder aelter ist (dann zuerst nur den User warnen und /legal-update empfehlen).
 ---
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
@@ -14,11 +14,11 @@ Haelt die Rechts-KB aktuell gegen Primaerquellen.
 ## Trigger
 
 - Expliziter Aufruf: `/legal-update <slug>` oder `/legal-update --stale-only`
-- Hook-Trigger: wenn UserPromptSubmit-Hook eine KB-Datei laedt, deren `verifiziert-am:` (ersatzweise `aktualisiert:`) 90 Tage oder aelter ist, warnt Claude den User: "KB-Datei X ist 120 Tage alt — empfehle `/legal-update X`".
+- Stale-Hinweis: wenn eine verwendete KB-Datei ein `verifiziert-am:` (ersatzweise `aktualisiert:`) hat, das 90 Tage oder aelter ist, warnt Claude den User mit dem tatsaechlichen Alter und empfiehlt `/legal-update <slug>`. Der Hook prueft das Alter nicht — lies es aus dem Frontmatter. Das Update selbst startet erst auf Wunsch des Users.
 
 ## Delegation
 
-Die Recherche- und Verifikations-Arbeit uebernimmt der `legal-researcher`-Agent (sonnet). Diese Skill ist der Orchestrator:
+Die Recherche- und Verifikations-Arbeit uebernimmt der `legal-researcher`-Agent. Diese Skill ist der Orchestrator:
 
 ```
 1. Ermittle Zieldatei(en) aus Argument oder --stale-only-Scan

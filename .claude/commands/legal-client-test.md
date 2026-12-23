@@ -140,7 +140,7 @@ Je geplanter ID **genau ein** Ergebnis in `results`, keine Zeile doppelt, keine 
 **Status nach Beobachtung:**
 - `pass`: im geprüften Umfang nichts beobachtet. Pflichtfeld `one_liner`. Keine `severity`.
 - `notice`: Hinweis, Verbesserung oder Beobachtung aus einem Test mit `basis: legal_judgment`. Severity `MED` oder `LOW`.
-- `defect`: nur bei `basis: measurable` und einer technisch messbaren Tatsache. Severity `CRIT`, `HIGH` oder `MED` nach der Severity-Matrix in `CLAUDE.md`. Bei `basis: legal_judgment` und bei Katalogfeld `max_status: "notice"` ist `defect` ein Eingabefehler; dann höchstens `notice`.
+- `defect`: nur bei `basis: measurable` und einer technisch messbaren Tatsache. Severity `CRIT`, `HIGH` oder `MED` nach der Severity-Matrix in `${CLAUDE_PLUGIN_ROOT}/CLAUDE.md` (Abschnitt „Severity-Matrix“). Bei `basis: legal_judgment` und bei Katalogfeld `max_status: "notice"` ist `defect` ein Eingabefehler; dann höchstens `notice`.
 - `none`: nur mit `reason_kind: "not_checkable"` und `reason`. Keine Severity.
 - Herabstufungen (Pflicht gilt erst später, Anwendbarkeit ungeklärt, Barrierefreiheit ohne BFSG-Pflicht) nimmt allein das Skript vor. Du trägst den beobachteten Status ein und setzt nie `severity_original`.
 

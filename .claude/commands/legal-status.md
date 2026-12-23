@@ -22,47 +22,10 @@ Diagnose des gesamten Workspace-Zustands. Nutze diesen Command:
 
 3. **Bei `--json`:** Nur JSON-Output (fuer Weiterverarbeitung in Skripten).
 
-## Output-Struktur
+## Ausgabe
 
-```
-=== legal-audit-de Status ===
-
-Knowledge Base:
-  Gesamt: 58 Dateien
-  Kategorien: 14 Gesetze, 20 Themen, 6 Urteile, 4 Behoerden, 6 Checklisten, 7 Anwaelte-Tools, 1 INDEX
-  Aktualitaet:
-    (Alter der Verifikation: verifiziert-am, ersatzweise aktualisiert)
-    - Aktuell (< 90 Tage): 57 Dateien
-    - Stale (90 bis 180 Tage): 0 Dateien
-    - Sehr Stale (> 180 Tage): 0 Dateien
-    - Teilverifiziert: 1 Datei (teilverifiziert-am, zaehlt nie als frisch)
-    - Ohne Frontmatter: 0 Dateien
-
-Platzhalter (zu recherchieren):
-  VERIFIKATION AUSSTEHEND: 18
-  UNVERIFIZIERT: 12
-  Betroffene Dateien: 11
-  WARNUNG (nur bei Treffern): abweichende Platzhalter-Formen, z.B. Zusatztext, einfaches ">" oder ueber zwei Zeilen
-  Empfehlung: /legal-update --fix-pending
-
-Audit-Historie:
-  Gesamt: N Audits
-  Letztes Audit: <projekt> am <datum> (<severity-counts>)
-
-Hook-Status:
-  SessionStart: OK (INDEX.md laedt ~1076 Tokens)
-  UserPromptSubmit: OK (22 Trigger-Patterns aktiv)
-  PostToolUse: OK
-
-Pro-Mode:
-  Status:           deaktiviert | AKTIV
-  Marker:           ${CLAUDE_PLUGIN_DATA}/pro-mode.json  (wenn aktiv)
-  Agent-Varianten:  3/3 (OK)
-
-Empfohlene Aktionen:
-  - /legal-update --fix-pending  (30 Platzhalter aufloesen)
-  - /legal-update --stale-only   (0 stale Dateien — aktuell nicht noetig)
-```
+Gib die Ausgabe des Skripts unveraendert wieder. Sie enthaelt die Abschnitte Knowledge Base,
+Platzhalter, Audit-Historie, Hook-Status, Pro-Mode und Empfohlene Aktionen.
 
 ## Follow-up
 
