@@ -113,7 +113,7 @@ Ziel: **Kontextfenster schlank halten, Rechtswissen trotzdem parat.**
 
 - **SessionStart-Hook** (`session_start.py`) lädt nur `knowledge/INDEX.md` (Inhaltsverzeichnis, ~1.000 Tokens).
 - **UserPromptSubmit-Hook** (`prompt_submit.py`) liest den User-Prompt, matcht gegen Regex-Patterns in `.claude/hooks/triggers.json` und lädt bis zu 3 passende KB-Chunks als `additionalContext`.
-- **PostToolUse-Hook** (`post_write.py`, nach `Write`/`Edit`) validiert, dass jede in `docs/legal-audit/**` oder `knowledge/**` geschriebene Datei den Disclaimer-Block enthält; warnt bei fehlendem Disclaimer oder doppelten Finding-IDs.
+- **PostToolUse-Hook** (`post_write.py`, nach `Write`/`Edit`) prüft `.md`-Dateien unter `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/`: fehlt der Disclaimer-Block in den ersten 40 Zeilen, gibt er eine nicht blockierende Warnung auf stderr aus; doppelte Finding-IDs in `LegalAudit.md` blockieren (Exit 2). Andere Output-Pfade (`legal-audit-live/`, `legal-doc-check/`) prüft er nicht.
 
 Schlagwort-Beispiele: `cookie|consent` → `themen/cookie-consent.md`, `drittland|schrems` → `themen/drittland-transfer.md` + `urteile/eugh-schrems-ii.md`, `ai.act|ki.vo` → `themen/ki-transparenz.md` + `gesetze/ai-act.md`.
 

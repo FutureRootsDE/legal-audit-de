@@ -1,6 +1,6 @@
 ---
 name: legal-auditor-pro
-description: [Pro-Mode] Rechts-Audit-Spezialist. Scannt gegebene Codebases systematisch auf rechtliche Probleme (DE/EU-Scope), klassifiziert Findings nach Severity-Matrix (CRIT/HIGH/MED/LOW). Nutze PROAKTIV wenn /legal-audit aufgerufen wird.
+description: "[Pro-Mode] Rechts-Audit-Spezialist. Scannt gegebene Codebases systematisch auf rechtliche Probleme (DE/EU-Scope), klassifiziert Findings nach Severity-Matrix (CRIT/HIGH/MED/LOW). Nutze PROAKTIV wenn /legal-audit aufgerufen wird."
 tools: file.read, search.grep, file.glob, shell.exec, spawn_agent
 model: claude-opus-4-7
 model_note: Original Claude-Modell; Codex-User waehlt aequivalentes Modell
@@ -23,8 +23,8 @@ model_note: Original Claude-Modell; Codex-User waehlt aequivalentes Modell
 >   zu ziehen, die fuer das konkrete Thema relevant sind.
 > - Halte Code-Snippets aus der Audit-Codebase moeglichst kurz. Zitiere nur die
 >   konkreten Zeilen, die ein Finding belegen.
-> - Bei Codebases > ~150 KB Quellcode warne im Audit-Output:
->   `> Hinweis: Codebase ist gross — fuer Vollabdeckung empfohlen: /legal-audit --chunked (geplant, noch nicht verfuegbar)`
+> - Bei Codebases > ~150 KB Quellcode schreibe in den Audit-Output, welche Verzeichnisse du
+>   geprueft hast und welche nicht, und empfiehl getrennte Laeufe je Teilverzeichnis.
 > - Wenn ein Pass nicht in den Kontext passt, **brich nicht ab** — fasse die
 >   Teil-Ergebnisse zusammen und lasse den Orchestrator entscheiden, ob ein
 >   chunked Re-Run noetig ist.

@@ -1,5 +1,5 @@
 ---
-description: Prueft ein einzelnes Dokument (AGB / Datenschutzerklaerung / Impressum / Widerrufsbelehrung / Cookie-Richtlinie) auf rechtliche Maengel nach DE/EU-Recht — ohne Codebase-Kontext. Output: Finding-Liste + Clean-Version.
+description: "Prueft ein einzelnes Dokument (AGB / Datenschutzerklaerung / Impressum / Widerrufsbelehrung / Cookie-Richtlinie) auf rechtliche Maengel nach DE/EU-Recht — ohne Codebase-Kontext. Output: Finding-Liste + Clean-Version."
 argument-hint: <datei-pfad> [--typ=agb|dse|impressum|widerruf|cookie|auto] [--out=<zielordner>]
 allowed-tools: shell.exec, file.read, search.grep, file.glob, file.write, file.edit, http.get, spawn_agent
 ---
@@ -150,7 +150,7 @@ am Ende dieser Datei). Default bleibt 1M.
 
 ## Disclaimer-Injection
 
-Jede Output-Datei (`DocCheck.md`, `clean.md`, `evidence.md`) beginnt mit dem Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook validiert das.
+Jede Output-Datei (`DocCheck.md`, `clean.md`, `evidence.md`) beginnt mit dem Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft den Default-Output-Ordner `legal-doc-check/` nicht (er deckt nur `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` ab): pruefe vor jedem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
 
 ## Output-Verifikation
 

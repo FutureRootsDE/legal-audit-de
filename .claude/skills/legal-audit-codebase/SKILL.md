@@ -18,9 +18,9 @@ Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit eine
 ```
 1. Codebase-Typ klassifizieren (package.json / Dateistruktur)
 2. Passende Checkliste aus knowledge/checklisten/ laden
-3. Dispatch legal-auditor-Agent (haiku) — erstellt Finding-Liste
+3. Dispatch legal-auditor-Agent — erstellt Finding-Liste
 4. Pro Finding:
-   a. Dispatch legal-text-writer-Agent (sonnet) → docs/legal-audit/clean/F-NNN-*.md
+   a. Dispatch legal-text-writer-Agent → docs/legal-audit/clean/F-NNN-*.md
    b. Bei unklarer Rechtslage: Zwischenfrage an legal-researcher
 5. Zitat-Verifikation via legal-researcher (Tier-1-Primaerquellen)
 6. LegalAudit.md + SUMMARY.md zusammenstellen
@@ -41,7 +41,7 @@ Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit eine
 
 ## Wichtige Regeln
 
-- **Disclaimer-Pflicht:** Jede Output-Datei beginnt mit dem Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook validiert das.
+- **Disclaimer-Pflicht:** Jede Output-Datei beginnt mit dem Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft nur Dateien unter `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` und warnt dort bei fehlendem Disclaimer nur (nicht blockierend): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
 - **Kein Halluzinieren:** Zitate, Aktenzeichen, Paragraphen werden vom `legal-researcher` verifiziert. Im Zweifel Zitat weglassen.
 - **Scope-Grenze:** Strafrecht, Arbeitsrecht, Steuerrecht, nicht-EU-Jurisdiktionen werden im Audit-Report explizit als "nicht geprueft" ausgewiesen — nie implizit mit abfrtigen.
 - **Severity im Zweifel nach oben:** Lieber CRIT als HIGH, der User kann runtergraden. Grund: Abmahnkosten sind asymmetrisch.

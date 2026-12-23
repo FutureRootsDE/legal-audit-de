@@ -62,5 +62,5 @@ anderer) den User informieren und `enable` oder `disable` zum Resynchronisieren 
   fuer `${CLAUDE_PLUGIN_DATA}`).
 - Die `-pro`-Varianten der Agents werden via `scripts/sync-pro-variants.py` aus den
   1M-Varianten generiert. CI prueft die Konsistenz im `validate.yml`.
-- Wer eine grosse Codebase auditieren will und auf Standard-Kontext laeuft, sollte zusaetzlich
-  `--chunked` an `/legal-audit` haengen (geplant, noch nicht verfuegbar).
+- Wer eine grosse Codebase auf Standard-Kontext auditieren will, startet `/legal-audit` je
+  Teilverzeichnis.

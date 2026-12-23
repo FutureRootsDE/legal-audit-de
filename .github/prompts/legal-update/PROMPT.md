@@ -62,8 +62,8 @@ Scant die KB nach `<<VERIFIKATION AUSSTEHEND>>`- und `<<UNVERIFIZIERT>>`-Platzha
 3. **Diff-Report erstellen:**
    ```
    AENDERUNGEN <slug>.md (Stand: <alt> → <neu>):
-   - § 7 UWG Absatz 3 Nr. 2 neu (Opt-In-Verschaerfung)
-   - Neues Urteil: BGH VI ZR 225/24 vom 12.03.2026
+   - <Norm>: <was sich geaendert hat> (<Tier-1-URL>)
+   - Neues Urteil: <Gericht> <Az.> vom <Datum> (<Tier-1-URL>)
    - ...
    ```
 
@@ -78,7 +78,7 @@ Scant die KB nach `<<VERIFIKATION AUSSTEHEND>>`- und `<<UNVERIFIZIERT>>`-Platzha
 
 6. **Log-Eintrag** in `.claude/logs/kb-updates.log`:
    ```
-   2026-04-19T10:30:00Z update tdddg: § 24 Abs. 2 neu, 2 Urteile ergaenzt
+   <ISO-Zeitstempel> update <slug>: <Aenderungen in Kurzform>
    ```
 
 ## Zitat-Verifikation
@@ -92,4 +92,4 @@ Alle in der geupdateten Datei zitierten Paragraphen / Aktenzeichen muessen vom `
 | `legal-researcher`  | `legal-researcher-pro`  |
 
 Pro-Mode aktivieren: `python3 scripts/legal-audit-pro-mode.py enable`. Bei sehr
-grosser Platzhalter-Liste empfehle dem User chunked Ausfuehrung (geplant, noch nicht verfuegbar).
+grosser Platzhalter-Liste arbeite sie in mehreren Dispatches je Datei ab.

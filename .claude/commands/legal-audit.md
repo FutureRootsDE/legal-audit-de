@@ -60,7 +60,7 @@ Marker-Liste am Ende dieser Datei). Der Default bleibt die 1M-Variante.
 
 6. **SUMMARY.md erzeugen:** Management-Zusammenfassung mit Top-5-CRIT/HIGH, Gesamt-Severity-Count und empfohlenen Sofortmassnahmen.
 
-7. **Disclaimer-Injection:** Jede Output-Datei wird vom `legal-text-writer` mit dem Disclaimer-Block aus `templates/disclaimer-block.md` eingeleitet. Der `PostToolUse`-Hook validiert das.
+7. **Disclaimer-Injection:** Jede Output-Datei wird vom `legal-text-writer` mit dem Disclaimer-Block aus `templates/disclaimer-block.md` eingeleitet. Der `PostToolUse`-Hook warnt bei fehlendem Disclaimer nur (nicht blockierend); pruefe vor dem Schreiben selbst.
 
 ## Codebase-Typ-Erkennung
 

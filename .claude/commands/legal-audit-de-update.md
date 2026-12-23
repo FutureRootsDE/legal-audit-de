@@ -63,7 +63,7 @@ Dieser eingebaute Command refreshed das Marketplace-Clone lokal. Nach dem Refres
 
 reinstalliert das Plugin in die aktuelle Version (Claude Code erkennt die Version aus `plugin.json` und ersetzt den Cache nur bei Änderung).
 
-**Alternative** falls das Plugin direkt über einen Git-Clone installiert wurde: manuelles `git pull` im Plugin-Verzeichnis. Siehe `CLAUDE.md` im Plugin-Root für den Pfad.
+**Alternative** falls das Plugin direkt über einen Git-Clone installiert wurde: manuelles `git pull` im Verzeichnis des Clones.
 
 ### Schritt 3 — KB-Update (falls nicht `--plugin-only`)
 
@@ -102,18 +102,17 @@ Diff-Report ausgeben:
 ```
 === legal-audit-de Update Report ===
 Datum:        <YYYY-MM-DD HH:MM>
-Plugin:       v1.0.0 → v1.0.1  (oder: bereits aktuell)
-KB:           65 Dateien geprüft
-              7 aktualisiert, 1 neue VERIFIKATION-AUSSTEHEND-Stelle
-              5 Dateien älter als 180 Tage — empfohlen: manuelle Review
+Plugin:       <alt> → <neu>  (oder: bereits aktuell)
+KB:           <n> Dateien geprüft
+              <n> aktualisiert, <n> neue VERIFIKATION-AUSSTEHEND-Stellen
+              <n> Dateien älter als 180 Tage — empfohlen: manuelle Review
 
 Wichtige Änderungen:
-  • [HIGH] BGH-Urteil I ZR 186/17 hat Follow-Up vom 2026-03-15 — themen/email-marketing.md aktualisiert
-  • [MED] Mistral AI DPA-URL geändert — themen/tool-katalog.md aktualisiert
-  • [LOW] Neue DSK-Orientierungshilfe zu KI-Chatbots (2026-02-10) — zu integrieren (siehe pending)
+  • [<Severity>] <verifizierte Änderung mit Quelle> — <kb-datei> aktualisiert
+  (nur Änderungen aufführen, die der Lauf tatsächlich gefunden und belegt hat)
 
 Nächste Schritte:
-  1. Review der 5 alten Dateien: `/legal-kb <slug>` + manuelle Verifikation
+  1. Review der <n> alten Dateien: `/legal-kb <slug>` + manuelle Verifikation
   2. Pending-Stellen auflösen: `/legal-update --fix-pending`
   3. Nach wesentlichen Rechts-Änderungen: bestehende Audits mit `/legal-audit <pfad> --compare` neu prüfen
 ```
