@@ -6,6 +6,20 @@ Alle nennenswerten Aenderungen am Plugin **legal-audit-de** werden in diesem Dok
 
 ---
 
+## [1.5.1] (2026-12-23)
+
+Patch-Release: Frontmatter der Agents und Befehle, Textkorrekturen.
+
+### Behoben
+
+- **Pro-Agents:** Das YAML-Frontmatter der `-pro`-Varianten war ungültig, weil die Beschreibung ungequotet mit `[Pro-Mode]` begann. Dadurch griff die Werkzeugbeschränkung (`tools`) dieser Agents nicht. `scripts/sync-pro-variants.py` schreibt die Beschreibung jetzt als gequoteten YAML-String; die Varianten und die Codex- und Copilot-Spiegel sind neu erzeugt.
+- **Befehle:** Alle Befehle haben gültiges YAML-Frontmatter; die Beschreibungen von `/legal-client-test` und `/legal-doc-check` sind gequotet.
+- **`/legal-verify`:** Die Rechenschaftspflicht wird auf Art. 5 Abs. 2 DSGVO gestützt statt auf § 5 Abs. 2 BDSG.
+- **Textkorrekturen in Befehlen, Skills, Agents und Berichtsvorlage:** keine festen Modell- und Versionsangaben mehr (die Vorlage nennt die Version aus `plugin.json`), kein Verweis auf das nicht vorhandene Flag `--chunked`, Verweise auf `CLAUDE.md` über `${CLAUDE_PLUGIN_ROOT}`, Hook-Beschreibung richtiggestellt (`post_write.py` prüft nur bestimmte Ordner und warnt bei fehlendem Disclaimer nur), `/legal-status` gibt die Skriptausgabe unverändert wieder.
+- **Neutrale Beispiele:** Beispiele mit echt wirkenden Aktenzeichen, Daten und Zahlen sind durch neutrale Platzhalter ersetzt.
+
+---
+
 ## [1.5.0] (2026-11-19)
 
 Minor-Release: neuer Befehl `/legal-client-test`.
