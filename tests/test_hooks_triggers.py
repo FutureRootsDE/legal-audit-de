@@ -34,6 +34,8 @@ POSITIVE = {
     "EDPB Guidelines": "behoerden/edsa-leitlinien.md",
     "Hinweise des BfDI": "behoerden/bfdi-leitfaeden.md",
     "Meldung an die Aufsichtsbehörde": "behoerden/landesbeauftragte-kontakte.md",
+    "Was fordert die DSGVO?": "gesetze/dsgvo.md",
+    "GDPR basics": "gesetze/dsgvo.md",
     "n8n Workflow auf DSGVO prüfen": "checklisten/audit-n8n.md",
 }
 NEGATIVE = [
@@ -53,7 +55,7 @@ def files_for(prompt: str) -> set[str]:
 
 class TriggerHygiene(unittest.TestCase):
     def test_limits(self):
-        self.assertEqual({"max_files": 4, "max_bytes": 64000}, CONFIG["limits"])
+        self.assertEqual({"max_files": 4, "max_chars": 9000}, CONFIG["limits"])
 
     def test_patterns_compile_and_match_no_empty_text(self):
         for trigger in TRIGGERS:

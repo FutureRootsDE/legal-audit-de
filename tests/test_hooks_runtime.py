@@ -13,8 +13,16 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 HOOKS = REPO / ".claude" / "hooks"
+sys.path.insert(0, str(HOOKS))
+
+import _kb_text as kb_text  # noqa: E402
+import session_start  # noqa: E402
+
 CONTEXT_CAP = 10_000  # characters, documented by Claude Code
 PREVIEW = 2_000  # characters Claude still sees above the cap
+MANY_HITS = ("AGB, Impressum, Widerruf, Newsletter, Cookies, AVV, TOM, DSFA, VVT, DSGVO, BDSG, TDDDG, DSA, DMA, KUG, "
+             "Marke, NIS2, BFSG, Datenpanne, Drittland, Google Fonts, Social Media, Siegel, Planet49, DSK, EDPB, BfDI, "
+             "Pre-Launch, Kanzleien, Cookiebot, Tool-Katalog, Zitatrecht, Influencer, Preisangaben, GPSR prüfen")
 DISCLAIMER = "> **Haftungsausschluss: Keine Rechtsberatung**\n\n"
 
 
@@ -80,9 +88,15 @@ class ForeignProject(HookCase):
         self.assertIn("PRO-MODE AKTIV", context[:PREVIEW])
         self.assertLess(len(context), CONTEXT_CAP)
 
-    def test_prompt_loads_kb_content(self):
+    def test_prompt_shows_path_date_and_overview(self):
         context = self.prompt_context("Prüfe bitte das Impressum")
-        self.assertIn((REPO / "knowledge" / "themen" / "impressum.md").read_text(encoding="utf-8"), context)
+        path = REPO / "knowledge" / "themen" / "impressum.md"
+        text = path.read_text(encoding="utf-8")
+        overview = text.split("## Kurz-Ueberblick", 1)[1].split("\n## ", 1)[0].strip()
+        self.assertIn(overview[:200], context)
+        self.assertIn(f"Datei: `{path.as_posix()}`", context)
+        self.assertRegex(context, r"Stand: verifiziert-am \d{4}-\d\d-\d\d")
+        self.assertIn("nur Wegweiser", context[:PREVIEW])
 
     def test_project_files_are_ignored(self):
         (self.project / ".claude" / "hooks").mkdir(parents=True)
@@ -126,36 +140,66 @@ class Containment(HookCase):
 
 
 class Budget(HookCase):
-    def test_file_count_and_remaining_list(self):
+    def test_many_hits_stay_below_the_cap(self):
+        context = self.prompt_context(MANY_HITS)
+        self.assertLessEqual(len(context), 9_000)
+        paths = [Path(line.split("`")[1]) for line in context.splitlines() if line.startswith("Datei: ")]
+        self.assertEqual(4, len(paths))
+        for path in paths:
+            self.assertTrue(path.is_absolute() and path.is_file(), path)
+            self.assertIn(REPO / "knowledge", path.parents)
+        self.assertIn("Weitere Treffer ohne Auszug", context)
+
+    def test_further_matches_are_listed_without_content(self):
         names = [f"themen/f{i}.md" for i in range(6)]
         root = self.make_root({n: f"INHALT-{n}" for n in names}, names + names[:2])
         context = self.prompt_context("trigger", root)
         self.assertEqual(4, context.count("INHALT-"))
-        for name, slug in (("themen/f4.md", "f4"), ("themen/f5.md", "f5")):
-            self.assertIn(f"- {name}: `/legal-kb {slug}`", context[:PREVIEW])
+        self.assertIn("- themen/f4.md\n- themen/f5.md\n", context)
 
-    def test_byte_limit_loads_whole_files_only(self):
-        root = self.make_root({"a.md": "a" * 60, "b.md": "ü" * 30, "c.md": "c" * 40},
-                              ["a.md", "b.md", "c.md"], {"max_files": 4, "max_bytes": 100})
+    def test_long_list_is_bounded(self):
+        names = [f"themen/{'langer-name-' * 5}{i}.md" for i in range(200)]
+        root = self.make_root({n: "INHALT " * 2_000 for n in names}, names)
         context = self.prompt_context("trigger", root)
-        self.assertIn("a" * 60, context)
-        self.assertNotIn("üü", context)  # 30 characters, 60 bytes
-        self.assertIn("/legal-kb b", context)
-        self.assertIn("c" * 40, context)
+        self.assertLessEqual(len(context), 9_000)
+        self.assertRegex(context, r"- und \d+ weitere")
 
-    def test_first_file_always_loads(self):
-        root = self.make_root({"a.md": "a" * 500}, ["a.md"], {"max_bytes": 10})
-        self.assertIn("a" * 500, self.prompt_context("trigger", root))
+    def test_many_allowed_files_still_fit(self):
+        names = [f"f{i}.md" for i in range(100)]
+        root = self.make_root({n: "INHALT " * 2_000 for n in names}, names, {"max_files": 100, "max_chars": 2_000})
+        self.assertLessEqual(len(self.prompt_context("trigger", root)), 2_000)
+
+    def test_excerpts_are_cut_between_words_and_marked(self):
+        text = "## Kurz-Ueberblick\n\n" + "Wortgruppe " * 2_000 + "\n\n## Weiter\n\nDANACH\n"
+        root = self.make_root({"a.md": text, "b.md": text, "c.md": "KLEIN"}, ["a.md", "b.md", "c.md"])
+        context = self.prompt_context("trigger", root)
+        self.assertEqual(2, context.count(kb_text.CUT_NOTE))
+        self.assertNotRegex(context.replace("Wortgruppe", ""), r"\bWort")
+        self.assertNotIn("DANACH", context)
+        self.assertIn("KLEIN", context)
+        self.assertGreater(len(context), 8_500)
+        first, second = (part.count("Wortgruppe") for part in context.split("\nDatei: `")[1:3])
+        self.assertLessEqual(abs(first - second), 1)
+
+    def test_small_file_is_shown_completely(self):
+        text = "---\nverifiziert-am: 2026-01-02\n---\n\n## Kurz-Überblick\n\nKURZ\n\n## Details\n\nDETAIL\n"
+        root = self.make_root({"a.md": text}, ["a.md"])
+        self.assertIn(text.strip(), self.prompt_context("trigger", root))
 
     def test_invalid_limits_fall_back_to_defaults(self):
         names = [f"f{i}.md" for i in range(5)]
-        root = self.make_root({n: "INHALT" for n in names}, names, {"max_files": "viele", "max_bytes": -1})
-        self.assertEqual(4, self.prompt_context("trigger", root).count("INHALT"))
+        for limits in ({"max_files": "viele", "max_chars": -1}, {"max_files": 0, "max_chars": 64_000}):
+            root = self.make_root({n: "INHALT " * 3_000 for n in names}, names, limits)
+            context = self.prompt_context("trigger", root)
+            self.assertEqual(4, context.count("\nDatei: `"))
+            self.assertLessEqual(len(context), 9_000)
+            shutil.rmtree(root)
 
-    def test_paths_of_loaded_files_survive_the_preview(self):
-        context = self.prompt_context("AGB, Impressum, Widerruf, Newsletter und Cookies prüfen")
-        self.assertIn((REPO / "knowledge" / "themen" / "cookie-consent.md").as_posix(), context[:PREVIEW])
-        self.assertIn("/legal-kb", context[:PREVIEW])
+    def test_missing_file_is_reported(self):
+        root = self.make_root({"a.md": "INHALT"}, ["neu.md", "a.md"])
+        context = self.prompt_context("trigger", root)
+        self.assertIn("`/legal-update neu`", context)
+        self.assertIn("INHALT", context)
 
     def test_only_the_start_of_the_prompt_is_matched(self):
         root = self.make_root({"a.md": "INHALT"}, ["a.md"])
@@ -163,6 +207,48 @@ class Budget(HookCase):
         late = self.run_hook("prompt_submit.py", {"prompt": "x" * 20_000 + "trigger"}, **env)
         self.assertEqual(b"", late.stdout)
         self.assertIn("INHALT", self.prompt_context("x" * 19_000 + "trigger", root))
+
+
+class Excerpt(unittest.TestCase):
+    def test_every_kb_file_has_an_excerpt_from_its_overview(self):
+        for path in (REPO / "knowledge").rglob("*.md"):
+            if path.name == "INDEX.md":
+                continue
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(path.name):
+                self.assertIsNotNone(kb_text.OVERVIEW_HEADING.search(text))
+                self.assertGreater(len(kb_text.excerpt(text)), 40)
+                self.assertNotIn("Haftungsausschluss", kb_text.excerpt(text))
+                self.assertIn("verifiziert-am", kb_text.checked_on(text))
+
+    def test_fallback_is_the_first_paragraph_after_the_disclaimer(self):
+        text = "---\na: b\n---\n\n> **Haftungsausschluss**\n>\n> Text\n\n# Titel\n\nErster Absatz.\n\nZweiter.\n"
+        self.assertEqual("Erster Absatz.", kb_text.excerpt(text))
+        self.assertEqual("", kb_text.excerpt("# Nur Titel\n"))
+
+    def test_shorten_never_exceeds_the_limit(self):
+        for limit in range(0, 80):
+            for text in ("ein paar kurze Worte " * 10, "x" * 200):
+                self.assertLessEqual(len(kb_text.shorten(text, limit)), limit)
+
+
+class IndexSize(unittest.TestCase):
+    PATH = REPO / "knowledge" / "INDEX.md"
+
+    def test_grown_index_drops_the_history_first(self):
+        index = "# Index\n\n## Dateien\n\nWICHTIG\n\n## Bearbeitungs-Hinweise\n\nREGEL\n\n## Update-Historie (x)\n\n" + "alt " * 900
+        result = session_start.fit_index(index, 2_000, self.PATH)
+        self.assertLessEqual(len(result), 2_000)
+        self.assertIn("WICHTIG", result)
+        self.assertIn("REGEL", result)
+        self.assertNotIn("alt alt", result)
+        self.assertIn(self.PATH.as_posix(), result)
+
+    def test_huge_index_is_cut_with_a_pointer(self):
+        result = session_start.fit_index("## Dateien\n\n" + "eintrag " * 5_000, 3_000, self.PATH)
+        self.assertLessEqual(len(result), 3_000)
+        self.assertIn(kb_text.CUT_NOTE.strip(), result)
+        self.assertTrue(result.endswith(f"`{self.PATH.as_posix()}`"))
 
 
 class Dedup(HookCase):

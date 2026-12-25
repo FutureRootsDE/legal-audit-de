@@ -7,8 +7,9 @@ Output:  JSON auf stdout mit hookSpecificOutput.additionalContext
 Verhalten:
   - Liest triggers.json und knowledge/ ausschliesslich aus dem Plugin, nie aus dem Nutzerprojekt
   - Matcht jeden Regex gegen den Anfang des Prompts (MAX_PROMPT_CHARS)
-  - Laedt ganze KB-Dateien in Trigger-Reihenfolge bis zum Budget (limits in triggers.json)
-  - Nennt den Rest als Liste mit Hinweis auf /legal-kb
+  - Gibt je Treffer Pfad, Pruefstand und einen Auszug aus, in Trigger-Reihenfolge
+  - Haelt limits.max_files und limits.max_chars aus triggers.json ein (gesamte Ausgabe)
+  - Nennt weitere Treffer nur als Pfadliste
   - Bei keinem Match: exit 0 ohne Ausgabe
 """
 from __future__ import annotations
@@ -17,15 +18,19 @@ import hashlib
 import json
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # keep the plugin directory clean
 
 import _hook_common as common  # noqa: E402
+import _kb_text as kb_text  # noqa: E402
 
 MAX_PROMPT_CHARS = 20_000
 DEFAULT_MAX_FILES = 4
-DEFAULT_MAX_BYTES = 64_000
+DEFAULT_MAX_CHARS = 9_000
+MIN_MAX_CHARS = 2_000  # below this the frame text alone would not fit
+MIN_EXCERPT_CHARS = 200
 
 
 def load_config(path: Path) -> dict:
@@ -38,17 +43,22 @@ def load_config(path: Path) -> dict:
 
 
 def read_limits(config: dict) -> tuple[int, int]:
+    """Return (max_files, max_chars)."""
     limits = config.get("limits")
     limits = limits if isinstance(limits, dict) else {}
 
-    def positive(name: str, default: int) -> int:
+    def checked(name: str, default: int, low: int, high: int | None = None) -> int:
         value = limits.get(name, default)
-        if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+        valid = isinstance(value, int) and not isinstance(value, bool) and value >= low
+        if valid and (high is None or value <= high):
             return value
         common.warn(f"limits.{name} ungueltig, nutze {default}")
         return default
 
-    return positive("max_files", DEFAULT_MAX_FILES), positive("max_bytes", DEFAULT_MAX_BYTES)
+    return (
+        checked("max_files", DEFAULT_MAX_FILES, 1),
+        checked("max_chars", DEFAULT_MAX_CHARS, MIN_MAX_CHARS, kb_text.CONTEXT_CAP_CHARS),
+    )
 
 
 def match_files(config: dict, prompt: str) -> list[str]:
@@ -82,57 +92,86 @@ def resolve_kb_file(kb_dir: Path, rel: object) -> Path | None:
     return target
 
 
-def select_files(kb_dir: Path, matched: list[str], limits: tuple[int, int]):
-    """Return (loaded, skipped, missing); the first readable file is always loaded."""
-    max_files, max_bytes = limits
-    loaded: list[tuple[str, Path, str]] = []
-    skipped: list[str] = []
-    missing: list[str] = []
-    used = 0
-    for rel in matched:
-        path = resolve_kb_file(kb_dir, rel)
-        if path is None:
-            common.warn(f"Pfad ausserhalb der Knowledge Base abgewiesen: {rel!r}")
-            continue
-        try:
-            raw = path.read_bytes().replace(b"\r\n", b"\n")
-        except FileNotFoundError:
-            missing.append(rel)
-            continue
-        except OSError as exc:
-            common.warn(f"{rel} nicht lesbar: {exc}")
-            continue
-        if loaded and (len(loaded) >= max_files or used + len(raw) > max_bytes):
-            skipped.append(rel)
-            continue
-        used += len(raw)
-        loaded.append((rel, path, raw.decode("utf-8", "replace")))
-    return loaded, skipped, missing
+@dataclass(frozen=True)
+class KbFile:
+    rel: str
+    path: Path
+    text: str
+
+    @property
+    def header(self) -> str:
+        checked = kb_text.checked_on(self.text)
+        stand = f"\nStand: {checked}" if checked else ""
+        return f"## {_slug(self.rel)}\nDatei: `{self.path.as_posix()}`{stand}\n\n"
 
 
 def _slug(rel: str) -> str:
     return rel.rsplit("/", 1)[-1][: -len(".md")]
 
 
-def build_context(loaded, skipped, missing) -> str:
-    # Claude Code replaces context above 10,000 characters by a file path and a
-    # 2,000 character preview. All paths therefore come first.
-    lines = [
-        "# legal-audit-de: relevante KB-Dateien (UserPromptSubmit-Hook)",
-        "",
-        f"Schlagwoerter in der Nachricht passen zu {len(loaded)} geladenen KB-Datei(en). "
-        "Nutze sie als Primaer-Referenz. Ist der Inhalt unten gekuerzt, lies die Dateien mit Read:",
-        "",
-    ]
-    lines += [f"- `{path.as_posix()}`" for _rel, path, _text in loaded]
-    if skipped:
-        lines += ["", "Ebenfalls relevant, aber nicht geladen (Ladebudget), bei Bedarf nachladen:", ""]
-        lines += [f"- {rel}: `/legal-kb {_slug(rel)}`" for rel in skipped]
-    if missing:
-        lines += ["", "Noch nicht befuellt:", ""]
-        lines += [f"- {rel}: `/legal-update {_slug(rel)}`" for rel in missing]
-    blocks = ["\n".join(lines) + "\n"] + [f"### {rel}\n\n{text}\n" for rel, _path, text in loaded]
-    return "\n\n---\n\n".join(blocks)
+def select_files(kb_dir: Path, matched: list[str], max_files: int) -> tuple[list[KbFile], list[str]]:
+    """Return the files to show and the list entries for all further matches."""
+    shown: list[KbFile] = []
+    further: list[str] = []
+    for rel in matched:
+        path = resolve_kb_file(kb_dir, rel)
+        if path is None:
+            common.warn(f"Pfad ausserhalb der Knowledge Base abgewiesen: {rel!r}")
+        elif not path.is_file():
+            further.append(f"{rel} (noch nicht befüllt, `/legal-update {_slug(rel)}`)")
+        elif len(shown) >= max_files:
+            further.append(rel)
+        else:
+            try:
+                shown.append(KbFile(rel, path, path.read_text(encoding="utf-8", errors="replace")))
+            except OSError as exc:
+                common.warn(f"{rel} nicht lesbar: {exc}")
+    return shown, further
+
+
+def build_intro(kb_dir: Path, further: list[str], max_chars: int) -> str:
+    """Notice plus the list of further matches, which gets at most a fifth of the budget."""
+    intro = (
+        "# legal-audit-de: Treffer in der Rechts-Knowledge-Base\n\n"
+        "Die Auszüge sind nur Wegweiser. Lade vor jeder rechtlichen Aussage die volle Datei: "
+        "per Read über den absoluten Pfad oder per `/legal-kb <slug>`.\n\n"
+    )
+    if not further:
+        return intro
+    lines: list[str] = []
+    room = max_chars // 5
+    for entry in further:
+        line = f"- {entry}\n"
+        if len(line) > room:
+            break
+        room -= len(line)
+        lines.append(line)
+    if len(lines) < len(further):
+        lines.append(f"- und {len(further) - len(lines)} weitere\n")
+    return f"{intro}Weitere Treffer ohne Auszug, relativ zu `{kb_dir.as_posix()}`:\n{''.join(lines)}\n"
+
+
+def build_context(kb_dir: Path, shown: list[KbFile], further: list[str], max_chars: int) -> str:
+    separator = "\n\n"
+    while True:
+        intro = build_intro(kb_dir, further, max_chars)
+        frame = len(intro) + sum(len(f.header) + len(separator) for f in shown)
+        if len(shown) <= 1 or frame + MIN_EXCERPT_CHARS * len(shown) <= max_chars:
+            break
+        shown, further = shown[:-1], [shown[-1].rel, *further]
+
+    budget = max_chars - frame
+    excerpts = [kb_text.excerpt(f.text) for f in shown]
+    shares = kb_text.fair_shares([len(e) for e in excerpts], budget)
+    bodies = [kb_text.shorten(e, share) for e, share in zip(excerpts, shares)]
+    spare = budget - sum(map(len, bodies))
+    for i, file in enumerate(shown):
+        full = file.text.strip()
+        if len(full) - len(bodies[i]) <= spare:
+            spare -= len(full) - len(bodies[i])
+            bodies[i] = full
+    context = intro + separator.join(f.header + body for f, body in zip(shown, bodies))
+    return kb_text.shorten(context, max_chars)
 
 
 def main() -> int:
@@ -148,13 +187,15 @@ def main() -> int:
     if not matched:
         return 0
 
-    loaded, skipped, missing = select_files(root / "knowledge", matched, read_limits(config))
-    if not (loaded or missing):
+    max_files, max_chars = read_limits(config)
+    kb_dir = root / "knowledge"
+    shown, further = select_files(kb_dir, matched, max_files)
+    if not (shown or further):
         return 0
 
     prompt_hash = hashlib.sha256(prompt.encode("utf-8", "replace")).hexdigest()[:16]
     if common.claim_event(event.get("session_id"), "UserPromptSubmit", prompt_hash):
-        common.emit_context("UserPromptSubmit", build_context(loaded, skipped, missing))
+        common.emit_context("UserPromptSubmit", build_context(kb_dir, shown, further, max_chars))
     return 0
 
 
