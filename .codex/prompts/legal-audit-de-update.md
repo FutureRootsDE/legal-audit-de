@@ -10,6 +10,8 @@ allowed-tools: shell.exec, file.read, file.write, http.get, spawn_agent
 -->
 # /legal-audit-de-update
 
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geöffnet: setze dann überall die Repo-Wurzel ein.
+
 Kombinierter Update-Befehl, der zwei Dinge parallel erledigt:
 
 1. **Plugin-Update** — holt die neueste Version von `legal-audit-de` aus dem Marketplace (neue Commands, Agents, Skills, Hooks, KB-Struktur)
@@ -38,8 +40,8 @@ Zeigt nur an, was aktualisiert würde, ohne tatsächlich etwas zu ändern. Hilfr
 ## Pro-Mode-Awareness (vor Subagent-Dispatches beachten)
 
 Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder
-`scripts/legal-audit-pro-mode.py status --json` `any_enabled: true` zeigt, dann
-**dispatche `legal-researcher-pro` statt `legal-researcher`**. Default bleibt 1M.
+`python "${CODEX_PLUGIN_ROOT}/scripts/legal-audit-pro-mode.py" status --json` `any_enabled: true` zeigt, dann
+**dispatche `legal-researcher-pro` statt `legal-researcher`**.
 
 ## Pflichtablauf
 
@@ -71,9 +73,9 @@ reinstalliert das Plugin in die aktuelle Version (Claude Code erkennt die Versio
 
 ### Schritt 3 — KB-Update (falls nicht `--plugin-only`)
 
-Dispatch den `legal-researcher`-Agent (Opus 4.7 [1M] — bei aktivem Pro-Mode: `legal-researcher-pro`) im "Stale-Only"-Modus:
+Dispatch den `legal-researcher`-Agent (bei aktivem Pro-Mode: `legal-researcher-pro`) im "Stale-Only"-Modus:
 
-- Agent prüft jede KB-Datei mit `verifiziert-am` 90 Tage oder älter (fehlt das Feld: `aktualisiert`) gegen Tier-1-Primärquellen
+- Agent prüft jede KB-Datei mit `verifiziert-am` 90 Tage oder älter, fehlend oder ungültig gegen Tier-1-Primärquellen
 - Aktualisiert Frontmatter-Felder `aktualisiert:` und `verifiziert-am:`
 - Markiert nicht verifizierbare Stellen mit `<<VERIFIKATION AUSSTEHEND>>`
 - Schreibt ein Log nach `.claude/logs/kb-update-<timestamp>.log`

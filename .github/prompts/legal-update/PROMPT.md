@@ -10,13 +10,15 @@ allowed-tools: bash, view, create, edit, glob, grep, web_fetch, task
 -->
 # /legal-update
 
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+
 Aktualisiere Rechts-KB-Inhalte gegen Primaerquellen.
 
 ## Pro-Mode-Awareness (vor jedem Subagent-Dispatch beachten)
 
 Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder
-`scripts/legal-audit-pro-mode.py status --json` `any_enabled: true` zeigt, dann
-**dispatche `legal-researcher-pro` statt `legal-researcher`**. Default bleibt 1M.
+`python "${GITHUB_WORKSPACE}/scripts/legal-audit-pro-mode.py" status --json` `any_enabled: true` zeigt, dann
+**dispatche `legal-researcher-pro` statt `legal-researcher`**.
 
 ## Modi
 
@@ -24,7 +26,12 @@ Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder
 Aktualisiere genau eine KB-Datei (z.B. `/legal-update tdddg`).
 
 ### `/legal-update --stale-only`
-Finde alle Dateien, deren `verifiziert-am:` 90 Tage oder aelter ist (fehlt das Feld, zaehlt `aktualisiert:`), und aktualisiere alle. Massgeblich ist die Verifikation, nicht die letzte Bearbeitung. Dateien mit `teilverifiziert-am:` sind ein eigener Zustand ("teilverifiziert"), gelten nie als frisch und werden nicht von `--stale-only` erfasst, sondern einzeln per `/legal-update <slug>` vervollstaendigt.
+Finde alle Dateien, deren `verifiziert-am:` 90 Tage oder aelter ist, fehlt oder ungueltig ist, und aktualisiere alle. Massgeblich ist allein die vollstaendige Verifikation: weder `aktualisiert:` (letzte Bearbeitung) noch `teilverifiziert-am:` (Teilpruefung) ersetzen sie. Teilverifizierte Dateien mit aktuellem `verifiziert-am:` werden nicht erfasst; vervollstaendige sie einzeln per `/legal-update <slug>`.
+
+Die Liste liefert `kb.stale_files` aus:
+```bash
+python "${GITHUB_WORKSPACE}/scripts/legal-status.py" --json --verbose
+```
 
 ### `/legal-update --all`
 Aktualisiere alle KB-Dateien (nur bewusst nutzen — toolintensiv).
@@ -37,7 +44,7 @@ Scant die KB nach `<<VERIFIKATION AUSSTEHEND>>`- und `<<UNVERIFIZIERT>>`-Platzha
    ```bash
    python "${GITHUB_WORKSPACE}/scripts/find-placeholders.py" --json
    ```
-2. Dispatch `legal-researcher`-Agent (Opus 4.7 [1M] — bei aktivem Pro-Mode: `legal-researcher-pro`) mit der Platzhalter-Liste als Input.
+2. Dispatch `legal-researcher`-Agent (bei aktivem Pro-Mode: `legal-researcher-pro`) mit der Platzhalter-Liste als Input.
 3. Agent recherchiert jeden Platzhalter gegen Tier-1-Primaerquelle und ersetzt ihn durch das verifizierte Zitat (oder bestaetigt Ausstehend-Status mit Begruendung).
 4. Frontmatter-Updates pro Datei, Log-Eintrag in `.claude/logs/kb-updates.log`.
 
@@ -47,7 +54,7 @@ Scant die KB nach `<<VERIFIKATION AUSSTEHEND>>`- und `<<UNVERIFIZIERT>>`-Platzha
 
 ## Ablauf pro Datei
 
-1. **Dispatch `legal-researcher`-Agent** (Opus 4.7 [1M] — bei aktivem Pro-Mode: `legal-researcher-pro`) mit:
+1. **Dispatch `legal-researcher`-Agent** (bei aktivem Pro-Mode: `legal-researcher-pro`) mit:
    - Zielthema / Gesetzestext / Urteil
    - Aktuelle YAML-Frontmatter-Felder (quelle-primaer, verifiziert-am)
    - Auftrag: "Pruefe die unten stehende Datei gegen die Primaerquelle. Liste alle Abweichungen (Paragraphen-Aenderungen, neue Urteile, Aufhebungen, Behoerden-Beschluesse)."
@@ -87,9 +94,9 @@ Alle in der geupdateten Datei zitierten Paragraphen / Aktenzeichen muessen vom `
 
 ## Agent-Marker (Default-Modus vs. Pro-Mode)
 
-| Default (1M-Kontext) | Pro-Mode (Standard-Kontext) |
+| Default | Pro-Mode (kontextsparend) |
 |---|---|
 | `legal-researcher`  | `legal-researcher-pro`  |
 
-Pro-Mode aktivieren: `python3 scripts/legal-audit-pro-mode.py enable`. Bei sehr
+Pro-Mode aktivieren: `python "${GITHUB_WORKSPACE}/scripts/legal-audit-pro-mode.py" enable`. Bei sehr
 grosser Platzhalter-Liste arbeite sie in mehreren Dispatches je Datei ab.

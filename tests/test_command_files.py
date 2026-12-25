@@ -62,6 +62,38 @@ CLIENT_TEST_FORBIDDEN = ("fill", "fill_form", "type_text", "upload_file", "handl
 QUOTE_RE = re.compile("„([^“”]*)“")
 
 
+class PluginPaths(unittest.TestCase):
+    """In an installed plugin CLAUDE_PROJECT_DIR is the audited project, so plugin files need the plugin root."""
+
+    def setUp(self):
+        base = ROOT / ".claude"
+        self.commands = sorted((base / "commands").glob("*.md"))
+        self.sources = [*self.commands, *sorted((base / "agents").glob("*.md")),
+                        *sorted((base / "skills").glob("*/SKILL.md"))]
+
+    def test_plugin_files_are_never_addressed_via_the_project(self):
+        self.assertGreater(len(self.sources), 15)
+        for path in self.sources:
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("${CLAUDE_PROJECT_DIR}", text, path)
+            self.assertNotIn("python3", text, path)
+            self.assertNotRegex(text, r"python scripts/(?!sync-pro-variants)", path)
+
+    def test_every_file_explains_the_paths(self):
+        for path in self.sources:
+            text = path.read_text(encoding="utf-8")
+            self.assertEqual(text.count("> **Pfade:** `knowledge/`"), 1, path)
+
+    def test_called_scripts_exist(self):
+        for path in self.sources:
+            for rel in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/(scripts/[\w.-]+\.py)", path.read_text(encoding="utf-8")):
+                self.assertTrue((ROOT / rel).is_file(), f"{path}: {rel}")
+
+    def test_agents_use_the_model_alias(self):
+        for path in (ROOT / ".claude/agents").glob("*.md"):
+            self.assertEqual(command_frontmatter(path)["model"], "opus", path)
+
+
 class ClientTestCommand(unittest.TestCase):
     def setUp(self):
         self.path = ROOT / ".claude/commands/legal-client-test.md"

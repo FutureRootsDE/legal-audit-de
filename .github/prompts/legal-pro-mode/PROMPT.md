@@ -1,5 +1,5 @@
 ---
-description: Aktiviert oder deaktiviert den Pro-Mode (Standard-Kontext statt 1M). Notwendig fuer Claude-Pro-Abonnenten, die keinen Zugriff auf 1M-Kontext haben.
+description: Aktiviert oder deaktiviert den Pro-Mode (kontextsparende Agent-Varianten). Sinnvoll bei kleinerem Kontextfenster oder knappem Nutzungskontingent, etwa im Claude-Pro-Abo.
 argument-hint: enable | disable | status
 allowed-tools: bash, view
 ---
@@ -10,25 +10,26 @@ allowed-tools: bash, view
 -->
 # /legal-pro-mode
 
-Schaltet die `legal-*`-Subagents zwischen Default (1M-Kontext, Max/Team/Enterprise-Plan) und
-Pro-Mode (Standard-Kontext via `-pro`-Agent-Varianten) um.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+
+Schaltet die `legal-*`-Subagents zwischen Default und Pro-Mode
+(kontextsparende `-pro`-Agent-Varianten) um.
 
 ## Wozu
 
-Die drei Custom-Agents (`legal-auditor`, `legal-researcher`, `legal-text-writer`) sind per
-Default auf `claude-opus-4-7[1m]` gepinnt. Claude-Pro-User (20 USD/mo) haben **keinen Zugriff**
-auf 1M-Kontext — der erste Agent-Aufruf endet mit
-`1M context requires usage credits or Max plan`. Pro-Mode loest das, indem Commands stattdessen
-die `-pro`-Varianten der Agents dispatchen (gleicher Prompt, `model: claude-opus-4-7` statt
-`[1m]`-Suffix).
+Alle Agents (`legal-auditor`, `legal-researcher`, `legal-text-writer` und ihre `-pro`-Varianten)
+nutzen den Modell-Alias `opus`. Die `-pro`-Varianten haben denselben Prompt plus ein Protokoll, das
+den Kontext klein haelt: nur passende KB-Chunks laden, kurze Zitate, Teil-Laeufe bei grossen Codebases.
+
+Der Pro-Mode aendert nicht das Kontextfenster des Modells. Aktuelle Opus-Modelle laufen laut
+[model-config](https://code.claude.com/docs/en/model-config#extended-context) von Haus aus mit 1M.
+Wer hart auf 200K begrenzen will, setzt zusaetzlich `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`.
 
 ## Subcommands
 
 ### `/legal-pro-mode enable`
 Aktiviert Pro-Mode. Schreibt einen atomaren Marker:
-- Claude Code: `${CLAUDE_PLUGIN_DATA}/pro-mode.json` (ueberlebt Plugin-Updates, per
-  [plugins-reference](https://code.claude.com/docs/en/plugins-reference) dokumentiert)
-- Fallback: `~/.claude/legal-audit-de-pro-mode.json`
+- Claude Code: `~/.claude/legal-audit-de-pro-mode.json` (ausserhalb des Plugins, ueberlebt Updates)
 - Wenn vorhanden: zusaetzlich `~/.codex/legal-audit-de-pro-mode.json` und
   `~/.copilot/legal-audit-de-pro-mode.json`
 
@@ -37,7 +38,7 @@ sieht und kuenftige Subagent-Dispatches auf `-pro` umlenkt.
 
 ### `/legal-pro-mode disable`
 Entfernt den Marker auf allen erkannten Plattformen. Dispatches schalten beim naechsten
-Session-Start zurueck auf die 1M-Varianten.
+Session-Start zurueck auf die Default-Agents.
 
 ### `/legal-pro-mode status`
 Reportet den aktuellen Marker-Zustand pro Plattform (siehe `--json` fuer maschinenlesbar).
@@ -47,7 +48,7 @@ Reportet den aktuellen Marker-Zustand pro Plattform (siehe `--json` fuer maschin
 Rufe das Script mit dem entsprechenden Subcommand auf:
 
 ```bash
-python3 "${GITHUB_WORKSPACE}/scripts/legal-audit-pro-mode.py" $ARGUMENTS
+python "${GITHUB_WORKSPACE}/scripts/legal-audit-pro-mode.py" $ARGUMENTS
 ```
 
 Wenn `$ARGUMENTS` leer ist, gib eine Hilfemeldung mit den drei Subcommands aus und fordere
@@ -62,9 +63,8 @@ anderer) den User informieren und `enable` oder `disable` zum Resynchronisieren 
 
 - Pro-Mode laesst die `.claude/agents/*.md`-Dateien **unangetastet**. Es werden ausschliesslich
   Marker im user-scope Persistenz-Verzeichnis gesetzt.
-- Der Marker ueberlebt `/plugin install` und Plugin-Updates (per offizieller Anthropic-Doku
-  fuer `${CLAUDE_PLUGIN_DATA}`).
+- Der Marker ueberlebt `/plugin install` und Plugin-Updates, weil er im Benutzerordner liegt.
 - Die `-pro`-Varianten der Agents werden via `scripts/sync-pro-variants.py` aus den
-  1M-Varianten generiert. CI prueft die Konsistenz im `validate.yml`.
-- Wer eine grosse Codebase auf Standard-Kontext auditieren will, startet `/legal-audit` je
+  Default-Varianten generiert und mit dem Plugin ausgeliefert; der Toggle erzeugt keine Agents. CI prueft die Konsistenz im `validate.yml`.
+- Wer eine grosse Codebase im Pro-Mode auditieren will, startet `/legal-audit` je
   Teilverzeichnis.

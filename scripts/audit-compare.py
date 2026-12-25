@@ -11,21 +11,30 @@ Output:
 Usage:
   python audit-compare.py <aktuelles-LegalAudit.md> <altes-LegalAudit.md>
   python audit-compare.py --auto <projektname>
-     → findet letztes Audit im Schatten-Archiv und vergleicht mit docs/legal-audit/LegalAudit.md
+     → findet das vorherige Audit im Schatten-Archiv und vergleicht mit docs/legal-audit/LegalAudit.md
+       (die Schatten-Kopie des laufenden Audits zaehlt nicht als vorheriges)
+  python audit-compare.py --print-archive-dir
+     → gibt den Ordner des Schatten-Archivs aus; Kopien heissen dort <projektname>-<JJJJMMTT-HHMMSS>
 """
 import argparse
 import json
-import os
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from legal_paths import audits_dir  # noqa: E402
 
-ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[1])
-AUDITS = ROOT / "audits"
+AUDITS = audits_dir()
+
+# Date with optional time after "<project>-": 20261101, 2026-11-01, 20261101-101500, 2026-11-01T10-15-00Z
+TIMESTAMP_RE = re.compile(
+    r"(\d{4})-?(\d{2})-?(\d{2})(?:[T_-]?(\d{2})[-:]?(\d{2})(?:[-:]?(\d{2}))?(Z)?)?", re.ASCII
+)
 
 FINDING_RE = re.compile(
-    r"^## Finding (F-\d{3}):\s*(.+?)$\n"
+    r"^##+ Finding (F-\d{3}):\s*(.+?)$\n"
     r"(?:\n|.)*?"
     r"\*\*Severity:\*\*\s*(CRIT|HIGH|MED|LOW)",
     re.MULTILINE,
@@ -44,19 +53,53 @@ def parse_findings(path: Path) -> dict[str, dict]:
     return findings
 
 
-def find_previous_audit(projekt: str) -> Path | None:
-    """Sucht das letzte Audit-Verzeichnis im audits/-Archiv."""
-    if not AUDITS.exists():
+def archive_time(dirname: str, projekt: str) -> datetime | None:
+    """Local time of an archive folder "<projekt>-<timestamp>", None if it belongs to another project."""
+    if not dirname.startswith(projekt + "-"):
         return None
-    candidates = sorted(
-        [d for d in AUDITS.iterdir() if d.is_dir() and d.name.startswith(projekt)],
-        reverse=True,
-    )
-    for c in candidates:
-        la = c / "LegalAudit.md"
-        if la.exists():
-            return la
-    return None
+    match = TIMESTAMP_RE.fullmatch(dirname[len(projekt) + 1:])
+    if not match:
+        return None
+    try:
+        stamp = datetime(*(int(part or 0) for part in match.groups()[:6]))
+        if match.group(7):
+            stamp = stamp.replace(tzinfo=timezone.utc).astimezone().replace(tzinfo=None)
+    except (ValueError, OverflowError, OSError):
+        return None
+    return stamp
+
+
+def _same_content(a: Path, b: Path) -> bool:
+    return a.read_bytes().replace(b"\r\n", b"\n") == b.read_bytes().replace(b"\r\n", b"\n")
+
+
+def _without_current_run(entries: list[tuple[datetime, Path]], current: Path) -> list[tuple[datetime, Path]]:
+    """Drops the shadow copy of the running audit from entries (newest first).
+
+    Copies stamped at or after the last write of the current audit belong to the running audit. If
+    there is none, the newest entry counts as its copy when the content is identical.
+    """
+    written = datetime.fromtimestamp(int(current.stat().st_mtime))
+    older = [entry for entry in entries if entry[0] < written]
+    if len(older) == len(entries) and older and _same_content(older[0][1], current):
+        return older[1:]
+    return older
+
+
+def find_previous_audit(projekt: str, current: Path | None = None) -> Path | None:
+    """Sucht das letzte Audit des Projekts im Archiv, ohne die Kopie des laufenden Audits `current`."""
+    if not AUDITS.is_dir():
+        return None
+    entries: list[tuple[datetime, Path]] = []
+    for folder in AUDITS.iterdir():
+        stamp = archive_time(folder.name, projekt)
+        report = folder / "LegalAudit.md"
+        if stamp is not None and report.is_file():
+            entries.append((stamp, report))
+    entries.sort(key=lambda entry: (entry[0], entry[1].parent.name), reverse=True)
+    if current is not None and current.is_file():
+        entries = _without_current_run(entries, current)
+    return entries[0][1] if entries else None
 
 
 def diff(current: dict, previous: dict) -> dict:
@@ -139,15 +182,20 @@ def main() -> int:
     p.add_argument("previous", nargs="?", help="Altes LegalAudit.md")
     p.add_argument("--auto", metavar="PROJEKT", help="Automatisch letztes Audit im audits/-Archiv finden")
     p.add_argument("--json", action="store_true", help="JSON-Output")
+    p.add_argument("--print-archive-dir", action="store_true", help="Ordner des Schatten-Archivs ausgeben und beenden")
     args = p.parse_args()
 
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
+    if args.print_archive_dir:
+        print(AUDITS)
+        return 0
+
     if args.auto:
         projekt_dir = Path(args.auto).expanduser().resolve()
         current = projekt_dir / "docs" / "legal-audit" / "LegalAudit.md"
-        previous = find_previous_audit(projekt_dir.name)
+        previous = find_previous_audit(projekt_dir.name, current)
         if not current.exists():
             print(f"FEHLER: Aktuelles Audit nicht gefunden: {current}", file=sys.stderr)
             return 1

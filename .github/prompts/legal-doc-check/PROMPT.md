@@ -10,6 +10,8 @@ allowed-tools: bash, view, grep, glob, create, edit, web_fetch, task
 -->
 # /legal-doc-check
 
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+
 Fuehre eine strukturierte Rechts-Pruefung auf einem **einzelnen Dokument** durch, das der User uebergibt. Typische Faelle:
 
 - Anwalts-Entwurf einer DSE / AGB / Impressum **vor** Veroeffentlichung durchcheken
@@ -32,9 +34,9 @@ Alternativer Output-Ordner (Default: Geschwisterordner `legal-doc-check/` neben 
 ## Pro-Mode-Awareness (vor jedem Subagent-Dispatch beachten)
 
 Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder
-`scripts/legal-audit-pro-mode.py status --json` `any_enabled: true` zeigt, dann
+`python "${GITHUB_WORKSPACE}/scripts/legal-audit-pro-mode.py" status --json` `any_enabled: true` zeigt, dann
 **ersetze beim Dispatch jeden Agent-Namen durch die `-pro`-Variante** (Marker-Tabelle
-am Ende dieser Datei). Default bleibt 1M.
+am Ende dieser Datei). Ohne Pro-Mode gelten die Default-Namen.
 
 ## Pflichtablauf
 
@@ -58,11 +60,11 @@ am Ende dieser Datei). Default bleibt 1M.
    - Cookie → `knowledge/themen/cookie-consent.md`
    - Social-Media → `knowledge/themen/social-media-datenschutz.md`
 
-4. **Dispatch `legal-auditor`-Agent** (Opus 4.7 [1M] — bei aktivem Pro-Mode: `legal-auditor-pro`) im Dokument-Modus:
+4. **Dispatch `legal-auditor`-Agent** (bei aktivem Pro-Mode: `legal-auditor-pro`) im Dokument-Modus:
    - Prompt: "Pruefe das beigefuegte Dokument (Typ: <typ>) als Fachanwalts-Review. Klassifiziere Findings nach CRIT/HIGH/MED/LOW. Typische Pruefpunkte pro Typ siehe unten."
    - Agent liefert Finding-Liste als Markdown-Tabelle mit Zitat-Stellen
 
-5. **Dispatch `legal-text-writer`-Agent** (Opus 4.7 [1M] — bei aktivem Pro-Mode: `legal-text-writer-pro`):
+5. **Dispatch `legal-text-writer`-Agent** (bei aktivem Pro-Mode: `legal-text-writer-pro`):
    - Erzeugt **eine vollstaendige Clean-Version** des gesamten Dokuments (nicht pro Finding wie bei /legal-audit) — der User soll 1:1 Text zum Uebernehmen bekommen
    - Kopf: Disclaimer-Block aus `templates/disclaimer-block.md`
    - Darunter: vollstaendiges Dokument mit allen Korrekturen, Change-Kommentare als HTML-Kommentare `<!-- Aenderung Finding F-NNN: ... -->`
@@ -170,10 +172,10 @@ Gib dem User eine Kurz-Zusammenfassung:
 
 ## Agent-Marker (Default-Modus vs. Pro-Mode)
 
-| Default (1M-Kontext) | Pro-Mode (Standard-Kontext) |
+| Default | Pro-Mode (kontextsparend) |
 |---|---|
 | `legal-auditor`     | `legal-auditor-pro`     |
 | `legal-text-writer` | `legal-text-writer-pro` |
 | `legal-researcher`  | `legal-researcher-pro`  |
 
-Pro-Mode aktivieren: `python3 scripts/legal-audit-pro-mode.py enable`.
+Pro-Mode aktivieren: `python "${GITHUB_WORKSPACE}/scripts/legal-audit-pro-mode.py" enable`.

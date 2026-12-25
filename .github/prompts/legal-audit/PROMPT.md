@@ -10,6 +10,8 @@ allowed-tools: bash, view, grep, glob, create, edit, web_fetch, task
 -->
 # /legal-audit
 
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+
 Fuehre einen strukturierten Rechts-Audit auf der unter `$ARGUMENTS` uebergebenen Codebase durch.
 
 ## Flags
@@ -18,7 +20,7 @@ Fuehre einen strukturierten Rechts-Audit auf der unter `$ARGUMENTS` uebergebenen
 Vollstaendiger Audit wie unten beschrieben.
 
 ### `/legal-audit <pfad> --compare`
-Nach dem Audit: vergleicht mit letztem Audit desselben Projekts aus `legal-audit-de/audits/`. Liefert Diff-Report (neue/behobene/geaenderte Findings).
+Nach dem Audit: vergleicht mit dem vorherigen Audit desselben Projekts aus dem Schatten-Archiv (die Kopie des laufenden Audits wird uebersprungen). Liefert Diff-Report (neue/behobene/geaenderte Findings).
 Implementierung:
 ```bash
 python "${GITHUB_WORKSPACE}/scripts/audit-compare.py" --auto <pfad>
@@ -36,9 +38,9 @@ Beide Flags kombinierbar.
 ## Pro-Mode-Awareness (vor jedem Subagent-Dispatch beachten)
 
 Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder
-`scripts/legal-audit-pro-mode.py status --json` `any_enabled: true` zeigt, dann
+`python "${GITHUB_WORKSPACE}/scripts/legal-audit-pro-mode.py" status --json` `any_enabled: true` zeigt, dann
 **ersetze beim Dispatch jeden Agent-Namen durch die `-pro`-Variante** (siehe
-Marker-Liste am Ende dieser Datei). Der Default bleibt die 1M-Variante.
+Marker-Liste am Ende dieser Datei). Ohne Pro-Mode gelten die Default-Namen.
 
 ## Pflichtablauf
 
@@ -53,12 +55,12 @@ Marker-Liste am Ende dieser Datei). Der Default bleibt die 1M-Variante.
    └── evidence/
    ```
 
-3. **Dispatch `legal-auditor`-Agent** (Opus 4.7 [1M] — bei Pro-Mode siehe SessionStart-Reminder: `legal-auditor-pro`) mit der Codebase:
+3. **Dispatch `legal-auditor`-Agent** (bei Pro-Mode siehe SessionStart-Reminder: `legal-auditor-pro`) mit der Codebase:
    - Der Agent scannt systematisch nach rechtlich relevanten Artefakten
    - Klassifiziert Findings nach Severity-Matrix (CRIT/HIGH/MED/LOW)
    - Nutzt Checklisten aus `knowledge/checklisten/audit-<codebase-typ>.md`
 
-4. **Pro Finding dispatch `legal-text-writer`-Agent** (Opus 4.7 [1M] — bei Pro-Mode: `legal-text-writer-pro`) zur Erstellung der Clean-Version unter `docs/legal-audit/clean/F-NNN-<slug>.md`.
+4. **Pro Finding dispatch `legal-text-writer`-Agent** (bei Pro-Mode: `legal-text-writer-pro`) zur Erstellung der Clean-Version unter `docs/legal-audit/clean/F-NNN-<slug>.md`.
 
 5. **Zitat-Verifikation:** Jeder im Audit zitierte Paragraph / jedes Aktenzeichen muss der `legal-researcher`-Agent (Pro-Mode: `legal-researcher-pro`) gegen die Primaerquelle verifizieren (eur-lex / gesetze-im-internet / rechtsprechung-im-internet). Das Log landet in `.claude/logs/zitate-verifikation-<timestamp>.log`.
 
@@ -90,7 +92,15 @@ Am Ende muss jede Anforderung erfuellt sein:
 - [ ] Pro Finding eine `clean/F-NNN-*.md`-Datei
 - [ ] `SUMMARY.md` existiert
 - [ ] Zitat-Verifikations-Log unter `.claude/logs/`
-- [ ] Parallel-Kopie nach `${GITHUB_WORKSPACE}/audits/<projektname>-<timestamp>/` (Schatten-Archiv)
+- [ ] Parallel-Kopie im Schatten-Archiv unter `<archiv>/<projektname>-<JJJJMMTT-HHMMSS>/`
+
+Den Ordner `<archiv>` liefert:
+```bash
+python "${GITHUB_WORKSPACE}/scripts/audit-compare.py" --print-archive-dir
+```
+Lege ihn an, falls er fehlt. `<projektname>` ist exakt der Ordnername des Zielprojekts; `--compare` findet
+die Kopie nur unter diesem Namensschema. Kopiere den kompletten Ordner `docs/legal-audit/`, erst nachdem
+alle Dateien fertig sind.
 
 ## Nach Abschluss
 
@@ -102,11 +112,11 @@ Gib dem User eine Zusammenfassung:
 
 ## Agent-Marker (Default-Modus vs. Pro-Mode)
 
-| Default (1M-Kontext, Max/Team/Enterprise) | Pro-Mode (Standard-Kontext, Claude-Pro-Abo) |
+| Default | Pro-Mode (kontextsparend) |
 |---|---|
 | `legal-auditor`     | `legal-auditor-pro`     |
 | `legal-text-writer` | `legal-text-writer-pro` |
 | `legal-researcher`  | `legal-researcher-pro`  |
 
-Pro-Mode wird via `python3 scripts/legal-audit-pro-mode.py enable` aktiviert und
-ueberlebt Plugin-Updates (Marker liegt in `${CLAUDE_PLUGIN_DATA}`).
+Pro-Mode wird via `python "${GITHUB_WORKSPACE}/scripts/legal-audit-pro-mode.py" enable` aktiviert und
+ueberlebt Plugin-Updates (der Marker liegt im Benutzerordner, nicht im Plugin).
