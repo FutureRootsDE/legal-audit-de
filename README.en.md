@@ -79,7 +79,7 @@ context window of the model.
 - **Attorney and tool recommendations (7)**: IT-law specialist attorneys, data protection officers, SaaS-focused law firms, generators, consent management, scanners, supervisory authorities
 - **English overview (1)**: [`knowledge/en/SUMMARY.md`](knowledge/en/SUMMARY.md)
 
-**Verification status (as of 2026-12-25):** In each KB file's frontmatter, `verifiziert-am` holds the date of the last full verification against primary sources. A file is stale if this date is 90 days old or older, missing or unusable; `aktualisiert` (last edit) and `teilverifiziert-am` (partial check) do not replace it. `python scripts/legal-status.py` currently reports 75 files: 71 verified less than 90 days ago, 2 stale (`themen/tool-katalog.md` over 180 days, `themen/beschaeftigtendatenschutz.md` without `verifiziert-am`), plus the navigation files `INDEX.md` and `en/SUMMARY.md`. 48 files additionally carry `teilverifiziert-am`. `python scripts/find-placeholders.py` reports 53 open `<<VERIFIKATION AUSSTEHEND>>` markers in 37 files and no `<<UNVERIFIZIERT>>` marker.
+**Verification status (as of 2026-12-26):** In each KB file's frontmatter, `verifiziert-am` holds the date of the last full verification against primary sources. A file is stale if this date is more than 90 days old, missing or unusable; `aktualisiert` (last edit) and `teilverifiziert-am` (partial check) do not replace it. `python scripts/legal-status.py` currently reports 75 files: 70 current (verified at most 90 days ago), 3 stale (`themen/tool-katalog.md` over 180 days, `themen/beschaeftigtendatenschutz.md` and `checklisten/audit-mobile-app.md` without `verifiziert-am`), plus the navigation files `INDEX.md` and `en/SUMMARY.md`. 48 files additionally carry `teilverifiziert-am`. `python scripts/find-placeholders.py` reports 55 open `<<VERIFIKATION AUSSTEHEND>>` markers in 38 files and no `<<UNVERIFIZIERT>>` marker.
 
 ### 🔌 Optional MCP acceleration
 
@@ -228,6 +228,8 @@ Individual legal texts (T&C, privacy policy, imprint, withdrawal notice, cookie 
 
 ### 4. Helper scripts (optional)
 
+If `python` is not available, use `python3`.
+
 ```bash
 python scripts/legal-status.py [--verbose] [--json]   # KB age, placeholders, hooks, Pro-Mode
 python scripts/find-placeholders.py [--json] [--group-by-file]
@@ -235,7 +237,7 @@ python scripts/kb-freshness.py [--format markdown|json] [--max-age-days N] [--fa
 python scripts/verify-citations.py [options]          # citation check, standard library only
 ```
 
-`verify-citations.py` checks federal court case numbers against the German federal legal-information API and ECJ/General Court case numbers against the Cellar of the EU Publications Office (status `PENDING` for pending cases; `--no-eu` switches the EU check off). With `--check-norms` (a mode of its own), statute citations are checked against gesetze-im-internet.de and BGBl. references against recht.bund.de (`--max-bgbl N`, default 0). Further options: `--path`, `--json`, `--offline`, `--only-pending`, `--today YYYY-MM-DD`, `--strict` (exit 1 on `DATE_MISMATCH`, with `--check-norms` on `NORM_MISSING`, `ABSATZ_MISSING` or `BGBL_MISSING`; exit 4 if there is no other error but citations could not be checked), `--timeout`, `--rate`, `--eu-rate`, `--norm-rate`, `--no-cache`, `--cache-dir`, `--cache-ttl-days` and `--write-ecli` (with `--dry-run` preview only). A hit counts as a primary-source confirmation, a missing hit is never proof to the contrary.
+`verify-citations.py` checks federal court case numbers against the German federal legal-information API and ECJ/General Court case numbers against the Cellar of the EU Publications Office (status `PENDING` for pending cases; `--no-eu` switches the EU check off). With `--check-norms` (a mode of its own), statute citations are checked against gesetze-im-internet.de and BGBl. references against recht.bund.de (`--max-bgbl N`, default 0); ambiguous numbers in `§§` lists are reported as `NORM_AMBIGUOUS` without a lookup (a note, not an error). Further options: `--path`, `--json`, `--offline`, `--only-pending`, `--today YYYY-MM-DD`, `--strict` (exit 1 on `DATE_MISMATCH`, with `--check-norms` on `NORM_MISSING`, `ABSATZ_MISSING` or `BGBL_MISSING`; exit 4 if there is no other error but citations could not be checked), `--timeout`, `--rate`, `--eu-rate`, `--norm-rate`, `--no-cache`, `--cache-dir`, `--cache-ttl-days` and `--write-ecli` (with `--dry-run` preview only). A hit counts as a primary-source confirmation, a missing hit is never proof to the contrary.
 
 `find-placeholders.py` exits with 1 if a KB file is unreadable and with 2 if the KB is missing or empty; markers alone give exit 0.
 

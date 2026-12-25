@@ -23,7 +23,7 @@ description: "Installation fuer Claude Code, Codex CLI und Copilot CLI, plus Pro
 
 | Komponente | Mindestversion | Notiz |
 |------------|----------------|-------|
-| Python | 3.10 | Fuer Hook-Skripte und Sync-Tool |
+| Python | 3.10 | Fuer Hook-Skripte und Sync-Tool; Aufruf mit `python`, falls nicht vorhanden mit `python3` |
 | Eine CLI | siehe unten | Claude Code, Codex CLI oder Copilot CLI |
 
 Optional:

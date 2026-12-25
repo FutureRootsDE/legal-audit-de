@@ -45,7 +45,7 @@ Output-Struktur im Zielprojekt:
 └── evidence/
 ```
 
-Parallel landet eine Schatten-Kopie unter `<archiv>/<projekt>-<JJJJMMTT-HHMMSS>/`. Den Archivordner gibt `python scripts/audit-compare.py --print-archive-dir` aus: `LEGAL_AUDIT_HOME`, ein vorhandener Ordner `audits/` im Plugin-Ordner, `CLAUDE_PLUGIN_DATA`, sonst `~/.legal-audit-de/audits`. Begruendung: Nachweis-Kette fuer die DSGVO-Rechenschaftspflicht aus Artikel 5 Absatz 2.
+Parallel landet eine Schatten-Kopie unter `<archiv>/<projekt>-<JJJJMMTT-HHMMSS>/`. Den Archivordner gibt `python scripts/audit-compare.py --print-archive-dir` aus: `LEGAL_AUDIT_HOME` (nur als absoluter Pfad, ein relativer wird mit Warnung ignoriert), ein vorhandener Ordner `audits/` im Plugin-Ordner, `CLAUDE_PLUGIN_DATA`, sonst `~/.legal-audit-de/audits`. Begruendung: Nachweis-Kette fuer die DSGVO-Rechenschaftspflicht aus Artikel 5 Absatz 2.
 
 ## `/legal-audit-live`
 
@@ -132,7 +132,7 @@ Aktualisiert die Knowledge Base gegen Primaerquellen.
 ```text
 /legal-update                     # interaktive Auswahl
 /legal-update tdddg               # einzelnen Artikel updaten
-/legal-update --stale-only        # nur KB-Dateien, deren Verifikation (verifiziert-am) 90 Tage oder aelter ist, fehlt oder ungueltig ist
+/legal-update --stale-only        # nur KB-Dateien, deren Verifikation (verifiziert-am) aelter als 90 Tage ist, fehlt oder ungueltig ist
 /legal-update --all               # komplette Tier-1-Re-Verifikation
 /legal-update --fix-pending       # Platzhalter <<VERIFIKATION AUSSTEHEND>> aufloesen
 ```
@@ -193,15 +193,17 @@ Grundsatz: im Zweifel eine Stufe hoeher klassifizieren. Abmahnkosten sind asymme
 
 ## Hilfsskripte unter `scripts/`
 
+Aufruf mit `python`, falls nicht vorhanden mit `python3`. `LEGAL_AUDIT_PLUGIN_ROOT` setzt fuer die Skripte einen anderen Plugin-Ordner (nur fuer Tests und Entwicklung); die Hooks ignorieren die Variable.
+
 | Skript | Zweck |
 |--------|-------|
-| `legal-status.py` | Status-Report (Quelle fuer `/legal-status`; `--verbose`, `--json`); veraltet ist eine Datei, deren `verifiziert-am` 90 Tage oder aelter ist, fehlt oder ungueltig ist; `teilverifiziert-am` wird zusaetzlich ausgewiesen |
+| `legal-status.py` | Status-Report (Quelle fuer `/legal-status`; `--verbose`, `--json`); veraltet ist eine Datei, deren `verifiziert-am` aelter als 90 Tage ist, fehlt oder ungueltig ist; `teilverifiziert-am` wird zusaetzlich ausgewiesen |
 | `kb-freshness.py` | Meldet KB-Dateien mit faelliger Verifikation (`--format markdown` oder `json`, `--max-age-days N`, `--fail-on-stale`); laeuft woechentlich im Workflow `kb-freshness.yml` |
-| `audit-compare.py` | Diff zwischen zwei Audits, `--auto <pfad>` findet das vorherige desselben Projekts, `--print-archive-dir` gibt den Archivordner aus |
+| `audit-compare.py` | Diff zwischen zwei Audits, `--auto <pfad>` findet das vorherige desselben Projekts, `--exclude <archivordner>` laesst dabei die Schatten-Kopie des laufenden Audits aus, `--print-archive-dir` gibt den Archivordner aus |
 | `find-placeholders.py` | (`--json`, `--group-by-file`) Listet alle `<<VERIFIKATION AUSSTEHEND>>`- und `<<UNVERIFIZIERT>>`-Stellen; abweichende oder defekte Marker werden als WARNUNG auf stderr gemeldet (Exit 0). Exit 1: eine KB-Datei ist nicht lesbar, Exit 2: die KB fehlt oder ist leer |
 | `legal-audit-pdf.py` | HTML/PDF-Briefing aus einem Audit-Ordner |
 | `legal-audit-pro-mode.py` | Pro-Mode-Marker setzen, loeschen, abfragen |
-| `verify-citations.py` | Prueft Aktenzeichen der KB: Bundesgerichte gegen die Rechtsinformations-API des Bundes, EuGH/EuG gegen den Cellar des Amts fuer Veroeffentlichungen (Status `PENDING` fuer anhaengige Verfahren, `name_hint` nur als Hinweis; `--no-eu` schaltet ab). Eigener Modus `--check-norms`: Normzitate gegen gesetze-im-internet.de (Paragraph, Ueberschrift, Absatz, Stand) und BGBl.-Fundstellen gegen recht.bund.de (`--max-bgbl N`, 30 Sekunden Abstand laut robots.txt). Je Zitat zeigen `checked`/`unchecked` (JSON) bzw. `[nicht geprueft: ...]` (Text), was verglichen wurde; Grenzen: Nr. und lit. werden nie geprueft, Saetze nur bei eindeutiger Zuordnung zur Absatzmarke, Absaetze mit Buchstaben (2a) nur gegen vorhandene Absatzmarken. Gesetzesdaten aus dem Cache sind als "Quelle: Cache (ungeprueft)" gekennzeichnet; `--strict` gibt Exit 1 bei DATE_MISMATCH, mit `--check-norms` bei NORM_MISSING, ABSATZ_MISSING oder BGBL_MISSING, und Exit 4, wenn sonst kein Fehler vorliegt, aber Zitate nicht pruefbar waren (ERROR oder UNCHECKED). Optional, nur Standardbibliothek; `--path`, `--only-pending`, `--json`, `--offline`, `--today YYYY-MM-DD`, `--write-ecli --dry-run` (auch EU-ECLI). Tempo und Cache: `--rate`, `--eu-rate`, `--norm-rate` (Anfragen pro Sekunde), `--timeout`, `--no-cache`, `--cache-dir`, `--cache-ttl-days` (Standard 7) |
+| `verify-citations.py` | Prueft Aktenzeichen der KB: Bundesgerichte gegen die Rechtsinformations-API des Bundes, EuGH/EuG gegen den Cellar des Amts fuer Veroeffentlichungen (Status `PENDING` fuer anhaengige Verfahren, `name_hint` nur als Hinweis; `--no-eu` schaltet ab). Eigener Modus `--check-norms`: Normzitate gegen gesetze-im-internet.de (Paragraph, Ueberschrift, Absatz, Stand) und BGBl.-Fundstellen gegen recht.bund.de (`--max-bgbl N`, 30 Sekunden Abstand laut robots.txt). Je Zitat zeigen `checked`/`unchecked` (JSON) bzw. `[nicht geprueft: ...]` (Text), was verglichen wurde; Grenzen: Nr. und lit. werden nie geprueft, Saetze nur bei eindeutiger Zuordnung zur Absatzmarke, Absaetze mit Buchstaben (2a) nur gegen vorhandene Absatzmarken. Gesetzesdaten aus dem Cache sind als "Quelle: Cache (ungeprueft)" gekennzeichnet; `--strict` gibt Exit 1 bei DATE_MISMATCH, mit `--check-norms` bei NORM_MISSING, ABSATZ_MISSING oder BGBL_MISSING (`NORM_AMBIGUOUS`, eine mehrdeutige Zahl in einer `§§`-Liste, wird gemeldet, nicht nachgeschlagen und ist kein Fehler), und Exit 4, wenn sonst kein Fehler vorliegt, aber Zitate nicht pruefbar waren (ERROR oder UNCHECKED). Optional, nur Standardbibliothek; `--path`, `--only-pending`, `--json`, `--offline`, `--today YYYY-MM-DD`, `--write-ecli --dry-run` (auch EU-ECLI). Tempo und Cache: `--rate`, `--eu-rate`, `--norm-rate` (Anfragen pro Sekunde), `--timeout`, `--no-cache`, `--cache-dir`, `--cache-ttl-days` (Standard 7) |
 | `sync-pro-variants.py` | `-pro`-Agentenvarianten deterministisch aus den Default-Agents generieren |
 | `client-test.py` | Einstieg fuer `/legal-client-test` (Unterbefehle `check`, `profile`, `tempfile`, `init`, `plan`, `render`, `pdf`; `tempfile` gibt einen Pfad im Temp-Ordner des Plugins fuer die Profildaten aus, `profile save --consume` loescht die Datei danach; Bibliothek `client_report/`, nur Standardbibliothek) |
 | `sync-platforms.py` | Codex- und Copilot-Adapter aus `.claude/` portieren |

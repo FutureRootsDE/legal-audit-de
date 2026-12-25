@@ -68,7 +68,7 @@ Modells ändert der Pro-Mode nicht.
 - **Anwalts- und Tool-Empfehlungen (7)**: Fachanwälte IT-Recht, Datenschutzbeauftragte, spezialisierte Kanzleien, Generatoren, Consent-Management, Scanner, Aufsichtsbehörden
 - **Englische Kurzübersicht (1)**: [`knowledge/en/SUMMARY.md`](knowledge/en/SUMMARY.md)
 
-**Verifikationsstand (Stand 2026-12-25):** Im Frontmatter jeder KB-Datei hält `verifiziert-am` das Datum der letzten vollständigen Verifikation gegen Primärquellen fest. Veraltet ist eine Datei, wenn dieses Datum 90 Tage oder älter ist, fehlt oder unbrauchbar ist; `aktualisiert` (letzte Bearbeitung) und `teilverifiziert-am` (Teilprüfung) ersetzen es nicht. `python scripts/legal-status.py` meldet aktuell 75 Dateien: 71 mit Verifikation unter 90 Tagen, 2 veraltet (`themen/tool-katalog.md` über 180 Tage, `themen/beschaeftigtendatenschutz.md` ohne `verifiziert-am`), dazu die Navigationsdateien `INDEX.md` und `en/SUMMARY.md`. 48 Dateien tragen zusätzlich `teilverifiziert-am`. `python scripts/find-placeholders.py` meldet 53 offene Marker `<<VERIFIKATION AUSSTEHEND>>` in 37 Dateien und keinen Marker `<<UNVERIFIZIERT>>`.
+**Verifikationsstand (Stand 2026-12-26):** Im Frontmatter jeder KB-Datei hält `verifiziert-am` das Datum der letzten vollständigen Verifikation gegen Primärquellen fest. Veraltet ist eine Datei, wenn dieses Datum älter als 90 Tage ist, fehlt oder unbrauchbar ist; `aktualisiert` (letzte Bearbeitung) und `teilverifiziert-am` (Teilprüfung) ersetzen es nicht. `python scripts/legal-status.py` meldet aktuell 75 Dateien: 70 aktuell (Verifikation höchstens 90 Tage alt), 3 veraltet (`themen/tool-katalog.md` über 180 Tage, `themen/beschaeftigtendatenschutz.md` und `checklisten/audit-mobile-app.md` ohne `verifiziert-am`), dazu die Navigationsdateien `INDEX.md` und `en/SUMMARY.md`. 48 Dateien tragen zusätzlich `teilverifiziert-am`. `python scripts/find-placeholders.py` meldet 55 offene Marker `<<VERIFIKATION AUSSTEHEND>>` in 38 Dateien und keinen Marker `<<UNVERIFIZIERT>>`.
 
 ### 🔌 Optionale MCP-Beschleunigung
 
@@ -217,6 +217,8 @@ Einzelne Rechtstexte (AGB, DSE, Impressum, Widerrufsbelehrung, Cookie-Policy) we
 
 ### 4. Hilfsskripte (optional)
 
+Falls `python` nicht vorhanden ist, `python3` verwenden.
+
 ```bash
 python scripts/legal-status.py [--verbose] [--json]   # KB-Alter, Platzhalter, Hooks, Pro-Mode
 python scripts/find-placeholders.py [--json] [--group-by-file]
@@ -224,7 +226,7 @@ python scripts/kb-freshness.py [--format markdown|json] [--max-age-days N] [--fa
 python scripts/verify-citations.py [Optionen]         # Zitatprüfung, nur Standardbibliothek
 ```
 
-`verify-citations.py` prüft Bundesgerichts-Aktenzeichen gegen die Rechtsinformations-API des Bundes und EuGH/EuG-Aktenzeichen gegen den Cellar des Amts für Veröffentlichungen der EU (Status `PENDING` für anhängige Verfahren; `--no-eu` schaltet die EU-Prüfung ab). Mit `--check-norms` (eigener Modus) werden Normzitate gegen gesetze-im-internet.de und BGBl.-Fundstellen gegen recht.bund.de geprüft (`--max-bgbl N`, Standard 0). Weitere Optionen: `--path`, `--json`, `--offline`, `--only-pending`, `--today YYYY-MM-DD`, `--strict` (Exit 1 bei `DATE_MISMATCH`, mit `--check-norms` bei `NORM_MISSING`, `ABSATZ_MISSING` oder `BGBL_MISSING`; Exit 4, wenn sonst kein Fehler vorliegt, aber Zitate nicht prüfbar waren), `--timeout`, `--rate`, `--eu-rate`, `--norm-rate`, `--no-cache`, `--cache-dir`, `--cache-ttl-days` und `--write-ecli` (mit `--dry-run` nur Vorschau). Treffer sind Primärbelege, ein fehlender Treffer ist nie ein Gegenbeweis.
+`verify-citations.py` prüft Bundesgerichts-Aktenzeichen gegen die Rechtsinformations-API des Bundes und EuGH/EuG-Aktenzeichen gegen den Cellar des Amts für Veröffentlichungen der EU (Status `PENDING` für anhängige Verfahren; `--no-eu` schaltet die EU-Prüfung ab). Mit `--check-norms` (eigener Modus) werden Normzitate gegen gesetze-im-internet.de und BGBl.-Fundstellen gegen recht.bund.de geprüft (`--max-bgbl N`, Standard 0); mehrdeutige Zahlen in `§§`-Listen meldet das Skript als `NORM_AMBIGUOUS`, ohne sie nachzuschlagen (Hinweis, kein Fehler). Weitere Optionen: `--path`, `--json`, `--offline`, `--only-pending`, `--today YYYY-MM-DD`, `--strict` (Exit 1 bei `DATE_MISMATCH`, mit `--check-norms` bei `NORM_MISSING`, `ABSATZ_MISSING` oder `BGBL_MISSING`; Exit 4, wenn sonst kein Fehler vorliegt, aber Zitate nicht prüfbar waren), `--timeout`, `--rate`, `--eu-rate`, `--norm-rate`, `--no-cache`, `--cache-dir`, `--cache-ttl-days` und `--write-ecli` (mit `--dry-run` nur Vorschau). Treffer sind Primärbelege, ein fehlender Treffer ist nie ein Gegenbeweis.
 
 `find-placeholders.py` endet mit Exit 1, wenn eine KB-Datei nicht lesbar ist, und mit Exit 2, wenn die KB fehlt oder leer ist; gefundene Marker allein ergeben Exit 0.
 
