@@ -33,8 +33,9 @@ TIMESTAMP_RE = re.compile(
     r"(\d{4})-?(\d{2})-?(\d{2})(?:[T_-]?(\d{2})[-:]?(\d{2})(?:[-:]?(\d{2}))?(Z)?)?", re.ASCII
 )
 
+# Whole ID token as in .claude/hooks/post_write.py: F-100 is not F-1000.
 FINDING_RE = re.compile(
-    r"^##+ Finding (F-\d{3}):\s*(.+?)$\n"
+    r"^##+ Finding (F-\d{3,}\w*):\s*(.+?)$\n"
     r"(?:\n|.)*?"
     r"\*\*Severity:\*\*\s*(CRIT|HIGH|MED|LOW)",
     re.MULTILINE,
@@ -42,7 +43,7 @@ FINDING_RE = re.compile(
 
 
 def parse_findings(path: Path) -> dict[str, dict]:
-    """Liest LegalAudit.md und extrahiert Findings in ein Dict {F-NNN: {titel, severity}}."""
+    """Liest LegalAudit.md und extrahiert Findings in ein Dict {ID: {titel, severity}}."""
     if not path.exists():
         return {}
     text = path.read_text(encoding="utf-8", errors="replace")
@@ -112,13 +113,18 @@ def find_previous_audit(projekt: str, current: Path | None = None, exclude: str 
     return entries[0][1] if entries else None
 
 
+def _id_order(fid: str) -> tuple[int, str]:
+    """F-999 comes before F-1000."""
+    return int(re.search(r"\d+", fid).group(0)), fid
+
+
 def diff(current: dict, previous: dict) -> dict:
     cur_ids = set(current.keys())
     prev_ids = set(previous.keys())
 
-    neu = sorted(cur_ids - prev_ids)
-    behoben = sorted(prev_ids - cur_ids)
-    gemeinsam = sorted(cur_ids & prev_ids)
+    neu = sorted(cur_ids - prev_ids, key=_id_order)
+    behoben = sorted(prev_ids - cur_ids, key=_id_order)
+    gemeinsam = sorted(cur_ids & prev_ids, key=_id_order)
 
     geaendert = []
     identisch = []

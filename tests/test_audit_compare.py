@@ -116,6 +116,16 @@ class Findings(ArchiveCase):
                          {"F-001": {"titel": "Titel F-001", "severity": "HIGH"}})
 
 
+    def test_ids_are_whole_tokens_with_three_or_more_digits(self):
+        self.write_current(audit("F-100", "F-1000", "F-100a", "F-12"))
+        self.assertEqual(list(COMPARE.parse_findings(self.current)), ["F-100", "F-1000", "F-100a"])
+
+    def test_ids_are_listed_in_numeric_order(self):
+        finding = {"titel": "T", "severity": "LOW"}
+        result = COMPARE.diff({"F-1000": finding, "F-999": finding}, {})
+        self.assertEqual([f["id"] for f in result["neu"]], ["F-999", "F-1000"])
+
+
 class Cli(ArchiveCase):
     def run_cli(self, *args: str) -> subprocess.CompletedProcess:
         env = {**os.environ, "LEGAL_AUDIT_HOME": str(self.archive.parent), "CLAUDE_PROJECT_DIR": str(self.project)}
