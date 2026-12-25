@@ -1,10 +1,11 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
+quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 gilt-fuer: n8n-Workflow-Exports (JSON), self-hosted und Cloud
 verifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) erstellt. Es ist
@@ -132,7 +133,7 @@ Webhook-Endpunkte sind oeffentlich erreichbar und oft das schwaechste Glied.
 
 ## Pass 5: KI-Spezifisch (AI Act-Stufung)
 
-Anwendbarkeit (Stand 2026-11-14, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote ab 02.12.2026), **KI-Kompetenz** (Art. 4) seit **02.02.2025** (seit 27.07.2026 Verhaltenspflicht), GPAI-Pflichten seit **02.08.2025**, **Art. 50 Transparenz seit 02.08.2026 anwendbar** (Altbestand-Markierung bis 02.12.2026, Art. 111 Abs. 4), Hochrisiko Anhang III ab 02.12.2027, Anhang I ab 02.08.2028. n8n-Workflows mit KI-Nodes: das **Unternehmen** ist Betreiber/Bereitsteller, nicht n8n — Abgrenzung Anbieter/Betreiber pro Workflow dokumentieren.
+Anwendbarkeit (Stand 2026-12-25, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote seit 02.12.2026), **KI-Kompetenz** (Art. 4) seit **02.02.2025** (seit 27.07.2026 Verhaltenspflicht), GPAI-Pflichten seit **02.08.2025**, **Art. 50 Transparenz seit 02.08.2026 anwendbar** (auch fuer Altbestand: Uebergangsfrist fuer die Markierung nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Hochrisiko Anhang III ab 02.12.2027, Anhang I ab 02.08.2028. n8n-Workflows mit KI-Nodes: das **Unternehmen** ist Betreiber/Bereitsteller, nicht n8n — Abgrenzung Anbieter/Betreiber pro Workflow dokumentieren.
 
 Bei KI-lastigen Workflows (Claude/GPT fuer Content-Generierung, Flux/Ideogram fuer Bilder, ElevenLabs fuer TTS):
 
@@ -140,7 +141,7 @@ Bei KI-lastigen Workflows (Claude/GPT fuer Content-Generierung, Flux/Ideogram fu
 - [ ] **Prompt-Inhalte** ohne PII (oder mit Consent)
 - [ ] **Output-Verantwortlichkeit**: KI-Halluzinationen erkennen, manueller Review-Schritt
 - [ ] **Bias in AI-Entscheidungen** bei Klassifikation (z.B. Content-Kategorisierung)
-- [ ] **Kennzeichnung** bei KI-generiertem Output: Die maschinenlesbare Markierung nach Art. 50 Abs. 2 AI Act (Altbestand bis 02.12.2026, Art. 111 Abs. 4 i.d.F. VO (EU) 2026/1744) trifft den Anbieter des KI-Systems. Der Workflow-Betreiber hat die Pflichten nach Art. 50 Abs. 4 AI Act (Deepfakes; Texte zu Angelegenheiten von oeffentlichem Interesse ohne menschliche Ueberpruefung und redaktionelle Verantwortung). Eigene Anbieterrolle nur, wenn ein eigenes KI-System unter eigenem Namen bereitgestellt wird
+- [ ] **Kennzeichnung** bei KI-generiertem Output: Die maschinenlesbare Markierung nach Art. 50 Abs. 2 AI Act (seit Fristablauf am 02.12.2026 auch fuer Altbestand, Art. 111 Abs. 4 i.d.F. VO (EU) 2026/1744) trifft den Anbieter des KI-Systems. Der Workflow-Betreiber hat die Pflichten nach Art. 50 Abs. 4 AI Act (Deepfakes; Texte zu Angelegenheiten von oeffentlichem Interesse ohne menschliche Ueberpruefung und redaktionelle Verantwortung). Eigene Anbieterrolle nur, wenn ein eigenes KI-System unter eigenem Namen bereitgestellt wird
 - [ ] Bei Chatbot-artigen Workflows (n8n Bot auf Social/Discord/Slack mit Nutzerinteraktion): **Art. 50 Abs. 1** Chatbot-Hinweis sicherstellen
 - [ ] **Verbotene Praktiken** Art. 5 AI Act ausgeschlossen (Social Scoring, Subliminal-Manipulation in Marketing-Workflows!)
 - [ ] **DSFA** bei systematischer und umfassender Bewertung persoenlicher Aspekte natuerlicher Personen auf Grundlage automatisierter Verarbeitung einschliesslich Profiling, die als Grundlage fuer Entscheidungen mit Rechtswirkung oder aehnlich erheblicher Beeintraechtigung dient (Art. 35 Abs. 3 lit. a DSGVO)
@@ -261,3 +262,7 @@ jq '.nodes[] | select(.type == "n8n-nodes-base.webhook") | .parameters' workflow
 
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): n8n-Standard-Pruning (336 Stunden bzw. 10.000 Executions) statt "behalte alles"; Art. 50 Abs. 2 KI-VO als Anbieterpflicht, Workflow-Betreiber Art. 50 Abs. 4; DSFA-Tatbestand Art. 35 Abs. 3 lit. a vollstaendig.
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Provider-Matrix in Rechtsgrundlage (Art. 6 Abs. 1) und Drittlandmechanismus (Kap. V) getrennt; Provider-Tabelle ohne feste DPF-Aussagen (am Audittag pruefen); Backups, Audit-Log und Restore-Test an Art. 32 Abs. 1, Art. 5 Abs. 1 lit. e ausgerichtet; Aufsicht ueber GPAI-Anbieter (Art. 88 Abs. 1 KI-VO); NIS2-Einrichtungsarten (§ 28 BSIG); Data-Act-Dienstanbieter (Art. 2 Nr. 8); Rechenschaftspflicht Art. 5 Abs. 2 statt Art. 30 fuer Workflow-Beschreibungen; Bestandsvermerk berichtigt; fluechtige Angaben (Encryption-Key-Default, Pruning-Default, Trainings-Defaults, n8n-Cloud-Sitz) durch Pruefhinweise ersetzt.
+
+## Aenderungsvermerk (2026-12-25)
+
+- Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).

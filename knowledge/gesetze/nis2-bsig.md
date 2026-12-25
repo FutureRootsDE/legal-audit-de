@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/bsig_2025/
 quellen-sekundaer:
   - https://www.bundestag.de/dokumente/textarchiv/2025/kw46-de-nis-2-1123138
@@ -10,7 +10,7 @@ quellen-sekundaer:
   - https://www.gesetze-im-internet.de/bsig_2025/__33.html
   - https://www.gesetze-im-internet.de/bsig_2025/__65.html
 verifiziert-am: 2026-10-24
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
 
@@ -97,6 +97,13 @@ Pflichten der Geschaeftsleitungen (Geschaeftsfuehrer, Vorstand) nach § 38 BSIG:
 
 Betroffene Einrichtungen muessen sich **beim BSI registrieren** (3-Monats-Frist nach Feststellung der Betroffenheit). Eine Registrierungspflicht "beim Markteintritt" besteht nicht; auch fuer digitale Infrastruktur-Anbieter gilt eine Frist von drei Monaten.
 
+BSI-Praxis (Stand 2026-12-25, bsi.bund.de):
+- **Zweistufiges Verfahren**: zuerst "Mein Unternehmenskonto" (MUK) mit ELSTER-Organisationszertifikat, dann Registrierung im BSI-Portal (portal.bsi.bund.de). Einzelheiten legt das BSI durch Mitteilung auf seiner Internetseite fest (§ 33 Abs. 6 BSIG).
+- Fuer Einrichtungen, die schon bei Inkrafttreten erfasst waren, weist das BSI darauf hin, dass die gesetzliche Frist abgelaufen ist und die Registrierung **umgehend nachzuholen** ist.
+- Aenderungen der Angaben: unverzueglich, spaetestens binnen **zwei Wochen** ab Kenntnis (§ 33 Abs. 5 BSIG).
+- Bei unterbliebener Registrierung kann das BSI die Einrichtung selbst registrieren (§ 33 Abs. 3) und Unterlagen sowie Auskunft verlangen (§ 33 Abs. 4 BSIG).
+- Bis 30.09.2026 waren 20.141 Einrichtungen registriert (13.252 wichtige, 6.837 besonders wichtige), bei nach BSI-Angabe ca. 29.500 erfassten Einrichtungen.
+
 ## Typische Fallstricke in Codebases
 
 - **Supply-Chain-Security ignoriert**: Dependencies ohne CVE-Monitoring, keine SBOM (Software Bill of Materials)
@@ -138,9 +145,13 @@ Indirekt relevant aus NIS-1-Ära / IT-Sicherheitsgesetz:
 - **VG Koeln, Urt. v. 11.10.2019 — 1 L 861/19** (zu KRITIS-Einstufungsbescheiden)
 - **BGH, Urt. v. 16.03.2021 — VI ZR 260/20** (Haftungsmassstab bei Datenpannen, DSGVO-nahe Anwendung)
 
-**Stand 2026-10-24**: Das NIS2UmsuCG ist am 05.12.2025 verkuendet (BGBl. 2025 I Nr. 301) und seit 06.12.2025 in Kraft (keine Uebergangsfrist). Die Registrierung beim BSI ist nach § 33 Abs. 1 BSIG spaetestens **drei Monate** nach erstmaliger Einstufung als (besonders) wichtige Einrichtung vorzunehmen; fuer bei Inkrafttreten bereits erfasste Einrichtungen lief diese Frist also bis Anfang Maerz 2026. Eine fehlende oder verspaetete Registrierung ist nach § 65 Abs. 2 Nr. 6 i.V.m. Abs. 5 Nr. 5 BSIG mit Geldbusse bis 500.000 EUR bewehrt; Verstoesse gegen Risikomanagement- und Meldepflichten bis 10 Mio. EUR (besonders wichtige Einrichtungen) bzw. 7 Mio. EUR (wichtige Einrichtungen), bei Gesamtumsatz ueber 500 Mio. EUR bis 2 % bzw. 1,4 % des weltweiten Umsatzes (§ 65 Abs. 5 bis 7 BSIG). `<<VERIFIKATION AUSSTEHEND>>` — konkrete BSI-Bussgeldbescheide unter § 65 BSIG waren bis 2026-10-24 nicht oeffentlich dokumentiert; naechste Pruefung: 2027-01.
+**Stand 2026-10-24 (Registrierungspraxis 2026-12-25, siehe oben)**: Das NIS2UmsuCG ist am 05.12.2025 verkuendet (BGBl. 2025 I Nr. 301) und seit 06.12.2025 in Kraft (keine Uebergangsfrist). Die Registrierung beim BSI ist nach § 33 Abs. 1 BSIG spaetestens **drei Monate** nach erstmaliger Einstufung als (besonders) wichtige Einrichtung vorzunehmen; fuer bei Inkrafttreten bereits erfasste Einrichtungen lief diese Frist also bis Anfang Maerz 2026. Eine fehlende oder verspaetete Registrierung ist nach § 65 Abs. 2 Nr. 6 i.V.m. Abs. 5 Nr. 5 BSIG mit Geldbusse bis 500.000 EUR bewehrt; Verstoesse gegen Risikomanagement- und Meldepflichten bis 10 Mio. EUR (besonders wichtige Einrichtungen) bzw. 7 Mio. EUR (wichtige Einrichtungen), bei Gesamtumsatz ueber 500 Mio. EUR bis 2 % bzw. 1,4 % des weltweiten Umsatzes (§ 65 Abs. 5 bis 7 BSIG). `<<VERIFIKATION AUSSTEHEND>>` — konkrete BSI-Bussgeldbescheide unter § 65 BSIG waren bis 2026-10-24 nicht oeffentlich dokumentiert; naechste Pruefung: 2027-01.
 
 ## Siehe auch
 
 - [[dsa]] — ueberschneidende Kontaktstelle (Art. 11/12 DSA); Security-Anforderungen an Hosting
 - [[ai-act]] — Cybersicherheitsaspekte bei Hochrisiko-KI (Art. 15)
+
+## Aenderungsvermerk
+
+- **2026-12-25**: BSI-Registrierungspraxis ergaenzt (bsi.bund.de: NIS-2-regulierte Unternehmen, NIS-2-Pflichten, NIS-2 in Zahlen; § 33 BSIG im Volltext geprueft). Bussgeldpraxis nicht neu geprueft, Marker bleibt.

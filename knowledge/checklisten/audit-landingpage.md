@@ -1,11 +1,11 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
+quelle-primaer: https://www.gesetze-im-internet.de/ttdsg/__25.html
 gilt-fuer: statische Marketing-Sites (Astro, Next.js-SSG, HTML, WordPress, Jekyll, Hugo)
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) erstellt. Es ist
@@ -74,7 +74,7 @@ Landingpages sind hier typisch schlampig — teuerster Abmahn-Vektor.
 
 ## Pass 5: KI-Spezifisch (AI Act-Stufung)
 
-Anwendbarkeit (Stand 2026-11-14, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote ab 02.12.2026), KI-Kompetenz (Art. 4) seit **02.02.2025** (seit 27.07.2026 Verhaltenspflicht), GPAI-Pflichten seit **02.08.2025**, **Art. 50 Transparenz seit 02.08.2026 anwendbar** (Altbestand-Markierung bis 02.12.2026, Art. 111 Abs. 4).
+Anwendbarkeit (Stand 2026-12-25, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote seit 02.12.2026), KI-Kompetenz (Art. 4) seit **02.02.2025** (seit 27.07.2026 Verhaltenspflicht), GPAI-Pflichten seit **02.08.2025**, **Art. 50 Transparenz seit 02.08.2026 anwendbar** (auch fuer Altbestand: Uebergangsfrist fuer die Markierung nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen).
 
 - [ ] **KI-Kompetenz** Art. 4 KI-VO n. F. (seit 27.07.2026 i. d. F. VO (EU) 2026/1744): "Massnahmen ergreifen" zur Unterstuetzung der KI-Kompetenz; **keine Pflicht** zur **Garantie** eines bestimmten Niveaus (Art. 4 Abs. 1 Satz 2 n. F.) — Nachweis geeigneter Foerdermassnahmen fuer Mitarbeiter mit KI-Beruehrung dennoch dokumentieren
 - [ ] KI-Chatbot eingebunden? → Art. 50 Abs. 1 AI Act Transparenzpflicht gilt seit 02.08.2026 ("Sie interagieren mit einer KI")
@@ -241,3 +241,7 @@ Landingpages blenden gern "Wie in der Presse" ein — § 51 UrhG + Markenrecht k
 
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): Double-Opt-In mit BGH I ZR 164/09 statt I ZR 218/07, I ZR 25/19 dort gestrichen; Impressum-Kontaktangaben nach § 5 Abs. 1 Nr. 2 DDG; KI-Content: Betreiber nur Art. 50 Abs. 4, Abs. 2 trifft den Anbieter; BFSG-Schwelle und BFSGV § 3 berichtigt; Cookie-Einwilligung II ist I ZR 7/16; Newsletter-Finding auf nachweisbare Einwilligung umgestellt; I ZR 163/19 gestrichen und mit Marker versehen.
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Landingpage-Begriff an § 5 DDG, § 18 Abs. 1 MStV angelehnt; Cookie-Banner-Ablehnoption einheitlich nach DSK, OH Digitale Dienste, Rn. 124, 125, 135 (Pruefpunkte zusammengefasst, Finding angepasst); Einwilligungsnachweis neutral nach Art. 7 Abs. 1 DSGVO; GTM, Google Ads Conversion, Fashion ID, Impressum-Datum, Team-Fotos, Pressezitate (§ 63 UrhG), Siegel und Aufbewahrungsangaben berichtigt; Widerrufsfunktion § 356a BGB auf CRIT; fluechtige Anbieterangaben (GA4, hCaptcha, Stock-Lizenzen) durch Pruefhinweise ersetzt.
+
+## Aenderungsvermerk (2026-12-25)
+
+- Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).
