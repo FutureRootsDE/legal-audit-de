@@ -156,6 +156,7 @@ Besonders wichtige und wichtige Einrichtungen (§ 28 BSIG) melden erhebliche Sic
 - [[themen/dsfa]]
 - [[themen/verarbeitungsverzeichnis]]
 - [[urteile/bgh-vi-zr-10-24-kontrollverlust]]
+- [[gesetze/cra]]
 
 ## Aenderungsvermerk 2026-11-14
 

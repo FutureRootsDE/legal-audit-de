@@ -24,26 +24,19 @@ Exit-Codes:
 """
 import argparse
 import json
-import os
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from legal_paths import plugin_root  # noqa: E402
 from placeholder_check import EXACT_RE, find_deviant  # noqa: E402
 
 
 EXIT_UNREADABLE = 1
 EXIT_NO_KB = 2
 
-
-def _plugin_root() -> Path:
-    """Root of the plugin that holds knowledge/ (never CLAUDE_PROJECT_DIR, that is the user's project)."""
-    override = os.environ.get("LEGAL_AUDIT_PLUGIN_ROOT")  # tests and explicit override only
-    return Path(override).resolve() if override else Path(__file__).resolve().parents[1]
-
-
-ROOT = _plugin_root()
+ROOT = plugin_root().resolve()
 KB = ROOT / "knowledge"
 PLACEHOLDER_RE = EXACT_RE
 

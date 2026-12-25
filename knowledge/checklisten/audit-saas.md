@@ -279,6 +279,10 @@ Siehe [[anwaelte-tools/fachanwaelte-it-recht]] und [[anwaelte-tools/kanzleien-sa
 - [[urteile/eugh-schrems-ii]]
 - [[anwaelte-tools/fachanwaelte-it-recht]]
 - [[anwaelte-tools/kanzleien-saas-spezialisiert]]
+- [[gesetze/cra]]
+- [[gesetze/produkthaftung]]
+- [[themen/auskunftsanspruch]]
+- [[checklisten/audit-api]]
 
 ---
 

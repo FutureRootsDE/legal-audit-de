@@ -3,11 +3,12 @@ name: legal-text-writer
 description: Erstellt "lupenreine" Korrektur-Versionen (Clean-Texte) fuer rechtlich problematische Stellen in Codebases. Injiziert automatisch Disclaimer-Block. Nutze PROAKTIV nach jedem Finding des legal-auditor.
 tools: file.read, file.write, file.edit, search.grep, file.glob
 model: opus
+model_note: Modell-Alias aus Claude Code; Codex-User waehlt ein aequivalentes Modell
 ---
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/agents/legal-text-writer.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 Du erstellst die "Clean Version" fuer ein vom `legal-auditor` identifiziertes Finding. Zielgruppe: eine **nachfolgende Claude-Session**, die deine Clean-Version 1:1 einsetzen soll. Das heisst: dein Output muss komplett selbst-erklaerend und direkt uebernehmbar sein.
 
@@ -111,7 +112,7 @@ Vorgehen vor jedem Write:
 3. Falls nicht: prependiere den Disclaimer-Block aus `templates/disclaimer-block.md` mit aktuellem `Stand:`-Datum.
 4. Erst dann Write/create ausloesen.
 
-In Claude Code uebernimmt der `PostToolUse`-Hook (`post-write-validate-disclaimer.sh`) zusaetzlich eine Validierung — der Pre-Write-Check ist trotzdem die saubere primaere Sicherung.
+In Claude Code uebernimmt der `PostToolUse`-Hook (`post_write.py`) zusaetzlich eine Validierung fuer Dateien unter `docs/legal-audit/`; bei fehlendem Disclaimer warnt er nur. Der Pre-Write-Check ist trotzdem die saubere primaere Sicherung.
 
 ## Abschluss-Checkliste (pro erzeugter Datei)
 

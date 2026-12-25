@@ -35,16 +35,18 @@ Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit eine
 
 | Codebase-Typ | Checkliste |
 |--------------|------------|
+| Mobile App (`react-native`/`expo`, `pubspec.yaml`, `AndroidManifest.xml`, `*.xcodeproj`), vor Next.js pruefen | `checklisten/audit-mobile-app.md` |
 | Next.js/React SaaS | `checklisten/audit-saas.md` |
 | Marketing-Landingpage | `checklisten/audit-landingpage.md` |
 | n8n-Workflows | `checklisten/audit-n8n.md` |
 | E-Commerce | `checklisten/audit-ecommerce.md` |
 | Content/Blog | `checklisten/audit-content-blog.md` |
+| API/Backend ohne Frontend (`openapi.yaml`/`swagger.json`, Express, Fastify, NestJS, FastAPI) | `checklisten/audit-api.md` |
 | Generisch/unklar | `checklisten/general-pre-launch.md` |
 
 ## Wichtige Regeln
 
-- **Disclaimer-Pflicht:** Jede Output-Datei beginnt mit dem Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft nur Dateien unter `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` und warnt dort bei fehlendem Disclaimer nur (nicht blockierend): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
+- **Disclaimer-Pflicht:** Jede Output-Datei beginnt mit dem Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft nur Dateien unter `docs/legal-audit/` (dazu `knowledge/`, `templates/` und `audits/` in legal-audit-de-Arbeitsumgebungen) und warnt dort bei fehlendem Disclaimer nur (nicht blockierend): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
 - **Kein Halluzinieren:** Zitate, Aktenzeichen, Paragraphen werden vom `legal-researcher` verifiziert. Im Zweifel Zitat weglassen.
 - **Scope-Grenze:** Strafrecht, Arbeitsrecht, Steuerrecht, nicht-EU-Jurisdiktionen werden im Audit-Report explizit als "nicht geprueft" ausgewiesen — nie implizit mit abfrtigen.
 - **Severity im Zweifel nach oben:** Lieber CRIT als HIGH, der User kann runtergraden. Grund: Abmahnkosten sind asymmetrisch.

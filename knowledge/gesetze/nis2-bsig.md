@@ -38,7 +38,7 @@ Quellen: Bundesregierung, Bundestag-Pressearchiv (2025-11), BGBl. 2025 I Nr. 301
 
 Art. 1 des Gesetzes erlaesst ein neues BSI-Gesetz (BSIG); das BSI-Gesetz vom 14.08.2009 ist nach Art. 29 am Tag nach der Verkuendung ausser Kraft getreten.
 
-Fassung: BSIG vom 02.12.2025, zuletzt geaendert durch Art. 8 G v. 22.10.2026 (BGBl. 2026 I Nr. 318).
+Fassung: BSIG vom 02.12.2025, zuletzt geaendert durch das Gesetz zur Durchfuehrung der Verordnung (EU) 2024/2847 vom 20.11.2026 (BGBl. 2026 I Nr. 355), das gestaffelt in Kraft tritt; Einzelheiten und die spaetere Umnummerierung der Bussgeldvorschriften in [[cra]]. Davor: Art. 8 G v. 22.10.2026 (BGBl. 2026 I Nr. 318).
 
 ## Schluesselparagraphen / Kernaussagen
 
@@ -151,6 +151,8 @@ Indirekt relevant aus NIS-1-Ära / IT-Sicherheitsgesetz:
 
 - [[dsa]] — ueberschneidende Kontaktstelle (Art. 11/12 DSA); Security-Anforderungen an Hosting
 - [[ai-act]] — Cybersicherheitsaspekte bei Hochrisiko-KI (Art. 15)
+- [[cra]]
+- [[produkthaftung]]
 
 ## Aenderungsvermerk
 

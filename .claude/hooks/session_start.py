@@ -4,7 +4,7 @@ SessionStart-Hook fuer legal-audit-de (Python-Implementierung fuer UTF-8-Korrekt
 
 1. Liest knowledge/INDEX.md aus dem Plugin (nie aus dem Nutzerprojekt) und gibt
    es als additionalContext zurueck.
-2. Prueft Pro-Mode-Marker (Standard-Kontext statt 1M) und ergaenzt
+2. Prueft Pro-Mode-Marker (kontextsparende Agents) und ergaenzt
    einen Reminder im additionalContext, damit der Orchestrator bei
    Subagent-Dispatches die `-pro`-Varianten waehlt.
 """
@@ -53,7 +53,7 @@ def pro_mode_reminder(marker: dict) -> str:
     return (
         "\n\n"
         "================================================================\n"
-        "PRO-MODE AKTIV (Standard-Kontext, kein 1M)\n"
+        "PRO-MODE AKTIV (kontextsparende Agents)\n"
         "================================================================\n"
         "Beim Dispatch von Subagents IMMER die `-pro`-Variante waehlen:\n"
         "  - `legal-auditor-pro`     (statt `legal-auditor`)\n"
@@ -61,7 +61,7 @@ def pro_mode_reminder(marker: dict) -> str:
         "  - `legal-text-writer-pro` (statt `legal-text-writer`)\n"
         "\n"
         "Grund: Marker {path} (gesetzt {set_at}).\n"
-        "Deaktivieren: `python3 scripts/legal-audit-pro-mode.py disable`\n"
+        "Deaktivieren: `/legal-pro-mode disable`\n"
         "================================================================\n"
     ).format(path=marker_path, set_at=set_at)
 

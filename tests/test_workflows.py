@@ -63,6 +63,14 @@ class WorkflowRules(unittest.TestCase):
             for block in run_blocks(text):
                 self.assertNotIn("${{", block, name)
 
+    def test_exit_codes_are_not_swallowed(self):
+        for name, text in WORKFLOWS.items():
+            for block in run_blocks(text):
+                self.assertNotIn("|| true", block, name)
+        scan = WORKFLOWS["validate.yml"].split("  placeholder-scan:")[1].split("\n  markdown-lint:")[0]
+        self.assertIn("run: python scripts/find-placeholders.py", scan)
+        self.assertNotIn("continue-on-error", scan)
+
     def test_top_level_permissions_are_read_only(self):
         for name, text in WORKFLOWS.items():
             self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n\n", name)

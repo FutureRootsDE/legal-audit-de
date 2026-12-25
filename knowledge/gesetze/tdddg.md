@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-17
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/ttdsg/
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf
@@ -118,6 +118,7 @@ Nach § 29 Abs. 2 ist der BfDI nur bei Anbietern von TK-Diensten und öffentlich
 - [[themen/tracking-analytics]]
 - [[urteile/eugh-planet49]]
 - [[urteile/bgh-cookie-einwilligung]]
+- [[checklisten/audit-mobile-app]]
 
 ## Aenderungsvermerk
 

@@ -10,6 +10,14 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Task
 
 Aktualisiere Rechts-KB-Inhalte gegen Primaerquellen.
 
+## Schreibziel pruefen (vor der ersten Aenderung)
+
+Enthaelt der Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}` den Pfadteil `plugins/cache` (unter Windows `plugins\cache`), laeuft das installierte Plugin. Gib dann vor der ersten Aenderung diesen Hinweis aus und frage, ob du trotzdem fortfahren sollst:
+
+> Aenderungen an der Knowledge Base landen im Plugin-Cache und gehen beim naechsten Plugin-Update verloren. Fuer dauerhafte KB-Pflege klone das Repo `FutureRootsDE/legal-audit-de`, fuehre `/legal-update` dort aus und reiche die Aenderung als Pull Request ein.
+
+In einem Klon des Repos entfaellt der Hinweis.
+
 ## Pro-Mode-Awareness (vor jedem Subagent-Dispatch beachten)
 
 Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder

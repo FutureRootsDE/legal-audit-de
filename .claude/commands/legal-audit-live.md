@@ -258,4 +258,4 @@ Wenn vorher `/legal-audit <pfad>` gelaufen ist:
 
 ## Disclaimer-Injection
 
-`LiveAudit.md` beginnt mit Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft diesen Output-Pfad nicht (er deckt nur `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` ab): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
+`LiveAudit.md` beginnt mit Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft diesen Output-Pfad nicht (er prueft in jedem Projekt nur `docs/legal-audit/`, dazu `knowledge/`, `templates/` und `audits/` in legal-audit-de-Arbeitsumgebungen): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.

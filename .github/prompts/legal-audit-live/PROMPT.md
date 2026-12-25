@@ -6,7 +6,7 @@ allowed-tools: bash, view, grep, glob, create, edit, web_fetch, task, mcp__plugi
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/commands/legal-audit-live.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # /legal-audit-live
 
@@ -262,4 +262,4 @@ Wenn vorher `/legal-audit <pfad>` gelaufen ist:
 
 ## Disclaimer-Injection
 
-`LiveAudit.md` beginnt mit Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft diesen Output-Pfad nicht (er deckt nur `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` ab): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
+`LiveAudit.md` beginnt mit Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft diesen Output-Pfad nicht (er prueft in jedem Projekt nur `docs/legal-audit/`, dazu `knowledge/`, `templates/` und `audits/` in legal-audit-de-Arbeitsumgebungen): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.

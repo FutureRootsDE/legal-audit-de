@@ -3,7 +3,8 @@
 
 A file is stale if `verifiziert-am` in its frontmatter is missing, not a valid date, in the future, or older than
 --max-age-days (default 90). `teilverifiziert-am` never makes a file fresh, it is only shown. knowledge/INDEX.md is
-the table of contents without frontmatter and is skipped. Open verification markers are counted like in
+the table of contents without frontmatter and is skipped. knowledge/en/SUMMARY.md is counted but never stale, it only
+helps to find articles. Open verification markers are counted like in
 find-placeholders.py.
 
 Usage: python scripts/kb-freshness.py [--format markdown|json] [--max-age-days N] [--fail-on-stale]
@@ -19,10 +20,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from legal_paths import NAVIGATION_FILES, plugin_root  # noqa: E402
 from placeholder_check import EXACT_RE, find_deviant  # noqa: E402
 
 # Deliberately not CLAUDE_PROJECT_DIR: the report is about the KB that ships with this script.
-KB = Path(__file__).resolve().parents[1] / "knowledge"
+KB = plugin_root() / "knowledge"
 DEFAULT_MAX_AGE_DAYS = 90
 SKIPPED = frozenset({"INDEX.md"})
 FRONTMATTER_RE = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.DOTALL)
@@ -61,6 +63,8 @@ def scan(kb: Path, today: date, max_age_days: int) -> list[dict]:
         text = path.read_text(encoding="utf-8")
         fields = date_fields(text)
         age, reason = stale_reason(fields.get("verifiziert-am"), today, max_age_days)
+        if rel in NAVIGATION_FILES:
+            reason = None
         entries.append({
             "file": f"knowledge/{rel}",
             "verifiziert_am": fields.get("verifiziert-am") or None,

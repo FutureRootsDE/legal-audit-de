@@ -37,16 +37,42 @@ POSITIVE = {
     "Was fordert die DSGVO?": "gesetze/dsgvo.md",
     "GDPR basics": "gesetze/dsgvo.md",
     "n8n Workflow auf DSGVO prüfen": "checklisten/audit-n8n.md",
+    "Fallen wir unter den CRA?": "gesetze/cra.md",
+    "Cyber Resilience Act und SBOM": "gesetze/cra.md",
+    "Software-Stückliste fehlt": "gesetze/cra.md",
+    "Produkthaftung für Software": "gesetze/produkthaftung.md",
+    "Gilt die P2B-Verordnung?": "gesetze/p2b-vo.md",
+    "AGB für gewerbliche Nutzer": "gesetze/p2b-vo.md",
+    "Auskunftsersuchen eines Kunden": "themen/auskunftsanspruch.md",
+    "Frist nach Art. 15 Abs. 3 DSGVO": "themen/auskunftsanspruch.md",
+    "Art. 22 DSGVO": "themen/automatisierte-entscheidung.md",
+    "Was regelt § 37a BDSG?": "themen/automatisierte-entscheidung.md",
+    "Bonitätsprüfung im Checkout": "themen/automatisierte-entscheidung.md",
+    "Profiling ohne Einwilligung nach DSGVO": "themen/automatisierte-entscheidung.md",
+    "Kundenscoring einführen": "themen/automatisierte-entscheidung.md",
+    "§ 26 Abs. 1 BDSG": "themen/beschaeftigtendatenschutz.md",
+    "Bewerberdaten löschen": "themen/beschaeftigtendatenschutz.md",
+    "Mitarbeiterüberwachung per Tool": "themen/beschaeftigtendatenschutz.md",
+    "Flutter-App auf DSGVO prüfen": "checklisten/audit-mobile-app.md",
+    "Rechts-Audit für unsere Android App": "checklisten/audit-mobile-app.md",
+    "In-App-Käufe anbieten": "checklisten/audit-mobile-app.md",
+    "Checkliste für unsere REST-API": "checklisten/audit-api.md",
+    "API-Nutzungsbedingungen": "checklisten/audit-api.md",
+    "Show the knowledge base overview": "en/SUMMARY.md",
 }
 NEGATIVE = [
     "Zeig mir die roadmap für Q3", "a savvy developer", "Die Kugel rollt", "Setze einen Marker im Code",
     "Lass Claude den Test schreiben", "start 32 workers", "smart 28 parts", "Das ist kritisch",
     "Frag Tom nach dem Review", "Spiegel den Branch", "cmp a.txt b.txt", "CSS pixel ratio",
     "data transfer object", "Wechsle den Cloud-Anbieter im Mock", "Welches Tool nutzt du?",
+    "CPU profiling mit py-spy", "Lighthouse scoring erklären", "Generate an OpenAPI client", "Fix the REST API test",
+    "Der Flutter Build schlägt fehl", "react-native upgrade", "Write an English summary of this file",
+    "Crawl die Seite", "art 15 of the series", "Push den Branch in den Store", "Zeile 37a im Log",
 ]
 ADVERSARIAL = ["recht am eigenen ", "foto ", "zitat ", "zertifikat ", "saas tool ", "welches tool ", "n8n ",
                "landing page ", "datenschutz ", "scraping ", "kanzlei ", "anwalt ", "blog ", "ai ", "text ",
-               "a", " ", "-", "art. ", "§ ", "technisch"]
+               "a", " ", "-", "art. ", "§ ", "technisch",
+               "flutter ", "rest api ", "profiling ", "scoring ", "§ 26 abs. ", "art. 15 ", "in app ", "push "]
 
 
 def files_for(prompt: str) -> set[str]:
@@ -76,6 +102,10 @@ class TriggerHygiene(unittest.TestCase):
         for prompt, rel in POSITIVE.items():
             with self.subTest(prompt):
                 self.assertIn(rel, files_for(prompt))
+
+    def test_section_37a_does_not_load_the_withdrawal_button_articles(self):
+        self.assertNotIn("themen/button-loesung.md", files_for("§ 37a BDSG"))
+        self.assertNotIn("themen/automatisierte-entscheidung.md", files_for("§ 356a BGB"))
 
     def test_everyday_prompts_load_nothing(self):
         for prompt in NEGATIVE:

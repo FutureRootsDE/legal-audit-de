@@ -6,7 +6,7 @@ allowed-tools: shell.exec, file.read, search.grep, file.glob, file.write, file.e
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/commands/legal-doc-check.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # /legal-doc-check
 
@@ -152,7 +152,7 @@ am Ende dieser Datei). Ohne Pro-Mode gelten die Default-Namen.
 
 ## Disclaimer-Injection
 
-Jede Output-Datei (`DocCheck.md`, `clean.md`, `evidence.md`) beginnt mit dem Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft den Default-Output-Ordner `legal-doc-check/` nicht (er deckt nur `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` ab): pruefe vor jedem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
+Jede Output-Datei (`DocCheck.md`, `clean.md`, `evidence.md`) beginnt mit dem Disclaimer-Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft den Default-Output-Ordner `legal-doc-check/` nicht (er prueft in jedem Projekt nur `docs/legal-audit/`, dazu `knowledge/`, `templates/` und `audits/` in legal-audit-de-Arbeitsumgebungen): pruefe vor jedem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
 
 ## Output-Verifikation
 

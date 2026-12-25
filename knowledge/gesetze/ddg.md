@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/ddg/
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/ddg/__5.html
@@ -205,6 +205,7 @@ die Zustaendigkeit je Teil kenntlich zu machen.
 - [[themen/impressum]]
 - [[gesetze/uwg]] — Impressumsverletzung = UWG-Verstoss ueber § 3a UWG
 - [[gesetze/bgb-agb]]
+- [[gesetze/p2b-vo]]
 
 ## Aenderungsvermerk
 

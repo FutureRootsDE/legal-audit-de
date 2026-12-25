@@ -229,6 +229,9 @@ Mittelbar relevant:
 - [[urhg]] — Urheberrecht, TDM-Schranke
 - [[dsa]]
 - [[dma]]
+- [[cra]]
+- [[produkthaftung]]
+- [[../themen/automatisierte-entscheidung]]
 
 ## Aenderungsvermerk
 

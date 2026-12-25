@@ -131,6 +131,7 @@ Bisher keine BGH/OLG-Leitentscheidung zur UWG-Abmahnfaehigkeit von BFSG-Verstoes
 
 - [[../themen/barrierefreiheit]] — WCAG 2.1/2.2 AA-Checkliste, BFSGV-Details
 - [[dsa]] — auch Art. 14 DSA verlangt verstaendliche AGB (Schnittmenge)
+- [[../checklisten/audit-mobile-app]]
 
 ## Aenderungsvermerk
 

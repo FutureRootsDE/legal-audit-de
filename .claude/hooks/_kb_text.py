@@ -9,7 +9,7 @@ CUT_NOTE = " [… gekürzt, vollständig in der Datei]"
 
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---(?:\n|\Z)", re.DOTALL)
 CHECKED_ON = re.compile(r"^((?:teil)?verifiziert-am):[ \t]*(\S.*)$", re.MULTILINE)
-OVERVIEW_HEADING = re.compile(r"^(#{2,3})[ \t]+(?:Kurz|Kategorie)[- ]?(?:Ü|Ue|ü|ue)berblick\b.*$", re.MULTILINE)
+OVERVIEW_HEADING = re.compile(r"^(#{2,3})[ \t]+(?:(?:Kurz|Kategorie)[- ]?(?:Ü|Ue|ü|ue)berblick|Overview)\b.*$", re.MULTILINE)
 NON_CONTENT_LINE = re.compile(r"\s*(?:>|#|-{3,}\s*$)")
 
 

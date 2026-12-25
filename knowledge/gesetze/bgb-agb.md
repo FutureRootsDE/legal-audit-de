@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/bgb/
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/bgb/__305.html
@@ -317,3 +317,4 @@ Bestehen und die Platzierung der Widerrufsfunktion nach § 356a".
 - [[themen/agb-muster]]
 - [[themen/widerrufsbelehrung]]
 - [[themen/button-loesung]]
+- [[gesetze/produkthaftung]]

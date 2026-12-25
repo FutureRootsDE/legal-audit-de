@@ -6,7 +6,7 @@ allowed-tools: shell.exec, file.read, file.write, http.get, spawn_agent
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/commands/legal-audit-de-update.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # /legal-audit-de-update
 

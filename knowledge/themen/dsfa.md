@@ -128,6 +128,8 @@ Tools: BSI PIA-Tool (kostenlos), CNIL PIA-Tool (kostenlos), OneTrust, Activemind
 - [[themen/verarbeitungsverzeichnis]]
 - [[themen/tom]]
 - [[themen/meldepflicht-datenpanne]]
+- [[themen/automatisierte-entscheidung]]
+- [[themen/beschaeftigtendatenschutz]]
 
 ## Aenderungsvermerk 2026-11-14
 

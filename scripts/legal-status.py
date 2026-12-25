@@ -23,7 +23,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from legal_paths import audits_dir, plugin_root  # noqa: E402
+from legal_paths import NAVIGATION_FILES, audits_dir, plugin_root  # noqa: E402
 from placeholder_check import EXACT_RE, find_deviant  # noqa: E402
 
 STALE_DAYS = 90
@@ -41,7 +41,7 @@ FALLBACK_PRO_MODE_FILENAME = "legal-audit-de-pro-mode.json"
 
 def kb_categories(kb: Path = KB) -> dict[str, list[Path]]:
     cats = {}
-    for sub in ["gesetze", "themen", "urteile", "behoerden", "checklisten", "anwaelte-tools"]:
+    for sub in ["gesetze", "themen", "urteile", "behoerden", "checklisten", "anwaelte-tools", "en"]:
         d = kb / sub
         cats[sub] = sorted(d.glob("*.md")) if d.exists() else []
     index = kb / "INDEX.md"
@@ -253,8 +253,9 @@ def _is_partial(entry: dict) -> bool:
 
 
 def _stale_files(files: list[dict]) -> list[dict]:
-    """Everything without a fresh verification; INDEX.md is a table of contents, not an article."""
-    return [f for f in files if f.get("state") != "fresh" and f["path"] != "knowledge/INDEX.md"]
+    """Everything without a fresh verification; navigation files are no articles and never due."""
+    navigation = {f"knowledge/{rel}" for rel in NAVIGATION_FILES}
+    return [f for f in files if f.get("state") != "fresh" and f["path"] not in navigation]
 
 
 def _kb_section(cats: dict[str, list[Path]], files: list[dict]) -> dict:

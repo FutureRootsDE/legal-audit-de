@@ -219,7 +219,8 @@ class Excerpt(unittest.TestCase):
                 self.assertIsNotNone(kb_text.OVERVIEW_HEADING.search(text))
                 self.assertGreater(len(kb_text.excerpt(text)), 40)
                 self.assertNotIn("Haftungsausschluss", kb_text.excerpt(text))
-                self.assertIn("verifiziert-am", kb_text.checked_on(text))
+                if path.name != "SUMMARY.md":  # navigation page without legal statements
+                    self.assertIn("verifiziert-am", kb_text.checked_on(text))
 
     def test_fallback_is_the_first_paragraph_after_the_disclaimer(self):
         text = "---\na: b\n---\n\n> **Haftungsausschluss**\n>\n> Text\n\n# Titel\n\nErster Absatz.\n\nZweiter.\n"

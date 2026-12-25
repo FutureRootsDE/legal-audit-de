@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/bdsg_2018/
 quellen-sekundaer:
   - https://www.bfdi.bund.de/
@@ -55,6 +55,9 @@ Zentrale Rechtsgrundlage für HR-Daten:
 - Abs. 4: Kollektivvereinbarungen (Betriebs- und Dienstvereinbarungen) können Rechtsgrundlage sein, müssen aber nach EuGH, Urt. v. 19.12.2024, C-65/23, zusätzlich Art. 5, Art. 6 Abs. 1 und Art. 9 Abs. 1, 2 DSGVO wahren; die Erforderlichkeit unterliegt voller gerichtlicher Kontrolle.
 
 **Wichtig:** EuGH C-34/21 (30.03.2023): Nationale Vorschriften, die Art. 88 Abs. 1, 2 DSGVO nicht genügen, bleiben unangewendet, sofern sie nicht Rechtsgrundlage im Sinne des Art. 6 Abs. 3 DSGVO sind. Die Anwendung auf die hessische Parallelvorschrift (§ 23 HDSIG) blieb dem vorlegenden Gericht überlassen. Das Urteil betrifft den wortgleichen § 26 Abs. 1 Satz 1 BDSG. Ein Gesetzentwurf zum Beschäftigtendatenschutzgesetz ist in Diskussion.
+
+### § 37a: Scoring (seit 20.11.2026)
+Eingefügt durch Art. 3 des Gesetzes vom 12.05.2026 (BGBl. 2026 I Nr. 139); dasselbe Gesetz hat § 31 BDSG aufgehoben. Verweise auf § 31 BDSG in Datenschutzerklärungen und Verträgen sind damit veraltet. Voraussetzungen, unzulässige Merkmale und die Einordnung der DSK: [[themen/automatisierte-entscheidung]].
 
 ### § 38 — DSB in nichtöffentlichen Stellen
 Pflicht zur Benennung wenn:
@@ -138,6 +141,8 @@ Nur Verstöße gegen § 30 Abs. 1 und Abs. 2 Satz 1 BDSG (Verbraucherkredite), G
 - [[gesetze/tdddg]]
 - [[themen/verarbeitungsverzeichnis]]
 - [[themen/tom]]
+- [[themen/automatisierte-entscheidung]]
+- [[themen/beschaeftigtendatenschutz]]
 
 ## Aenderungsvermerk
 

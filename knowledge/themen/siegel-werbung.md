@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/uwg_2004/__5.html
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/uwg_2004/__5a.html
@@ -145,7 +145,7 @@ I ZR 26/15).
 <a href="<Deeplink auf den Pruefbericht laut Anbieterdokumentation>">
   <img src="/trusted-shops.png" alt="Trusted Shops Kaeufersiegel 2026" />
   <span>Trusted Shops zertifiziert seit 2020 — Zertifikat-Nr. XYZ,
-    gueltig bis 31.12.2026</span>
+    aktueller Status im verlinkten Zertifikat</span>
 </a>
 ```
 

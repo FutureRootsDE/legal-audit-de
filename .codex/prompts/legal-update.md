@@ -6,13 +6,21 @@ allowed-tools: shell.exec, file.read, file.write, file.edit, file.glob, search.g
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/commands/legal-update.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # /legal-update
 
 > **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
 
 Aktualisiere Rechts-KB-Inhalte gegen Primaerquellen.
+
+## Schreibziel pruefen (vor der ersten Aenderung)
+
+Enthaelt der Plugin-Ordner `${CODEX_PLUGIN_ROOT}` den Pfadteil `plugins/cache` (unter Windows `plugins\cache`), laeuft das installierte Plugin. Gib dann vor der ersten Aenderung diesen Hinweis aus und frage, ob du trotzdem fortfahren sollst:
+
+> Aenderungen an der Knowledge Base landen im Plugin-Cache und gehen beim naechsten Plugin-Update verloren. Fuer dauerhafte KB-Pflege klone das Repo `FutureRootsDE/legal-audit-de`, fuehre `/legal-update` dort aus und reiche die Aenderung als Pull Request ein.
+
+In einem Klon des Repos entfaellt der Hinweis.
 
 ## Pro-Mode-Awareness (vor jedem Subagent-Dispatch beachten)
 

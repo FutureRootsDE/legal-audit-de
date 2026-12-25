@@ -107,7 +107,7 @@ Vorgehen vor jedem Write:
 3. Falls nicht: prependiere den Disclaimer-Block aus `templates/disclaimer-block.md` mit aktuellem `Stand:`-Datum.
 4. Erst dann Write/create ausloesen.
 
-In Claude Code uebernimmt der `PostToolUse`-Hook (`post-write-validate-disclaimer.sh`) zusaetzlich eine Validierung — der Pre-Write-Check ist trotzdem die saubere primaere Sicherung.
+In Claude Code uebernimmt der `PostToolUse`-Hook (`post_write.py`) zusaetzlich eine Validierung fuer Dateien unter `docs/legal-audit/`; bei fehlendem Disclaimer warnt er nur. Der Pre-Write-Check ist trotzdem die saubere primaere Sicherung.
 
 ## Abschluss-Checkliste (pro erzeugter Datei)
 

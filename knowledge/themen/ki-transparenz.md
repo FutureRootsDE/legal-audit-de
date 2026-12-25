@@ -183,6 +183,7 @@ Keine bisher. Art. 50 ist erst seit 02.08.2026 anwendbar; Rechtsprechung entsteh
 - [[../gesetze/dsa]] — Art. 26 DSA Werbetransparenz (ueberschneidend)
 - [[ki-content]] — KI-Training und Urheberrecht
 - [[barrierefreiheit]] — BFSG-Anforderung (Schnittmenge mit Art. 50 Abs. 5)
+- [[automatisierte-entscheidung]]
 
 ## Aenderungsvermerk
 

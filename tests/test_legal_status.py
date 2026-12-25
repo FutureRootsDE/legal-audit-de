@@ -94,6 +94,11 @@ class FreshnessCriterion(MiniKb):
         kb = self.report()["kb"]
         self.assertEqual((kb["aktualitaet"]["no_frontmatter"], kb["aktualitaet"]["stale_total"]), (2, 1))
 
+    def test_english_summary_is_its_own_category_and_never_stale(self):
+        self.write("SUMMARY.md", doc("aktualisiert: 2020-01-01"), sub="en")
+        kb = self.report()["kb"]
+        self.assertEqual((kb["total"], kb["by_category"]["en"], kb["aktualitaet"]["stale_total"]), (1, 1, 0))
+
     def test_files_without_usable_frontmatter(self):
         self.write("f.md", "# Ohne Frontmatter\n")
         self.write("h.md", "# Titel\n\nverifiziert-am: 2026-11-14\n")  # field in the body does not count

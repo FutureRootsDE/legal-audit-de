@@ -5,7 +5,7 @@ description: Aktualisiert KB-Artikel gegen Primaerquellen. Nutze diese Skill wen
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/skills/legal-update-sources/SKILL.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # Knowledge-Base Aktualitaets-Workflow
 
@@ -83,6 +83,6 @@ muss das Skill den Marker vor dem Dispatch eines `legal-*`-Subagents selbst prue
    - `legal-auditor-pro`     statt `legal-auditor`
    - `legal-researcher-pro`  statt `legal-researcher`
    - `legal-text-writer-pro` statt `legal-text-writer`
-3. **Sonst** dispatche die Default-1M-Variante.
+3. **Sonst** dispatche die Default-Variante. Beide Varianten nutzen dasselbe Modell, `-pro` ergaenzt nur das Sparprotokoll.
 
-Aktivieren via: `python3 scripts/legal-audit-pro-mode.py enable`.
+Aktivieren via: `python scripts/legal-audit-pro-mode.py enable`.

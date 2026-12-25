@@ -22,7 +22,7 @@ geltungsbereich: [DE, EU]
 
 # Knowledge Base: English Summary
 
-## What it is
+## Overview
 
 The folder `knowledge/` is a curated Markdown vault (Obsidian compatible) on German and EU law for software projects. The audit commands use it as their reference, so that findings rest on checked sources instead of model memory. This page makes **no legal statements of its own** and does not translate individual articles.
 
@@ -30,7 +30,7 @@ The folder `knowledge/` is a curated Markdown vault (Obsidian compatible) on Ger
 
 ## What it covers
 
-**In scope:** GDPR and German data protection law, device access and cookies, unfair competition and price indication, contract and consumer law, digital services and platform regulation, AI, accessibility, copyright and image rights, trade marks, IT security.
+**In scope:** GDPR and German data protection law, device access and cookies, unfair competition and price indication, contract and consumer law, digital services and platform regulation, AI, accessibility, copyright and image rights, trade marks, IT security, cybersecurity of products, product liability.
 
 **Out of scope:** criminal law, employment law, tax law (except retention periods), corporate law, jurisdictions outside Germany and the EU.
 
@@ -38,7 +38,7 @@ The folder `knowledge/` is a curated Markdown vault (Obsidian compatible) on Ger
 
 | Folder | Content |
 |--------|---------|
-| `INDEX.md` | German table of contents, the only file that is always loaded |
+| `INDEX.md` | German table of contents, the only file that is loaded in every session |
 | `gesetze/` | One article per statute or regulation |
 | `themen/` | Cross-cutting topics such as cookie consent or data breaches |
 | `urteile/` | Key court decisions and pending proceedings |
@@ -55,6 +55,7 @@ The folder `knowledge/` is a curated Markdown vault (Obsidian compatible) on Ger
 - Consent and tracking: `themen/cookie-consent.md`, `themen/tracking-analytics.md`, `themen/social-media-datenschutz.md`, `themen/tool-katalog.md` (tool catalogue)
 - Documents: `themen/datenschutzerklaerung.md` (privacy policy), `themen/avv-muster.md` (data processing agreement), `themen/verarbeitungsverzeichnis.md` (records of processing), `themen/dsfa.md` (impact assessment)
 - Security and transfers: `themen/tom.md` (technical and organisational measures), `themen/meldepflicht-datenpanne.md` (breach notification), `themen/drittland-transfer.md` (transfers to third countries)
+- Rights and special cases: `themen/auskunftsanspruch.md` (right of access), `themen/automatisierte-entscheidung.md` (automated decisions, scoring), `themen/beschaeftigtendatenschutz.md` (employee data)
 
 ### Marketing and prices
 
@@ -76,12 +77,13 @@ The folder `knowledge/` is a curated Markdown vault (Obsidian compatible) on Ger
 - Statute: `gesetze/ai-act.md`
 - Topics: `themen/ki-transparenz.md` (transparency), `themen/ki-content.md` (AI-generated content)
 
-### Accessibility, copyright, trade marks, IT security
+### Accessibility, copyright, trade marks, IT security, products
 
 - Accessibility: `gesetze/bfsg.md`, `themen/barrierefreiheit.md`
 - Copyright and images: `gesetze/urhg.md`, `themen/urheber-stockfoto.md` (stock photos), `themen/fotos-dritter-kug.md` (photos of people), `themen/zitatrecht.md` (quotations)
 - Trade marks: `gesetze/markeng.md`
 - IT security: `gesetze/nis2-bsig.md`
+- Products with digital elements: `gesetze/cra.md` (Cyber Resilience Act), `gesetze/produkthaftung.md` (Product Liability Act)
 
 ### Case law
 
@@ -113,8 +115,8 @@ The folder `knowledge/` is a curated Markdown vault (Obsidian compatible) on Ger
 
 The articles are not all loaded into every session:
 
-1. **SessionStart hook** loads only `INDEX.md`.
-2. **UserPromptSubmit hook** compares your prompt with the patterns in `.claude/hooks/triggers.json` and loads the articles assigned to every matching pattern. Most patterns are German terms; common English ones such as `cookie`, `consent`, `privacy policy` or `accessibility` also match.
+1. **SessionStart hook** loads only `INDEX.md`, shortened in a controlled way if it would exceed 9,500 characters.
+2. **UserPromptSubmit hook** compares your prompt with the patterns in `.claude/hooks/triggers.json` and adds pointers, not whole articles: path, verification date and an excerpt from the overview section for up to four articles, at most 9,000 characters in total. Further matches appear as a list of paths. Claude opens the full article with Read or `/legal-kb` before relying on it. Most patterns are German terms; common English ones such as `cookie`, `consent`, `privacy policy` or `accessibility` also match.
 3. **`/legal-kb <slug>`** loads an article on request, for example `/legal-kb cookie-consent`. The slug is the file name without `.md`. A command call loads at most three files.
 
 Codex CLI and GitHub Copilot CLI have no such hooks; there the skills read `INDEX.md` and pick the articles.

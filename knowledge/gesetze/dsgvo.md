@@ -164,6 +164,7 @@ Zwei Stufen:
 - [[themen/drittland-transfer]]
 - [[urteile/eugh-schrems-ii]]
 - [[urteile/eugh-planet49]]
+- [[themen/auskunftsanspruch]]
 
 ## Aenderungsvermerk
 

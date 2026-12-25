@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 from datetime import date
 from pathlib import Path
 from typing import Callable
+
+from legal_paths import plugin_root  # scripts/ is on sys.path, see verify-citations.py
 
 from .api import ApiClient, FetchFn
 from .cache import default_cache_dir_vetted, prepare_cache_dir
@@ -24,13 +25,7 @@ from .norm_run import run_norm_mode
 from .report import json_payload, render_ecli, render_report
 
 
-def _plugin_root() -> Path:
-    """Root of the plugin that holds knowledge/ (never CLAUDE_PROJECT_DIR, that is the user's project)."""
-    override = os.environ.get("LEGAL_AUDIT_PLUGIN_ROOT")  # tests and explicit override only
-    return Path(override).resolve() if override else Path(__file__).resolve().parents[2]
-
-
-ROOT = _plugin_root()
+ROOT = plugin_root().resolve()
 MAX_RATE_PER_SECOND = 10.0
 EXIT_USAGE = 2
 EXIT_WRITE_FAILED = 3

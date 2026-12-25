@@ -228,6 +228,8 @@ das Abmahn-Risiko auf ein beherrschbares Niveau.
 - [[anwaelte-tools/fachanwaelte-it-recht]]
 - [[anwaelte-tools/datenschutzbeauftragte]]
 - [[anwaelte-tools/tools-generatoren]]
+- [[checklisten/audit-mobile-app]]
+- [[checklisten/audit-api]]
 
 ---
 

@@ -76,6 +76,12 @@ class KbFreshnessTests(unittest.TestCase):
         (self.kb / "INDEX.md").write_text("# Index\n", encoding="utf-8")
         self.assertEqual(kbf.scan(self.kb, TODAY, 90), [])
 
+    def test_english_summary_is_counted_but_never_stale(self):
+        (self.kb / "en").mkdir()
+        (self.kb / "en" / "SUMMARY.md").write_text("---\naktualisiert: 2020-01-01\n---\n", encoding="utf-8")
+        self.assertEqual([(e["file"], e["stale"], e["reason"]) for e in kbf.scan(self.kb, TODAY, 90)],
+                         [("knowledge/en/SUMMARY.md", False, None)])
+
     def test_markers_are_counted(self):
         self.add("a.md", "verifiziert-am: 2026-06-29",
                  body="<<VERIFIKATION AUSSTEHEND>> x <<UNVERIFIZIERT>>\n<<VERIFIKATION AUSSTEHEND: Az.>>\n")

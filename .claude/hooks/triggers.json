@@ -80,6 +80,14 @@
       "files": ["gesetze/nis2-bsig.md"]
     },
     {
+      "pattern": "(?i)(\\bcra\\b|cyber[-\\s]?resilien(ce|z)|2024/2847|\\bsbom\\b|software[-\\s]?st(ü|u|ue)ckliste|\\bsecurity\\.txt\\b)",
+      "files": ["gesetze/cra.md"]
+    },
+    {
+      "pattern": "(?i)(produkthaft|\\bprodhaftg\\b|product\\s+liability|2024/2853|\\bki[-\\s]?haftung|\\bsoftware[-\\s]?haftung)",
+      "files": ["gesetze/produkthaftung.md"]
+    },
+    {
       "pattern": "(?i)(\\bavvs?\\b|\\bart\\.?\\s*28\\b|auftragsverarbeit)",
       "files": ["themen/avv-muster.md"]
     },
@@ -94,6 +102,18 @@
     {
       "pattern": "(?i)(\\bart\\.?\\s*35\\b|\\bdsfa\\b|datenschutz-?folgenabsch(ä|a|ae)tzung)",
       "files": ["themen/dsfa.md"]
+    },
+    {
+      "pattern": "(?i)(\\bauskunfts?(anspruch|recht|ersuchen|antrag|anfrage|verlangen)|\\bbetroffenen(rechte|anfrage)|\\bdsar\\b|\\bart\\.?\\s*15\\b(?=.{0,20}ds-?gvo)|\\bdatenkopie\\b)",
+      "files": ["themen/auskunftsanspruch.md"]
+    },
+    {
+      "pattern": "(?i)(\\bautomatisierte[nr]?\\s+(einzel)?entscheidung|\\bart\\.?\\s*22\\b(?=.{0,20}ds-?gvo)|\\bprofiling\\b[^\\n]{0,60}\\b(ds-?gvo|datenschutz|nutzer|kunden|personenbezogen)|\\b(ds-?gvo|datenschutz|nutzer|kunden)[-\\s]*profiling\\b|\\b(credit|kredit|kunden|risiko)[-\\s]*scoring\\b|\\bscoring\\b[^\\n]{0,60}\\b(ds-?gvo|bdsg|datenschutz|bonit(ä|a|ae)t)|\\bschufa\\b|\\bbonit(ä|a|ae)ts|§\\s*37a\\b|\\bbewerberfilter\\b)",
+      "files": ["themen/automatisierte-entscheidung.md"]
+    },
+    {
+      "pattern": "(?i)(\\bbesch(ä|a|ae)ftigtendaten|\\bmitarbeiter(daten|(ü|u|ue)berwachung|[-\\s]*tracking)|\\bbewerber(daten|portal|management)|\\bbewerbungsunterlagen\\b|§\\s*26\\s*(abs\\.?\\s*\\d\\s*)?bdsg|\\bart\\.?\\s*88\\b(?=.{0,20}ds-?gvo)|\\bkeylogger\\b)",
+      "files": ["themen/beschaeftigtendatenschutz.md"]
     },
     {
       "pattern": "(?i)(datenpanne|data\\s*breach|\\bart\\.?\\s*33\\b|meldepflicht)",
@@ -122,6 +142,10 @@
     {
       "pattern": "(?i)(\\bdma\\b|digital\\s*markets\\s*act|\\bgatekeeper[-\\s]*(pflicht|plattform|status|unternehmen))",
       "files": ["gesetze/dma.md"]
+    },
+    {
+      "pattern": "(?i)(\\bp2b\\b|platform[-\\s]*to[-\\s]*business|\\b2019/1150\\b|\\bonline[-\\s]*vermittlungsdienst|\\bgewerbliche[nr]?\\s+nutzer)",
+      "files": ["gesetze/p2b-vo.md"]
     },
     {
       "pattern": "(?i)(social[-\\s]*media|facebook[-\\s]*page|fanpage|instagram[-\\s]*business|\\btiktok\\b|linkedin[-\\s]*company|fashion[-\\s]*id\\b|\\bshariff\\b|\\blike[-\\s]*button|2[-\\s]*klick[-\\s]*l(ö|o|oe)sung|joint[-\\s]*controller)",
@@ -196,6 +220,14 @@
       "files": ["checklisten/audit-n8n.md"]
     },
     {
+      "pattern": "(?i)(\\b((mobile|smartphone|ios|android)[-\\s]*apps?|react[-\\s]*native|flutter|in[-\\s]*app[-\\s]*purchases?|(app|play)[-\\s]*stores?|push[-\\s]*(nachricht|benachrichtigung)(en)?)\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)[^\\n]{0,60}\\b((mobile|smartphone|ios|android)[-\\s]*apps?|react[-\\s]*native|flutter|in[-\\s]*app[-\\s]*purchases?|(app|play)[-\\s]*stores?|push[-\\s]*(nachricht|benachrichtigung)(en)?)\\b|\\bin[-\\s]*app[-\\s]*(kauf|k(ä|a|ae)ufe)\\b|\\bwerbe[-\\s]*id\\b|\\bidfa\\b)",
+      "files": ["checklisten/audit-mobile-app.md"]
+    },
+    {
+      "pattern": "(?i)(\\bapi[-\\s]*(audit|nutzungsbedingungen|checkliste)\\b|\\b(api[-\\s]*(only|dienst|backend)|(rest|graphql|b2b)[-\\s]*api|openapi|entwicklerportal|developer[-\\s]*portal)\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)[^\\n]{0,60}\\b(api[-\\s]*(only|dienst|backend)|(rest|graphql|b2b)[-\\s]*api|openapi|entwicklerportal|developer[-\\s]*portal)\\b)",
+      "files": ["checklisten/audit-api.md"]
+    },
+    {
       "pattern": "(?i)(\\bpre[-\\s]*launch\\b|\\blaunch[-\\s]*checkliste|\\bvor\\s+(dem\\s+)?(launch|livegang|go[-\\s]*live)\\b)",
       "files": ["checklisten/general-pre-launch.md"]
     },
@@ -222,6 +254,10 @@
     {
       "pattern": "(?i)(\\b(cookie|website|datenschutz|dsgvo|consent)[-\\s]*scanner|\\bwebbkoll\\b)",
       "files": ["anwaelte-tools/tools-scanner.md"]
+    },
+    {
+      "pattern": "(?i)\\b(knowledge\\s+base\\s+(summary|overview)|english\\s+(summary|overview)\\s+of\\s+the\\s+(kb|knowledge\\s+base))\\b",
+      "files": ["en/SUMMARY.md"]
     },
     {
       "pattern": "(?i)\\b(ds-?gvo|gdpr)\\b",

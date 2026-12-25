@@ -4,7 +4,7 @@ Pfad: PROJECT
 
 Knowledge Base:
   Gesamt: 6 Dateien
-  Kategorien: gesetze=1, themen=5, urteile=0, behoerden=0, checklisten=0, anwaelte-tools=0, _index=0
+  Kategorien: gesetze=1, themen=5, urteile=0, behoerden=0, checklisten=0, anwaelte-tools=0, en=0, _index=0
   Aktualitaet:
     (Alter der vollstaendigen Verifikation: verifiziert-am)
     - Aktuell (<90 Tage):     1

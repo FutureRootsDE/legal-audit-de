@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/ttdsg/__25.html
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf
@@ -110,6 +110,7 @@ Web-Tracking ist unter DSGVO + TDDDG nur mit wirksamer Einwilligung zulässig. B
 - [[urteile/bgh-google-fonts]]
 - [[urteile/eugh-c-654-25-google-fonts-vorlage]]
 - [[urteile/bgh-vi-zr-10-24-kontrollverlust]]
+- [[checklisten/audit-mobile-app]]
 
 ## Aenderungsvermerk 2026-11-14
 

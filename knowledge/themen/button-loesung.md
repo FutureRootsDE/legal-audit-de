@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/bgb/__312j.html
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/bgb/__312k.html
@@ -262,6 +262,7 @@ ausueben ...").
 - [[themen/agb-muster]]
 - [[themen/preisangaben]]
 - [[themen/widerrufsbelehrung]] — § 356a BGB Widerrufs-Button
+- [[checklisten/audit-mobile-app]]
 
 ## Aenderungsvermerk 2026-11-14
 

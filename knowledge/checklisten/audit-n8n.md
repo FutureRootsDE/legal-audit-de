@@ -248,6 +248,7 @@ jq '.nodes[] | select(.type == "n8n-nodes-base.webhook") | .parameters' workflow
 - [[urteile/eugh-schrems-ii]]
 - [[checklisten/audit-saas]]
 - [[anwaelte-tools/tools-scanner]]
+- [[themen/beschaeftigtendatenschutz]]
 
 ---
 

@@ -15,6 +15,8 @@ HOME_OVERRIDE_ENV = "LEGAL_AUDIT_HOME"
 PLUGIN_DATA_ENV = "CLAUDE_PLUGIN_DATA"
 FALLBACK_DIRNAME = ".legal-audit-de"
 AUDITS_DIRNAME = "audits"
+# KB files that only help to find articles (relative to knowledge/): no legal statements, so never stale.
+NAVIGATION_FILES = frozenset({"INDEX.md", "en/SUMMARY.md"})
 
 
 def plugin_root(env: Mapping[str, str] | None = None) -> Path:

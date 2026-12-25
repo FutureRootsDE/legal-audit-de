@@ -295,6 +295,10 @@ E-Commerce lebt von Trust-Signalen — Abmahn-HOT-Zone. Siehe [[themen/siegel-we
 - [[urteile/bgh-cookie-einwilligung]]
 - [[urteile/bgh-inbox-werbung]]
 - [[anwaelte-tools/tools-generatoren]]
+- [[gesetze/cra]]
+- [[gesetze/produkthaftung]]
+- [[gesetze/p2b-vo]]
+- [[themen/automatisierte-entscheidung]]
 
 ---
 

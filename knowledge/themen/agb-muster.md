@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/bgb/
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/bgb/__305.html
@@ -277,6 +277,7 @@ Klauseln fuehrt (§ 310 Abs. 1 Satz 2 BGB).
 - [[themen/widerrufsbelehrung]]
 - [[themen/button-loesung]]
 - [[themen/impressum]]
+- [[gesetze/produkthaftung]]
 
 ## Aenderungsvermerk 2026-11-14
 
@@ -285,7 +286,7 @@ Klauseln fuehrt (§ 310 Abs. 1 Satz 2 BGB).
   Standardformat des Verifikationsmarkers normalisiert.
 - Hinweis: Durch das Umsetzungsgesetz zur Richtlinie (EU) 2023/2673
   (Gesetz vom 03.02.2026, **BGBl. 2026 Teil I Nr. 28** vom 05.02.2026;
-  Anwendung seit 19.06.2026) wird § 356a BGB durch eine Neufassung ersetzt
+  Anwendung seit 19.06.2026) wurde § 356a BGB durch eine Neufassung ersetzt
   (elektronische Widerrufsfunktion bei Fernabsatzvertraegen ueber eine
   Online-Benutzeroberflaeche) — in AGB-
   Verweisen auf das Widerrufsrecht sollte darauf verwiesen werden (siehe

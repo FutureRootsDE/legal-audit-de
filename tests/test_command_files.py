@@ -89,6 +89,15 @@ class PluginPaths(unittest.TestCase):
             for rel in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/(scripts/[\w.-]+\.py)", path.read_text(encoding="utf-8")):
                 self.assertTrue((ROOT / rel).is_file(), f"{path}: {rel}")
 
+    def test_codex_agents_carry_the_model_note(self):
+        for path in (ROOT / ".codex/agents").glob("*.md"):
+            self.assertIn("Codex-User waehlt", command_frontmatter(path).get("model_note", ""), path)
+
+    def test_kb_update_warns_about_the_plugin_cache(self):
+        text = (ROOT / ".claude/commands/legal-update.md").read_text(encoding="utf-8")
+        self.assertIn("`plugins/cache`", text)
+        self.assertIn("beim naechsten Plugin-Update verloren", text)
+
     def test_agents_use_the_model_alias(self):
         for path in (ROOT / ".claude/agents").glob("*.md"):
             self.assertEqual(command_frontmatter(path)["model"], "opus", path)

@@ -6,7 +6,7 @@ allowed-tools: bash, view, grep, glob, create, edit, web_fetch, task
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/commands/legal-audit.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # /legal-audit
 
@@ -71,17 +71,19 @@ Marker-Liste am Ende dieser Datei). Ohne Pro-Mode gelten die Default-Namen.
 ## Codebase-Typ-Erkennung
 
 Klassifiziere die Codebase anhand von Markern:
+- `package.json` mit `react-native` oder `expo`, `pubspec.yaml`, `AndroidManifest.xml` oder `*.xcodeproj` → Mobile App → `checklisten/audit-mobile-app.md` (vor Next.js pruefen)
 - `package.json` mit `next` → Next.js SaaS → `checklisten/audit-saas.md`
 - `package.json` mit `astro` / `wordpress`-Marker / nur HTML → Landingpage → `checklisten/audit-landingpage.md`
 - `*.workflow.json` / n8n-Export → `checklisten/audit-n8n.md`
 - `package.json` mit `woocommerce` / `shopify` / Stripe + Checkout → E-Commerce → `checklisten/audit-ecommerce.md`
 - vorwiegend `.md` + `content/` + Blog-Frontmatter → Content → `checklisten/audit-content-blog.md`
+- `openapi.yaml`/`swagger.json` oder Express, Fastify, NestJS, FastAPI ohne Frontend → API/Backend → `checklisten/audit-api.md`
 
 Wenn unklar: frage den User.
 
 ## Rechtsgebiete-Scope
 
-DSGVO · BDSG · TDDDG · UWG · PAngV · BGB/AGB · DDG · DSA · DMA · AI Act · BFSG · UrhG · MarkenG · NIS2-BSIG.
+DSGVO · BDSG · TDDDG · UWG · PAngV · BGB/AGB · DDG · DSA · DMA · AI Act · BFSG · UrhG · MarkenG · NIS2-BSIG · CRA · ProdHaftG · P2B-VO.
 
 **Nicht im Scope:** Strafrecht, Arbeitsrecht, Steuerrecht (ausser HGB §§ 257 Retention), Gesellschaftsrecht, Rechtsordnungen ausserhalb DE/EU. Das Audit deklariert diese Bereiche explizit als **nicht geprueft**.
 
