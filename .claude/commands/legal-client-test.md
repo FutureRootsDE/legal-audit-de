@@ -6,6 +6,8 @@ allowed-tools: Read, Write, Glob, Grep, mcp__plugin_chrome-devtools-mcp_chrome-d
 
 # /legal-client-test
 
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geöffnet: setze dann überall die Repo-Wurzel ein.
+
 Erstellt einen **Website-CheckUp** für eine Agentur oder einen Freelancer: eine passive Prüfung einer öffentlichen Website plus Intake, daraus eine `findings.json`, die das Skript `client-test.py` gegen den festen Prüfkatalog validiert und als Report mit dem Briefkopf der Agentur rendert (HTML und PDF).
 
 Der Report ist eine **KI-gestützte technische Ersteinschätzung**. Er benennt beobachtete Tatsachen und betroffene Vorschriften zur Prüfung; er bewertet nicht rechtlich. Keine Rechtsberatung im Sinne des § 2 RDG.

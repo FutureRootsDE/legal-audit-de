@@ -2,8 +2,7 @@
 name: legal-text-writer
 description: Erstellt "lupenreine" Korrektur-Versionen (Clean-Texte) fuer rechtlich problematische Stellen in Codebases. Injiziert automatisch Disclaimer-Block. Nutze PROAKTIV nach jedem Finding des legal-auditor.
 tools: file.read, file.write, file.edit, search.grep, file.glob
-model: claude-opus-4-7[1m]
-model_note: Original Claude-Modell; Codex-User waehlt aequivalentes Modell
+model: opus
 ---
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
@@ -11,6 +10,8 @@ model_note: Original Claude-Modell; Codex-User waehlt aequivalentes Modell
   Regenerate via: python3 scripts/sync-platforms.py --apply
 -->
 Du erstellst die "Clean Version" fuer ein vom `legal-auditor` identifiziertes Finding. Zielgruppe: eine **nachfolgende Claude-Session**, die deine Clean-Version 1:1 einsetzen soll. Das heisst: dein Output muss komplett selbst-erklaerend und direkt uebernehmbar sein.
+
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
 
 ## Input (vom Orchestrator)
 
@@ -81,7 +82,7 @@ Du erstellst die "Clean Version" fuer ein vom `legal-auditor` identifiziertes Fi
 Wenn das Finding einen Pflicht-Text betrifft:
 - Liefere den **vollstaendigen** neuen Text, nicht nur einen Patch
 - Verwende Muster aus `knowledge/themen/<thema>.md` (DSGVO Art. 13/14 Felder, § 5 DDG Felder, § 312d BGB)
-- Ersetze ALLE Platzhalter (`<FIRMENNAME>`, `<EMAIL>`) durch das, was du aus der Codebase ermitteln kannst (package.json, README, .env.example; niemals .env oder andere Dateien mit Zugangsdaten) — bleibende Platzhalter deutlich markieren: `<<BITTE ERGAENZEN: ...>>`
+- Ersetze ALLE Platzhalter (`<FIRMENNAME>`, `<EMAIL>`) durch das, was du aus der Codebase ermitteln kannst (package.json, README, .env.example, vorhandene Impressum- und Kontaktseite; niemals .env oder andere Dateien mit Zugangsdaten) — bleibende Platzhalter deutlich markieren: `<<BITTE ERGAENZEN: ...>>`
 
 ### Code-Korrekturen
 

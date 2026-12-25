@@ -10,6 +10,8 @@ allowed-tools: bash, view, grep, glob, create, edit, web_fetch, task, mcp__plugi
 -->
 # /legal-audit-live
 
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+
 Fuehrt einen **Live-Browser-Check** einer oeffentlichen URL durch. Ergaenzt `/legal-audit` (der nur Code liest) um die **Verhaltens-Dimension**: was laedt die Website **tatsaechlich** im Browser — bevor und nachdem der User den Cookie-Banner bedient?
 
 Typische Findings, die nur dieser Command aufdeckt:

@@ -14,24 +14,35 @@
   },
   "aktualitaet": {
    "fresh_under_90d": 1,
-   "stale_90_to_180d": 2,
-   "very_stale_over_180d": 1,
+   "stale_90_to_180d": 1,
+   "very_stale_over_180d": 2,
    "no_frontmatter": 1,
    "teilverifiziert": 1,
-   "basis": "verifiziert-am (ersatzweise aktualisiert); teilverifiziert-am zaehlt nie als frisch"
+   "invalid_date": 0,
+   "unverified": 1,
+   "stale_total": 5,
+   "basis": "verifiziert-am; teilverifiziert zaehlt zusaetzlich (Ueberschneidung mit den anderen Werten)"
   },
   "stale_files": [
    {
     "path": "knowledge/gesetze/f.md",
-    "age_days": 147
+    "age_days": -1
+   },
+   {
+    "path": "knowledge/themen/b.md",
+    "age_days": 190
    },
    {
     "path": "knowledge/themen/c.md",
     "age_days": 105
    },
    {
-    "path": "knowledge/themen/b.md",
+    "path": "knowledge/themen/d.md",
     "age_days": 190
+   },
+   {
+    "path": "knowledge/themen/e.md",
+    "age_days": -1
    }
   ],
   "teilverifiziert_files": [
@@ -42,7 +53,8 @@
   ],
   "no_frontmatter_files": [
    "knowledge/themen/e.md"
-  ]
+  ],
+  "invalid_date_files": []
  },
  "placeholders": {
   "deviant": {
@@ -95,17 +107,29 @@
   "SessionStart": {
    "script": "session_start.py",
    "exists": true,
-   "size": 10
+   "size": 10,
+   "registered_in": [
+    ".claude-plugin/plugin.json"
+   ],
+   "ok": true
   },
   "UserPromptSubmit": {
    "script": "prompt_submit.py",
    "exists": false,
-   "size": 0
+   "size": 0,
+   "registered_in": [
+    ".claude-plugin/plugin.json"
+   ],
+   "ok": false
   },
   "PostToolUse": {
    "script": "post_write.py",
    "exists": true,
-   "size": 20
+   "size": 20,
+   "registered_in": [
+    ".claude-plugin/plugin.json"
+   ],
+   "ok": true
   },
   "trigger_patterns": 7
  },
@@ -122,5 +146,6 @@
    "a-pro"
   ],
   "variants_complete": false
- }
+ },
+ "audits_dir": "ARCHIV"
 }

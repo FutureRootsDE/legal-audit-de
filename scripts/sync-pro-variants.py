@@ -6,15 +6,15 @@ Quelle:
   .claude/agents/legal-auditor.md
   .claude/agents/legal-researcher.md
   .claude/agents/legal-text-writer.md
-  (alle mit `model: claude-opus-4-7[1m]`)
+  (alle mit dem Modell-Alias `model: opus`)
 
 Ziel:
   .claude/agents/legal-auditor-pro.md
   .claude/agents/legal-researcher-pro.md
   .claude/agents/legal-text-writer-pro.md
-  (alle mit `model: claude-opus-4-7`, plus Pro-Mode-Protokoll als Body-Praefix)
+  (gleiches Modell, plus Pro-Mode-Protokoll als Body-Praefix)
 
-Der Generator pflegt damit den Prompt-Body an einer Stelle (1M-Variante);
+Der Generator pflegt damit den Prompt-Body an einer Stelle (Default-Variante);
 die Pro-Variante ist deterministisch ableitbar.
 
 Modi:
@@ -23,8 +23,10 @@ Modi:
   --verbose Detail-Output
 
 Ausfuehrung:
-  python3 scripts/sync-pro-variants.py --check
-  python3 scripts/sync-pro-variants.py --apply
+  python scripts/sync-pro-variants.py --check
+  python scripts/sync-pro-variants.py --apply
+
+Wartungsskript fuer das Repo: in einem installierten Plugin sind die Varianten schon enthalten.
 """
 import argparse
 import json
@@ -33,17 +35,20 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[1])
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from legal_paths import plugin_root  # noqa: E402
+
+ROOT = plugin_root()
 AGENTS_DIR = ROOT / ".claude" / "agents"
 
 SOURCE_NAMES = ["legal-auditor", "legal-researcher", "legal-text-writer"]
 
-PRO_PROTOCOL_BLOCK = """<!-- AUTO-GENERATED from {source}. Do not edit manually. Re-run: python3 scripts/sync-pro-variants.py --apply -->
+PRO_PROTOCOL_BLOCK = """<!-- AUTO-GENERATED from {source}. Do not edit manually. Re-run: python scripts/sync-pro-variants.py --apply -->
 
-> **Pro-Mode-Protokoll (Standard-Kontext, ~200 K Tokens)**
+> **Pro-Mode-Protokoll (sparsamer Kontext, Ziel hoechstens ~200 K Tokens)**
 >
-> Du laeufst in der Pro-Variante des Agents, weil der User keinen Zugriff auf den
-> 1M-Kontext hat (Claude-Pro-Abo statt Max/Team/Enterprise). Halte daher dein
+> Du laeufst in der Pro-Variante des Agents, weil der User den Pro-Mode aktiviert
+> hat (kleineres Kontextfenster oder knappes Nutzungskontingent). Halte daher dein
 > Kontextfenster aktiv schlank:
 >
 > - Lade **keine** kompletten Gesetzestexte vorsorglich. Nutze `knowledge/INDEX.md`
@@ -57,7 +62,7 @@ PRO_PROTOCOL_BLOCK = """<!-- AUTO-GENERATED from {source}. Do not edit manually.
 >   Teil-Ergebnisse zusammen und lasse den Orchestrator entscheiden, ob ein
 >   chunked Re-Run noetig ist.
 >
-> Das uebrige Audit-/Recherche-/Schreib-Protokoll ist identisch zur 1M-Variante.
+> Das uebrige Audit-/Recherche-/Schreib-Protokoll ist identisch zur Default-Variante.
 
 ---
 """
@@ -86,7 +91,6 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 def render_pro_variant(source_name: str, fm: dict, body: str) -> str:
     pro_fm = dict(fm)
     pro_fm["name"] = f"{source_name}-pro"
-    pro_fm["model"] = "claude-opus-4-7"
     desc = pro_fm.get("description", "")
     if "[Pro-Mode]" not in desc:
         pro_fm["description"] = f"[Pro-Mode] {desc}".strip()
@@ -135,7 +139,7 @@ def cmd_check(verbose: bool) -> int:
     if drift:
         for name, reason in drift:
             print(f"DRIFT: {AGENTS_DIR / (name + '-pro.md')}: {reason}", file=sys.stderr)
-        print("\nRun: python3 scripts/sync-pro-variants.py --apply", file=sys.stderr)
+        print("\nRun: python scripts/sync-pro-variants.py --apply", file=sys.stderr)
         return 1
     print(f"OK ({len(SOURCE_NAMES)} Pro-Varianten aktuell)")
     return 0

@@ -9,6 +9,8 @@ description: Fuehrt einen systematischen Rechts-Audit einer Codebase durch (DE/E
 -->
 # Legal Audit einer Codebase
 
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+
 Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit einer fremden Codebase konfrontiert wird.
 
 ## Wann nutzen
@@ -28,7 +30,8 @@ Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit eine
    b. Bei unklarer Rechtslage: Zwischenfrage an legal-researcher
 5. Zitat-Verifikation via legal-researcher (Tier-1-Primaerquellen)
 6. LegalAudit.md + SUMMARY.md zusammenstellen
-7. Schatten-Kopie nach legal-audit-de/audits/<projektname>-<timestamp>/
+7. Schatten-Kopie nach <archiv>/<projektname>-<JJJJMMTT-HHMMSS>/
+   (<archiv> = Ausgabe von: python "${CODEX_PLUGIN_ROOT}/scripts/audit-compare.py" --print-archive-dir)
 8. Dem User: Top-3-CRIT/HIGH + Anwalts-/Tool-Empfehlung
 ```
 

@@ -2,15 +2,15 @@
 """
 legal-audit-de Pro-Mode Toggle.
 
-Schaltet die Plugin-Agents zwischen 1M-Kontext-Default (Max/Team/Enterprise)
-und Standard-Kontext-Pro-Mode (Pro-Abo) um, ohne dabei Agent-Files zu
-mutieren. Toggle setzt ausschliesslich einen Marker im user-scope
+Schaltet die Plugin-Agents zwischen Default und kontextsparendem Pro-Mode
+(`-pro`-Varianten) um, ohne dabei Agent-Files zu mutieren. Toggle setzt ausschliesslich einen Marker im user-scope
 Persistenz-Verzeichnis der jeweiligen Plattform:
 
-  Claude Code: ${CLAUDE_PLUGIN_DATA}/pro-mode.json
-               (= ~/.claude/plugins/data/<plugin-id>/pro-mode.json)
-               Fallback wenn CLAUDE_PLUGIN_DATA unset:
-               ~/.claude/legal-audit-de-pro-mode.json
+  Claude Code: ~/.claude/legal-audit-de-pro-mode.json
+               Nur wenn CLAUDE_PLUGIN_DATA in der Umgebung steht, stattdessen
+               ${CLAUDE_PLUGIN_DATA}/pro-mode.json. Claude Code exportiert die
+               Variable an Hooks, nicht an Bash-Aufrufe aus Befehlen; der
+               SessionStart-Hook liest deshalb beide Pfade.
   Codex CLI:   ~/.codex/legal-audit-de-pro-mode.json
   Copilot CLI: ~/.copilot/legal-audit-de-pro-mode.json
 
@@ -259,7 +259,7 @@ def cmd_status(args) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="legal-audit-pro-mode",
-        description="Toggle Pro-Mode (Standard-Kontext statt 1M) fuer legal-audit-de.",
+        description="Toggle Pro-Mode (kontextsparende Agent-Varianten) fuer legal-audit-de.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("enable", help="Pro-Mode aktivieren (Marker setzen)")
