@@ -102,6 +102,21 @@ class ForeignProject(HookCase):
         self.assertIn("PRO-MODE AKTIV", context[:PREVIEW])
         self.assertLess(len(context), CONTEXT_CAP)
 
+    def test_index_loads_without_a_home_directory(self):
+        for name in ("HOME", "USERPROFILE", "HOMEDRIVE", "HOMEPATH"):
+            self.env.pop(name, None)
+        context = self.context(self.run_hook("session_start.py", {"source": "startup"}), "SessionStart")
+        self.assertIn((REPO / "knowledge" / "INDEX.md").read_text(encoding="utf-8")[:500], context)
+
+    def test_marker_lookup_without_a_home_directory(self):
+        data = self.base / "data"
+        data.mkdir()
+        with mock.patch.object(session_start.Path, "home", side_effect=RuntimeError("no home")):
+            with mock.patch.dict(os.environ, {"CLAUDE_PLUGIN_DATA": str(data)}):
+                self.assertIsNone(session_start.load_pro_mode_marker())
+                (data / "pro-mode.json").write_text('{"enabled": true}', encoding="utf-8")
+                self.assertIsNotNone(session_start.load_pro_mode_marker())
+
     def test_prompt_shows_path_date_and_overview(self):
         context = self.prompt_context("Prüfe bitte das Impressum")
         path = REPO / "knowledge" / "themen" / "impressum.md"
