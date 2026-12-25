@@ -1,5 +1,5 @@
 {
-  "catalog_version": "2026.11-1",
+  "catalog_version": "2026.12-1",
   "areas": [
     {
       "prefix": "IMP",
@@ -976,12 +976,12 @@
       "id": "SHOP-05",
       "area": "SHOP",
       "title": "Kündigungsschaltfläche für Abo-Verträge",
-      "description": "Wir prüfen, ob für Abo-Verträge eine Kündigungsschaltfläche vorhanden ist, und notieren ihre Beschriftung und wo sie steht. Als auffällig werten wir nur eine fehlende Schaltfläche. Lautet die Beschriftung anders als „Verträge hier kündigen“, ist es eine Rechtsfrage, ob sie gleichbedeutend und eindeutig ist; das erscheint höchstens als Hinweis mit Prüffrage für die Rechtsberatung. Für Finanzdienstleistungen gilt eine Ausnahme.",
+      "description": "Wir halten fest, ob und wo auf den öffentlich zugänglichen Seiten eine Kündigungsschaltfläche für Abo-Verträge sichtbar ist und wie sie beschriftet ist. Bereiche hinter einer Anmeldung, etwa ein Kundenkonto, sehen wir nicht. Finden wir öffentlich keine Schaltfläche oder eine andere Beschriftung als „Verträge hier kündigen“, erscheint das höchstens als Hinweis mit Prüffrage für die Rechtsberatung: Ist die Schaltfläche für Verbraucherinnen und Verbraucher mit bestehendem Vertrag leicht zugänglich, zum Beispiel im Kundenkonto, und eindeutig beschriftet? Für Finanzdienstleistungen gilt eine Ausnahme.",
       "legal_basis": [
         {
           "norm": "§ 312k BGB",
           "valid_from": "2022-07-01",
-          "kb_ref": "checklisten/audit-ecommerce.md:114"
+          "kb_ref": "themen/button-loesung.md:110,117"
         }
       ],
       "applies_if": [
@@ -990,9 +990,9 @@
       ],
       "always_run": false,
       "basis": "measurable",
-      "max_status": null,
+      "max_status": "notice",
       "not_applicable_reason": "Laut den Angaben zur Website werden dort keine Abo-Verträge mit Verbraucherinnen und Verbrauchern geschlossen.",
-      "retest_default": "Startseite und Fußzeile nach der Schaltfläche „Verträge hier kündigen“ durchsuchen und prüfen, ob sie ohne Anmeldung erreichbar ist."
+      "retest_default": "Startseite und Fußzeile nach der Schaltfläche „Verträge hier kündigen“ durchsuchen. Zusätzlich mit einem bestehenden Vertrag nachsehen, ob sie leicht zugänglich ist, zum Beispiel im Kundenkonto."
     },
     {
       "id": "SHOP-06",

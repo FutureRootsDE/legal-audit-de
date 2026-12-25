@@ -172,8 +172,9 @@ class ClientTestCommand(unittest.TestCase):
         self.assertIn("höchstens `notice`", rule)
 
     def test_button_and_notice_only_rules(self):
-        self.assertIn("**SHOP-02 (Bestellbutton), SHOP-04 (Widerrufsfunktion), SHOP-05 (Kündigungsschaltfläche):** "
+        self.assertIn("**SHOP-02 (Bestellbutton) und SHOP-04 (Widerrufsfunktion):** "
                       "`defect` nur, wenn die Schaltfläche fehlt.", self.text)
+        self.assertIn("**SHOP-05 (Kündigungsschaltfläche):** höchstens `notice`, nie `defect`", self.text)
         self.assertIn("**SEC-02 (HSTS) und SEC-08 (Sicherheitsmerkmale von Cookies):** höchstens `notice`", self.text)
 
     def test_scripts_addressed_via_plugin_root(self):

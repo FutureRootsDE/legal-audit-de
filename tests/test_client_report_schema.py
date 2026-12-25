@@ -83,8 +83,9 @@ class InputValidation(Base):
         self.assertTrue(any("Prüffrage" in i.message for i in issues))
 
     def test_defect_with_max_status_notice_is_error(self):
-        f = valid_findings(CAT, shop=True, results=[open_result("SHOP-07", "defect", "MED")])
-        self.assertIn("results[0].status", self.paths(f))
+        for test_id in ("SHOP-05", "SHOP-07"):
+            f = valid_findings(CAT, shop=True, results=[open_result(test_id, "defect", "MED")])
+            self.assertIn("results[0].status", self.paths(f), test_id)
 
     def test_not_applicable_from_model_is_error(self):
         none = {"id": "A11Y-02", "status": "none", "reason_kind": "not_applicable", "reason": "Kein Shop."}
