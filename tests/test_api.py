@@ -101,9 +101,9 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(res.detail, "HTTP 422 (invalid_parameter_value)")
         self.assertNotIn("pageIndex", res.detail)
 
-    def test_404_empty_body_means_no_hit(self):
+    def test_404_is_an_error_not_a_missing_hit(self):
         res = self.client(FakeFetch({"I ZR 159/24": (404, b"")})).lookup("BGH", "I ZR 159/24")
-        self.assertEqual((res.state, res.hits), ("ok", []))
+        self.assertEqual((res.state, res.detail), ("error", "HTTP 404"))
 
     def test_invalid_json_is_error(self):
         res = self.client(FakeFetch({"I ZR 159/24": (200, b"<html>")})).lookup("BGH", "I ZR 159/24")

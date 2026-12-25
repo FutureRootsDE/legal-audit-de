@@ -21,6 +21,7 @@ PAGE_SIZE = 50
 MAX_PAGES = 3
 ERROR_CODE_RE = re.compile(r"^[A-Za-z0-9_.-]{1,40}$")
 MAX_ERROR_CODES = 3
+REJECTED_STATUSES = frozenset({400, 422})  # the request was refused, the API itself is alive
 CACHE_TTL_SECONDS = DEFAULT_CACHE_TTL_DAYS * 24 * 3600
 
 
@@ -29,7 +30,8 @@ class ResponseShapeError(ValueError):
 
 
 def _norm_file_number(value: str) -> str:
-    return re.sub(r"\s+", " ", value).strip().casefold()
+    """Comparison form: "RiZ(R) 5/20" and "RiZ (R) 5/20" are the same file number."""
+    return re.sub(r"\s*\(", " (", re.sub(r"\s+", " ", value)).strip().casefold()
 
 
 def _error_detail(status: int, body: bytes) -> str:
@@ -47,7 +49,10 @@ def _error_detail(status: int, body: bytes) -> str:
 
 
 def parse_page(body: bytes) -> tuple[list[dict], int]:
-    """Validate one result page: returns (items, totalItems) or raises ResponseShapeError."""
+    """Validate one result page: returns (items, totalItems) or raises ResponseShapeError.
+
+    Only an explicit totalItems of 0 is an empty result; `{}` or a list without a count is an unexpected answer.
+    """
     try:
         data = json.loads(body.decode("utf-8"))
     except ValueError:
@@ -57,19 +62,20 @@ def parse_page(body: bytes) -> tuple[list[dict], int]:
     members = data.get("member") or []
     if not isinstance(members, list):
         raise ResponseShapeError("member ist kein Array")
-    try:
-        total = int(data.get("totalItems") or 0)
-    except (ValueError, TypeError):
-        raise ResponseShapeError("totalItems ist keine Zahl") from None
+    total = data.get("totalItems")
+    if isinstance(total, bool) or not isinstance(total, int) or total < 0:
+        raise ResponseShapeError("totalItems fehlt oder ist keine Anzahl")
+    if total and not members:
+        raise ResponseShapeError("Treffer gemeldet, aber member ist leer")
     return [_item_of(member) for member in members], total
 
 
 def _item_of(member: object) -> dict:
     if not isinstance(member, dict):
         raise ResponseShapeError("member-Eintrag ist kein Objekt")
-    item = member.get("item") or {}
+    item = member.get("item")
     if not isinstance(item, dict):
-        raise ResponseShapeError("item ist kein Objekt")
+        raise ResponseShapeError("item fehlt oder ist kein Objekt")
     numbers = item.get("fileNumbers") or []
     if not isinstance(numbers, list) or not all(isinstance(n, str) for n in numbers):
         raise ResponseShapeError("fileNumbers ist keine Liste von Texten")
@@ -116,9 +122,8 @@ class ApiClient(PoliteClient):
             if status is None:
                 self._consecutive_failures += 1
                 return LookupResult("error", [], detail)
-            if status == 404:
-                break
             if status != 200:
+                self._consecutive_failures += 0 if status in REJECTED_STATUSES else 1
                 return LookupResult("error", [], _error_detail(status, body))
             try:
                 items, total = parse_page(body)

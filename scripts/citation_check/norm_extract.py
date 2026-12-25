@@ -40,6 +40,7 @@ BGBL = re.compile(
 MIN_BGBL_YEAR = 2023
 OTHER_PARTS = (("nr", "nummer"), ("lit", "lit"), ("buchst", "lit"), ("alt", "alternative"), ("var", "alternative"),
                ("hs", "halbsatz"), ("halbs", "halbsatz"))
+MAX_LISTED_PART = 20  # inside a "§§" list a larger bare number is a paragraph, not a further Absatz, Satz or Nr.
 
 
 @dataclass(frozen=True)
@@ -91,6 +92,12 @@ def _is_law(word: str) -> bool:
     return bool(UNKNOWN_LAW.match(word)) and sum(c.isupper() for c in word) >= 2
 
 
+def _order(number: str) -> tuple[int, str]:
+    """Sort key of a paragraph number: 312j < 312k < 313."""
+    digits = re.match(r"\d+", number).group(0)
+    return int(digits), number[len(digits):]
+
+
 class _Scanner:
     """Collects items until a law abbreviation closes the group (feed returns it), else drops the group."""
 
@@ -103,6 +110,11 @@ class _Scanner:
         self.qual = ""
         self.conn = False  # the previous token was a connector (, / + und ...)
         self.num = False  # the previous token was a number
+        self.art: str | None = None  # article the current paragraphs belong to ("Art. 246a §§ 1, 2")
+        self.plural = False  # the current paragraphs were introduced by "§§"
+        self.group_start = 0  # index of the first item of the current "§§" list
+        self.last_part: str | None = None  # last number read for the current qualifier
+        self.continued = False  # that number was read as a continuation ("Abs. 2 und 3")
 
     def feed(self, kind: str, text: str) -> str | None:
         """Process one token; returns a law abbreviation when it closes the group."""
@@ -117,6 +129,8 @@ class _Scanner:
         under_article = bool(self.items) and self.items[-1].kind == "Art" and self.num and not self.conn
         if under_article:
             self.mode = "sub"
+            self.plural = text == "§§"
+            self.group_start = len(self.items) - 1
             return
         if self.items and self.conn:
             # "Art. 37-39, § 38 BDSG": the law belongs to the paragraphs, the bare articles are another law's
@@ -124,17 +138,27 @@ class _Scanner:
         else:
             self.reset()
         self.mode = "para"
+        self.art = None
+        self.plural = text == "§§"
+        self.group_start = len(self.items)
+        self.continued = False
 
     def _on_art(self, text: str) -> None:
         if not (self.items and self.conn):
             self.reset()
         self.mode = "art"
+        self.plural = False
+        self.continued = False
 
     def _on_q(self, text: str) -> None:
         if not self.items:
             return
         label = text.lower().rstrip(".")
+        if self.continued and self.num and label.startswith("abs"):
+            self._promote()  # "§§ 8 Abs. 1, 3 Abs. 2": an Absatz sign follows only a paragraph number
         self.mode = "qual"
+        self.last_part = None
+        self.continued = False
         self.qual = "abs" if label.startswith(("abs", "uabs")) else "satz" if label in ("s", "satz") else "other"
         if self.qual == "other":
             part = next((name for prefix, name in OTHER_PARTS if label.startswith(prefix)), "sonstiges")
@@ -152,17 +176,47 @@ class _Scanner:
 
     def _on_num(self, text: str) -> None:
         if self.mode == "qual":
-            self._qualifier(text)
+            if self.plural and self.conn and self._starts_paragraph(text):
+                self._add_paragraph(text)
+            else:
+                self.continued = self.plural and self.conn
+                self._qualifier(text)
         elif self.mode == "sub":
             last = self.items[-1]
             self.items[-1] = _Item("§", text, last.number)
+            self.art = last.number
             self.mode = "para"
         elif self.mode in ("para", "art") and not (self.num and not self.conn):
-            self.items.append(_Item("Art" if self.mode == "art" else "§", text))
+            self.items.append(_Item("Art", text) if self.mode == "art" else _Item("§", text, self.art))
         self.num = True
+
+    def _starts_paragraph(self, text: str) -> bool:
+        """Inside a "§§" list: is a bare number after a connector the next paragraph or a further Absatz/Satz/Nr.?
+
+        Both kinds of lists normally ascend. A number is a further part only if it follows the last part,
+        does not exceed the current paragraph and is small ("§§ 305 Abs. 2 und 3, 307").
+        """
+        if self.last_part is None:
+            return True  # "Abs. 1 lit. a, 5": letters are not continued by numbers
+        number = _order(text)
+        return (number > _order(self.items[-1].number) or number <= _order(self.last_part)
+                or number[0] > MAX_LISTED_PART)
+
+    def _add_paragraph(self, text: str) -> None:
+        self.items.append(_Item("§", text, self.art))
+        self.mode = "para"
+        self.continued = False
+
+    def _promote(self) -> None:
+        """Turn the last continued part number into a paragraph of its own."""
+        parts = {"abs": self.items[-1].absaetze, "satz": self.items[-1].saetze}.get(self.qual)
+        if parts:
+            parts.pop()
+        self._add_paragraph(self.last_part or "")
 
     def _qualifier(self, text: str) -> None:
         target = self.items[-1]
+        self.last_part = text
         if self.qual == "abs":
             target.absaetze.append(text)
         elif self.qual == "satz":
@@ -172,6 +226,8 @@ class _Scanner:
         if self.items and self.mode == "qual" and len(text) == 1 and text.islower():
             return None  # "lit. a", "Buchstabe b"
         if self.items and _is_law(text):
+            if self.continued and len(self.items) - self.group_start == 1:
+                self._promote()  # "§§ 8 Abs. 1, 3 UWG": the plural sign needs a second paragraph
             return text
         self.reset()
         return None

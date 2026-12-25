@@ -141,7 +141,7 @@ class ResponseShapeTests(ClientBase):
 
     def test_missing_optional_parts_are_still_fine(self):
         self.assertEqual(self.lookup({"totalItems": 0}).state, "ok")
-        self.assertEqual(self.lookup({"member": [{}], "totalItems": 1}).state, "ok")
+        self.assertEqual(self.lookup({"member": [{"item": {}}], "totalItems": 1}).state, "ok")
 
 
 class RedirectTests(unittest.TestCase):
