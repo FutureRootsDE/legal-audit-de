@@ -14,6 +14,9 @@ TRIGGERS = CONFIG["triggers"]
 # INDEX.md is loaded by the SessionStart hook.
 WITHOUT_TRIGGER = {"INDEX.md"}
 MAX_SECONDS = 1.0
+MAX_PROMPT_CHARS = 20_000  # what prompt_submit.py passes to the patterns
+MAX_SECONDS_PER_PROMPT = 0.3
+FILLERS = ("-", " ", ".", "§ ", "1")
 
 POSITIVE = {
     "Sind die Cookies ohne Einwilligung ok?": "themen/cookie-consent.md",
@@ -59,6 +62,21 @@ POSITIVE = {
     "Checkliste für unsere REST-API": "checklisten/audit-api.md",
     "API-Nutzungsbedingungen": "checklisten/audit-api.md",
     "Show the knowledge base overview": "en/SUMMARY.md",
+    "Unser Cookiebanner prüfen": "themen/cookie-consent.md",
+    "Texte des Cookie-Banners": "themen/cookie-consent.md",
+    "Fällt der Chatbot unter den AI-Act?": "gesetze/ai-act.md",
+    "Pflichten nach dem AI Act": "gesetze/ai-act.md",
+    "Was fordert die KI-VO?": "gesetze/ai-act.md",
+    "KI-Verordnung Art. 50": "gesetze/ai-act.md",
+    "NIS 2 Richtlinie": "gesetze/nis2-bsig.md",
+    "Sind wir von NIS-2 betroffen?": "gesetze/nis2-bsig.md",
+    "NIS2-Richtlinie": "gesetze/nis2-bsig.md",
+    "Plausible Analytics ohne Banner": "themen/tracking-analytics.md",
+    "Script von plausible.io einbinden": "themen/tracking-analytics.md",
+    "Text- und Data-Mining": "themen/urheber-stockfoto.md",
+    "text and data mining opt": "themen/urheber-stockfoto.md",
+    "Text & Data Mining": "themen/urheber-stockfoto.md",
+    "text-data-mining": "themen/urheber-stockfoto.md",
 }
 NEGATIVE = [
     "Zeig mir die roadmap für Q3", "a savvy developer", "Die Kugel rollt", "Setze einen Marker im Code",
@@ -68,11 +86,35 @@ NEGATIVE = [
     "CPU profiling mit py-spy", "Lighthouse scoring erklären", "Generate an OpenAPI client", "Fix the REST API test",
     "Der Flutter Build schlägt fehl", "react-native upgrade", "Write an English summary of this file",
     "Crawl die Seite", "art 15 of the series", "Push den Branch in den Store", "Zeile 37a im Log",
+    "a plausible explanation", "Is this plausible?", "Mach einen KI-Vorschlag", "KI Vorlage bauen",
+    "Tennis 2 Spieler", "context and data model",
 ]
 ADVERSARIAL = ["recht am eigenen ", "foto ", "zitat ", "zertifikat ", "saas tool ", "welches tool ", "n8n ",
                "landing page ", "datenschutz ", "scraping ", "kanzlei ", "anwalt ", "blog ", "ai ", "text ",
                "a", " ", "-", "art. ", "§ ", "technisch",
                "flutter ", "rest api ", "profiling ", "scoring ", "§ 26 abs. ", "art. 15 ", "in app ", "push "]
+
+
+def literal_prefixes(pattern: str) -> set[str]:
+    """Literals of the pattern, alone and joined with their successors, to reach inner quantifiers."""
+    plain = re.sub(r"\(\?[^():]*[:)]?|\\[A-Za-z]|\{[^}]*\}|\[[^\]]*\]", " ", pattern)
+    words = re.findall(r"§|\d+|[^\W\d_]{2,}", plain)  # no single letters like (ä|a|ae)
+    return {" ".join(words[i:i + n]) for n in (1, 2, 3) for i in range(len(words) - n + 1)}
+
+
+def pathological_prompts(pattern: str):
+    for filler in FILLERS:
+        yield (filler * MAX_PROMPT_CHARS)[:MAX_PROMPT_CHARS]
+    for prefix in sorted(literal_prefixes(pattern)):
+        yield (f"{prefix} " * MAX_PROMPT_CHARS)[:MAX_PROMPT_CHARS]
+        for filler in FILLERS:
+            yield (prefix + filler * MAX_PROMPT_CHARS)[:MAX_PROMPT_CHARS]
+
+
+def search_seconds(pattern: str, text: str) -> float:
+    start = time.perf_counter()
+    re.search(pattern, text)
+    return time.perf_counter() - start
 
 
 def files_for(prompt: str) -> set[str]:
@@ -119,6 +161,15 @@ class TriggerHygiene(unittest.TestCase):
                 start = time.perf_counter()
                 re.search(trigger["pattern"], text)
                 self.assertLess(time.perf_counter() - start, MAX_SECONDS, (part, trigger["pattern"]))
+
+    def test_every_pattern_is_fast_on_pathological_prompts(self):
+        for trigger in TRIGGERS:
+            pattern = trigger["pattern"]
+            with self.subTest(pattern):
+                for text in pathological_prompts(pattern):
+                    # Measure again before failing: one slow run can be the machine.
+                    if search_seconds(pattern, text) >= MAX_SECONDS_PER_PROMPT:
+                        self.assertLess(search_seconds(pattern, text), MAX_SECONDS_PER_PROMPT, repr(text[:40]))
 
 
 if __name__ == "__main__":

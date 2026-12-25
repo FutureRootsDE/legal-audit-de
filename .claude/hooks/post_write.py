@@ -35,7 +35,7 @@ DISCLAIMER_EXEMPT = re.compile(r"(?:^|/)(?:README(?:\.[^./]+)?|INDEX|tool-katalo
 DISCLAIMER_HEAD = re.compile(r"Haftungsausschluss", re.IGNORECASE)
 DISCLAIMER_BODY = re.compile(r"Keine\s+Rechtsberatung", re.IGNORECASE)
 DISCLAIMER_MAX_LINES = 40
-FINDING_ID = re.compile(r"^## Finding (F-\d{3})", re.MULTILINE)
+FINDING_ID = re.compile(r"^## Finding (F-\d{3,}\w*)", re.MULTILINE)  # whole token: F-100 is not F-1000
 
 
 def target_path(event: dict) -> Path | None:

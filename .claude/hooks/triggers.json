@@ -4,7 +4,7 @@
   "limits": { "max_files": 4, "max_chars": 9000 },
   "triggers": [
     {
-      "pattern": "(?i)(\\b(cookies?|consent|einwilligung(en)?|tcf)\\b|(?-i:\\bCMP\\b))",
+      "pattern": "(?i)(\\bcookie(banner|hinweis|richtlinie)|\\b(cookies?|consent|einwilligung(en)?|tcf)\\b|(?-i:\\bCMP\\b))",
       "files": ["themen/cookie-consent.md", "urteile/bgh-cookie-einwilligung.md"]
     },
     {
@@ -16,7 +16,7 @@
       "files": ["themen/agb-muster.md", "gesetze/bgb-agb.md"]
     },
     {
-      "pattern": "(?i)(\\b(tracking|analytics|plausible|matomo|hotjar)\\b|\\b(meta|facebook|tiktok|linkedin|tracking)[-\\s]*pixel)",
+      "pattern": "(?i)(\\b(tracking|analytics|matomo|hotjar)\\b|\\bplausible\\.io\\b|\\b(meta|facebook|tiktok|linkedin|tracking)[-\\s]*pixel)",
       "files": ["themen/tracking-analytics.md"]
     },
     {
@@ -24,7 +24,7 @@
       "files": ["themen/drittland-transfer.md", "urteile/eugh-schrems-ii.md"]
     },
     {
-      "pattern": "(?i)(\\bai\\s*act\\b|\\bki[-\\s]*(vo|verordnung|transparenz)|\\bgpt\\b|\\bmistral\\b|\\bllm\\b|chatgpt)",
+      "pattern": "(?i)(\\bai[-\\s]*act\\b|\\bki[-\\s]*(vo\\b|verordnung|transparenz)|\\bgpt\\b|\\bmistral\\b|\\bllm\\b|chatgpt)",
       "files": ["themen/ki-transparenz.md", "gesetze/ai-act.md"]
     },
     {
@@ -72,11 +72,11 @@
       "files": ["themen/barrierefreiheit.md", "gesetze/bfsg.md"]
     },
     {
-      "pattern": "(?i)(urheber|bildrecht|stockfoto|§\\s*44b|text[-\\s]*(and|und|&)?[-\\s]*data[-\\s]*mining|creative\\s*commons)",
+      "pattern": "(?i)(urheber|bildrecht|stockfoto|§\\s*44b|text[-\\s]*((and|und|&)[-\\s]*)?data[-\\s]*mining|creative\\s*commons)",
       "files": ["themen/urheber-stockfoto.md", "themen/ki-content.md", "gesetze/urhg.md"]
     },
     {
-      "pattern": "(?i)(\\bnis-?2\\b|\\bkritis\\b|\\bit[-\\s]*sicherheit|\\bbsig\\b)",
+      "pattern": "(?i)(\\bnis[-\\s]?2\\b|\\bkritis\\b|\\bit[-\\s]*sicherheit|\\bbsig\\b)",
       "files": ["gesetze/nis2-bsig.md"]
     },
     {
