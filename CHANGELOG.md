@@ -6,6 +6,57 @@ Alle nennenswerten Aenderungen am Plugin **legal-audit-de** werden in diesem Dok
 
 ---
 
+## [1.6.0] (2026-12-25)
+
+Minor-Release: Hooks arbeiten im installierten Plugin zuverlässig, neun neue KB-Dateien, Release-Gate in der CI.
+
+### Behoben
+
+- **Hooks:** Knowledge Base und Trigger kommen immer aus dem Plugin-Ordner, nie aus dem Projekt des Nutzers. Bisher suchten die Hooks beides unter `CLAUDE_PROJECT_DIR` und fanden im installierten Plugin nichts. Pfade außerhalb der Knowledge Base werden abgewiesen.
+- **Hook-Ausgabe:** `prompt_submit.py` gibt höchstens 9.000 Zeichen aus (Pfad, Prüfstand und Auszug für bis zu 4 Dateien, weitere Treffer als Pfadliste), `session_start.py` hält den INDEX unter 9.500 Zeichen. Claude Code lagert längere Ausgaben aus und zeigt nur eine Vorschau.
+- **`post_write.py`:** Warnungen erreichen Claude jetzt als JSON-Ausgabe; `knowledge/`, `templates/` und `audits/` werden nur in legal-audit-de-Arbeitsumgebungen geprüft.
+- **Befehle, Agents und Skills:** Skripte und Vorlagen werden über `${CLAUDE_PLUGIN_ROOT}` adressiert. Agents nutzen den Modell-Alias `opus` statt fester Modell-IDs.
+- **`audit-compare.py`:** vergleicht nur Audits mit exakt demselben Projektnamen und nie mit der Kopie des laufenden Audits.
+- **`legal-status.py`:** veraltet ist eine Datei, deren `verifiziert-am` 90 Tage oder älter ist, fehlt oder ungültig ist; Teilverifikationen werden zusätzlich ausgewiesen.
+- **Zitatprüfung:** `§§`-Aufzählungen und BGH-Aktenzeichen ohne Senatszahl werden erkannt; leere API-Antworten und HTTP 404 gelten als Fehler.
+- **Anwalts-Briefing:** Roh-HTML aus den Audit-Dateien wird gefiltert, die HTML-Datei hat eine Content Security Policy.
+- **Pre-Commit-Hook für Zielprojekte:** Das Audit-Alter stammt aus dem Datum im Audit statt aus dem Änderungsdatum der Datei.
+- **Codex-Agents:** Der Modellhinweis (`model_note`) erscheint wieder.
+
+### Neu
+
+- **`scripts/legal_paths.py`:** gemeinsame Pfadlogik; das Audit-Archiv liegt außerhalb des Plugin-Cache (`LEGAL_AUDIT_HOME`, vorhandener Ordner `audits/`, `CLAUDE_PLUGIN_DATA`, sonst `~/.legal-audit-de/audits`).
+- **`scripts/kb-freshness.py`** und Workflow `kb-freshness.yml`: meldet wöchentlich KB-Dateien, deren Verifikation fällig ist.
+- **Trigger:** 65 Muster, enger gefasst und gegen Fehlalarme getestet; jede KB-Datei ist erreichbar. Hooks sind auch im Clone-Modus registriert und gegen doppelte Ausgaben geschützt.
+- **Codebase-Typen:** Mobile App und API/Backend werden erkannt und mit eigener Checkliste geprüft.
+- **`/legal-update`** weist im installierten Plugin darauf hin, dass Änderungen im Plugin-Cache landen.
+- **CI:** Release-Gate (Tests, Sync-Checks, Tag gleich Version), Actions per Commit-SHA gepinnt, Tests auf Ubuntu und Windows, Job „Plugin im Fremdprojekt“, `.gitattributes` für einheitliche Zeilenenden. Eine unlesbare oder fehlende Knowledge Base lässt den Platzhalter-Scan scheitern.
+
+### Wissensdatenbank
+
+- **Neue Dateien:** `gesetze/cra.md` (VO (EU) 2024/2847), `gesetze/produkthaftung.md` (ProdHaftG 2026), `gesetze/p2b-vo.md` (VO (EU) 2019/1150), `themen/auskunftsanspruch.md`, `themen/automatisierte-entscheidung.md`, `themen/beschaeftigtendatenschutz.md`, `checklisten/audit-mobile-app.md`, `checklisten/audit-api.md` und die englische Kurzübersicht `en/SUMMARY.md`.
+- **Rechtsstand 2026-12-25 in 26 Bestandsdateien:** KI-VO-Fristen zum 02.12.2026 als eingetreten gefasst, BGH VI ZR 97/22, EuGH C-655/23 und C-703/25 P, Art. 30 Abs. 5 DSGVO als beschlossen und noch nicht in Kraft, tote Links behoben.
+- **Weitere Korrekturen:** § 37a BDSG und Wegfall von § 31 BDSG, Fassungsangabe zum BSIG (BGBl. 2026 I Nr. 355), Datum der EDSA-Leitlinien 01/2022, Querverweise auf die neuen Dateien.
+- **Bestand:** 74 Dateien plus `INDEX.md`, 53 offene Verifikationsmarker in 37 Dateien.
+
+### Verhaltensänderungen
+
+- Der UserPromptSubmit-Hook zeigt Auszüge statt ganzer KB-Dateien. Den Volltext lädt Claude per Read oder `/legal-kb`.
+- Bilder erscheinen im Anwalts-Briefing als Text.
+- Neue Exit-Codes: `verify-citations.py --strict` endet mit 4, wenn Zitate nicht prüfbar waren; `find-placeholders.py` endet mit 1 bei unlesbaren Dateien und mit 2 bei fehlender oder leerer Knowledge Base.
+- Die Check-Namen in GitHub tragen bei Jobs mit Matrix den Zusatz des Betriebssystems, etwa `(ubuntu-latest)`. Regeln für geschützte Branches müssen angepasst werden.
+- Die Shell-Wrapper der Hooks (`.sh`) sind entfernt.
+
+### Bekannte Grenzen
+
+- Das Release wurde nicht in einer echten Claude-Code-Sitzung als installiertes Plugin getestet, nur über simulierte Hook-Aufrufe in einem Fremdprojekt.
+- Die geänderten Workflows sind noch nicht auf GitHub gelaufen.
+- `/legal-update` schreibt im installierten Plugin in den Plugin-Cache; diese Änderungen gehen beim Update verloren. KB-Pflege gehört in einen Klon des Repos.
+- Der Pro-Mode nutzt dasselbe Modell wie der Default und ändert dessen Kontextfenster nicht.
+- Eine KB-Datei ist veraltet (`themen/tool-katalog.md`), `themen/beschaeftigtendatenschutz.md` ist nur teilverifiziert und zählt deshalb ebenfalls als veraltet. 48 Dateien tragen eine Teilverifikation, 53 Verifikationsmarker sind offen.
+
+---
+
 ## [1.5.1] (2026-12-23)
 
 Patch-Release: Frontmatter der Agents und Befehle, Textkorrekturen.
