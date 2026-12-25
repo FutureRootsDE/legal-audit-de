@@ -37,10 +37,10 @@ Minor-Release: Hooks arbeiten im installierten Plugin zuverlässig, neun neue KB
 
 - **Neue Dateien:** `gesetze/cra.md` (VO (EU) 2024/2847), `gesetze/produkthaftung.md` (ProdHaftG 2026), `gesetze/p2b-vo.md` (VO (EU) 2019/1150), `themen/auskunftsanspruch.md`, `themen/automatisierte-entscheidung.md`, `themen/beschaeftigtendatenschutz.md`, `checklisten/audit-mobile-app.md`, `checklisten/audit-api.md` und die englische Kurzübersicht `en/SUMMARY.md`.
 - **Rechtsstand 2026-12-25 in 26 Bestandsdateien:** KI-VO-Fristen zum 02.12.2026 als eingetreten gefasst, BGH VI ZR 97/22, EuGH C-655/23 und C-703/25 P, Art. 30 Abs. 5 DSGVO als unterzeichnet und noch nicht im Amtsblatt veröffentlicht (Prüfstand 2026-12-26), tote Links behoben.
-- **Weitere Korrekturen:** § 37a BDSG und Wegfall von § 31 BDSG, Fassungsangabe zum BSIG (BGBl. 2026 I Nr. 355), Datum der EDSA-Leitlinien 01/2022, Querverweise auf die neuen Dateien.
-- **Kündigungsschaltfläche (§ 312k BGB), Korrektur eines Fehlers, der schon in v1.5.1 stand:** Nach BGH I ZR 243/25 (Leitsatz 3) entsteht die Pflicht grundsätzlich erst nach Vertragsschluss. Berichtigt in `themen/button-loesung.md`, `gesetze/bgb-agb.md` und den Checklisten.
+- **Weitere Korrekturen:** § 37a BDSG und Wegfall von § 31 BDSG, Fassungsangabe zum BSIG (zuletzt geändert durch BGBl. 2026 I Nr. 364, in Kraft seit 03.12.2026; zwei offene Punkte dazu tragen Verifikationsmarker), Datum der EDSA-Leitlinien 01/2022, Querverweise auf die neuen Dateien.
+- **Kündigungsschaltfläche (§ 312k BGB), Korrektur eines Fehlers, der schon in v1.5.1 stand:** Nach BGH I ZR 243/25 (Leitsatz 3) entsteht die Pflicht grundsätzlich erst nach Vertragsschluss. Auf der Website muss die Schaltfläche nach der Gesetzesbegründung (BT-Drs. 19/30840, S. 18) ohne vorherige Anmeldung erreichbar sein. Berichtigt in `themen/button-loesung.md`, `gesetze/bgb-agb.md` und den Checklisten.
 - **Weitere Korrekturen aus unabhängiger Zweitprüfung:** CRA (Open-Source-Ausnahme nach Art. 32 Abs. 5, Berichtigungen der deutschen Fassung, Eigenmarken, Verbandsklagen), § 20 Abs. 3 ProdHaftG, BGH VI ZR 97/22, Reichweite des künftigen Art. 30 Abs. 5 DSGVO.
-- **Bestand:** 74 Dateien plus `INDEX.md`, 55 offene Verifikationsmarker in 38 Dateien.
+- **Bestand:** 74 Dateien plus `INDEX.md`, 57 offene Verifikationsmarker in 38 Dateien.
 
 ### Verhaltensänderungen
 
@@ -59,7 +59,7 @@ Minor-Release: Hooks arbeiten im installierten Plugin zuverlässig, neun neue KB
 - `/legal-update` schreibt im installierten Plugin in den Plugin-Cache; diese Änderungen gehen beim Update verloren. KB-Pflege gehört in einen Klon des Repos.
 - Der Status `NORM_AMBIGUOUS` erfasst auch Listen, in denen eine Zahl bis 99 in keiner Lesart eine gültige Norm ergibt (Beispiel: `§§ 8 Abs. 1, 95 UWG`). Solche Fälle werden gemeldet, aber nicht als Fehler gewertet; v1.5.1 prüfte diese Stellen ebenfalls nicht. Geplant ist, beide Lesarten nachzuschlagen.
 - Der Pro-Mode nutzt dasselbe Modell wie der Default und ändert dessen Kontextfenster nicht.
-- Drei KB-Dateien gelten als veraltet: `themen/tool-katalog.md` sowie `themen/beschaeftigtendatenschutz.md` und `checklisten/audit-mobile-app.md`, die nur teilverifiziert sind. 70 Dateien sind aktuell, 48 tragen eine Teilverifikation, 55 Verifikationsmarker in 38 Dateien sind offen.
+- Drei KB-Dateien gelten als veraltet: `themen/tool-katalog.md` sowie `themen/beschaeftigtendatenschutz.md` und `checklisten/audit-mobile-app.md`, die nur teilverifiziert sind. 70 Dateien sind aktuell, 48 tragen eine Teilverifikation, 57 Verifikationsmarker in 38 Dateien sind offen.
 
 ---
 
