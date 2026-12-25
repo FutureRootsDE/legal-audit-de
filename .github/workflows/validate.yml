@@ -13,11 +13,18 @@ permissions:
 jobs:
   sync-check:
     name: Platform-Adapter Sync-Check
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Verify .codex/ and .github/prompts/ are in sync with .claude/
@@ -25,11 +32,18 @@ jobs:
 
   citation-script-tests:
     name: Zitatpruefung Unit-Tests (ohne Netzwerk)
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Run offline unit tests (scripts/verify-citations.py and scripts/citation_check/)
@@ -37,11 +51,18 @@ jobs:
 
   pro-variants-check:
     name: Pro-Mode Agent-Variant Drift-Check
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Verify .claude/agents/*-pro.md are in sync with 1M variants
@@ -49,11 +70,18 @@ jobs:
 
   pro-mode-toggle-smoke:
     name: Pro-Mode Toggle Smoke-Test
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Roundtrip enable -> status -> disable -> status
@@ -71,11 +99,60 @@ jobs:
           python scripts/legal-status.py --json \
             | python -c "import sys,json; d=json.load(sys.stdin); pm=d['pro_mode']; assert pm['variants_complete'] is True, 'pro variants missing'; assert pm['enabled'] is False, 'state should be off after smoke'; print('legal-status OK')"
 
+  plugin-in-foreign-project:
+    name: Plugin im Fremdprojekt (Hooks)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Plugin im Fremdprojekt
+        shell: python
+        run: |
+          # Run the hooks the way an installed plugin does: cwd and CLAUDE_PROJECT_DIR are an empty foreign project.
+          import json, os, subprocess, sys, tempfile
+          from pathlib import Path
+
+          plugin = Path(os.environ["GITHUB_WORKSPACE"])
+          knowledge = plugin / "knowledge"
+
+          def first_heading(path):
+              lines = path.read_text(encoding="utf-8").splitlines()
+              return next(line for line in lines if line.startswith("# "))
+
+          def run_hook(name, payload, project):
+              env = {**os.environ, "CLAUDE_PROJECT_DIR": project, "CLAUDE_PLUGIN_ROOT": str(plugin)}
+              result = subprocess.run([sys.executable, str(plugin / ".claude" / "hooks" / name)], cwd=project, env=env,
+                                      input=json.dumps(payload), capture_output=True, text=True, encoding="utf-8",
+                                      timeout=60)
+              if result.returncode != 0:
+                  sys.exit(f"FAIL: {name} exit {result.returncode}: {result.stderr}")
+              if not result.stdout.strip():
+                  sys.exit(f"FAIL: {name} produced no output in a foreign project")
+              return json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
+
+          checks = [
+              ("session_start.py", {"hook_event_name": "SessionStart"}, knowledge / "INDEX.md"),
+              ("prompt_submit.py", {"hook_event_name": "UserPromptSubmit", "prompt": "Pruefe bitte den cookie banner"},
+               knowledge / "themen" / "cookie-consent.md"),
+          ]
+          with tempfile.TemporaryDirectory() as project:
+              for name, payload, source in checks:
+                  if first_heading(source) not in run_hook(name, payload, project):
+                      sys.exit(f"FAIL: {name} does not deliver the content of {source.name}")
+                  print(f"OK: {name} delivers {source.name}")
+
   disclaimer-check:
     name: Disclaimer-Validation (Knowledge Base + Templates)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Verify disclaimer in legally-substantive KB files
         run: |
           # Nur in juristisch substantielle Dateien wird Disclaimer-Pflicht durchgesetzt:
@@ -103,9 +180,9 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Run placeholder scanner
@@ -121,8 +198,8 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "20"
       - name: Install markdownlint-cli
