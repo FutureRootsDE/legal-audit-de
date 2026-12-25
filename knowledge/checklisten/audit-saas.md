@@ -1,11 +1,11 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
+quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 gilt-fuer: SaaS-Anwendungen (Next.js/React, Node/Python-Backend, PostgreSQL, Cloud-Hosting)
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) erstellt. Es ist
@@ -101,7 +101,7 @@ Ziel: § 25 TDDDG + DSGVO sauber umgesetzt.
 
 ## Pass 5: KI-Spezifisch (AI Act — Verordnung (EU) 2024/1689)
 
-Anwendbarkeit (Stand 2026-11-14, inkl. Digital Omnibus on AI VO (EU) 2026/1744): Verbotene Praktiken (Art. 5) seit **02.02.2025** (zwei neue Verbote NCII/CSAM ab **02.12.2026**); KI-Kompetenz (Art. 4) seit **02.02.2025**, seit 27.07.2026 Verhaltenspflicht ("Massnahmen ergreifen"); GPAI-Pflichten Art. 51 ff. seit **02.08.2025**; **Art. 50 Transparenzpflichten seit 02.08.2026 anwendbar** (Altbestand-Nachruestung Markierung Art. 50 Abs. 2 bis **02.12.2026** gem. Art. 111 Abs. 4); Hochrisiko Anhang III **verschoben auf 02.12.2027**, Anhang I **verschoben auf 02.08.2028**.
+Anwendbarkeit (Stand 2026-12-25, inkl. Digital Omnibus on AI VO (EU) 2026/1744): Verbotene Praktiken (Art. 5) seit **02.02.2025** (zwei neue Verbote NCII/CSAM seit **02.12.2026**); KI-Kompetenz (Art. 4) seit **02.02.2025**, seit 27.07.2026 Verhaltenspflicht ("Massnahmen ergreifen"); GPAI-Pflichten Art. 51 ff. seit **02.08.2025**; **Art. 50 Transparenzpflichten seit 02.08.2026 anwendbar** (auch fuer Altbestand: Nachruestfrist fuer die Markierung nach Art. 50 Abs. 2 gem. Art. 111 Abs. 4 am **02.12.2026** abgelaufen); Hochrisiko Anhang III **verschoben auf 02.12.2027**, Anhang I **verschoben auf 02.08.2028**.
 
 Falls das SaaS KI-Komponenten enthaelt (LLM-Integration, Klassifikation, Empfehlungen, Generierung):
 
@@ -110,7 +110,7 @@ Falls das SaaS KI-Komponenten enthaelt (LLM-Integration, Klassifikation, Empfehl
 - [ ] **Risiko-Klasse** bestimmt (Verboten / Hoch / Begrenzt / Minimal)
 - [ ] Bei **Limited Risk** (Chatbot, generative KI-Outputs): **Transparenzpflicht** Art. 50 AI Act
   - Nutzer-Hinweis "Sie interagieren mit einer KI" (Art. 50 Abs. 1)
-  - Generierte/manipulierte Bilder, Audio, Video als KI-Output maschinenlesbar markieren, soweit das SaaS selbst Anbieter des generierenden KI-Systems ist (Anbieterpflicht nach Art. 50 Abs. 2, seit 02.08.2026; als blosser Betreiber nur Art. 50 Abs. 4); Altbestand vor 02.08.2026 bis 02.12.2026 nachzuruesten (Art. 111 Abs. 4 i.d.F. VO (EU) 2026/1744)
+  - Generierte/manipulierte Bilder, Audio, Video als KI-Output maschinenlesbar markieren, soweit das SaaS selbst Anbieter des generierenden KI-Systems ist (Anbieterpflicht nach Art. 50 Abs. 2, seit 02.08.2026; als blosser Betreiber nur Art. 50 Abs. 4); Altbestand vor 02.08.2026 muss seit Fristablauf am 02.12.2026 ebenfalls nachgeruestet sein (Art. 111 Abs. 4 i.d.F. VO (EU) 2026/1744)
   - Deepfakes klar als kuenstlich erzeugt kennzeichnen (Art. 50 Abs. 4)
 - [ ] Bei **High Risk** (Anhang III: CV-Screening, Kredit-Scoring, Bildungs-Bewertung, etc., Pflichten seit Digital Omnibus erst ab **02.12.2027**; Anhang I ab **02.08.2028**): volle Konformitaetsbewertung, Risk Management System (Art. 9), Logs (Art. 12), menschliche Aufsicht (Art. 14), Daten-Governance (Art. 10) — Aufbau JETZT beginnen, nicht bis zum Geltungsdatum warten
 - [ ] **GPAI-Modelle** integriert (z.B. Claude, GPT-4): Provider-Compliance-Dokumentation einholen (technische Dokumentation, Trainings-Daten-Summary)
@@ -295,3 +295,7 @@ Siehe [[anwaelte-tools/fachanwaelte-it-recht]] und [[anwaelte-tools/kanzleien-sa
 
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): Consent-Gleichrangigkeit auf Art. 4 Nr. 11, Art. 7 DSGVO i. V. m. § 25 Abs. 1 TDDDG gestuetzt; I ZR 159/24 nur fuer die endgueltige Unwirksamkeit nach § 312j Abs. 4 BGB; § 312k Abs. 4 "sofort"; Erloeschen des Widerrufsrechts nach § 356 Abs. 5 und 6 BGB; Art. 50 Abs. 2 KI-VO als Anbieterpflicht; DSFA-Tatbestand Art. 35 Abs. 3 lit. a vollstaendig; BFSG-Kleinstunternehmen, BFSGV § 3 und Fundstelle der vier Prinzipien berichtigt; Aufbewahrungsfristen 8/10/6 Jahre; DSB-Schwelle § 38 Abs. 1 BDSG; Google-Fonts-Urteil auf Google Fonts beschraenkt; I ZR 163/19 gestrichen und mit Marker versehen.
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Consent-Banner-Ablehnoption einheitlich nach DSK, OH Digitale Dienste, Rn. 124, 125, 135 (Pruefpunkte und Finding; ersetzt die Formulierung des Vermerks oben); Widerrufsfunktion § 356a BGB auf CRIT, CRIT-Findings Kuendigungsbutton und Widerrufsfunktion; neue Pruefpunkte DSA (Art. 11 ff., 19) und NIS2/BSIG (Anlage 1 Nr. 6.1.4, § 28); Data Act mit Art. 2 Nr. 8 und Severity HIGH; SCC-Module nach DB (EU) 2021/914 statt fester Modulwahl; Drittlandspalte (Stripe, Mailchimp, PostHog); Consent-Nachweis, Logs, Backups und Account-Loeschung ohne gesetzliche Fristbehauptung (Art. 5 Abs. 1 lit. e, § 35 Abs. 3 BDSG); Verbote Art. 5 Abs. 1 KI-VO; DSFA-Hinweis Art. 35 Abs. 3 lit. a; Zitate § 51, § 63 UrhG; Honorarspannen gestrichen.
+
+## Aenderungsvermerk (2026-12-25)
+
+- Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).

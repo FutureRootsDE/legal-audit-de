@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://publications.europa.eu/resource/celex/62023TJ0553
 ecli: ECLI:EU:T:2025:831
 quellen-sekundaer:
@@ -7,9 +7,9 @@ quellen-sekundaer:
   - https://curia.europa.eu/juris/liste.jsf?num=C-703/25
   - https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32023D1795
 verifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [EU, DE]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) auf Basis oeffentlicher
@@ -37,7 +37,9 @@ geltungsbereich: [EU, DE]
 Das EuG hat die Nichtigkeitsklage des franzoesischen Abgeordneten Philippe
 Latombe **abgewiesen** und damit den DPF-Angemessenheitsbeschluss der
 Kommission erstinstanzlich bestaetigt. Gegen das Urteil ist das Rechtsmittel
-C-703/25 P beim EuGH anhaengig (eingelegt am 31.10.2025).
+C-703/25 P beim EuGH anhaengig (eingelegt am 31.10.2025; ABl. C, C/2025/6610,
+22.12.2025). Stand 2026-12-25 sind weder Schlussantraege noch ein Urteil im
+Cellar des Amts fuer Veroeffentlichungen verzeichnet.
 
 ## Tenor (sinngemaess)
 
@@ -118,8 +120,13 @@ C-703/25 P beim EuGH anhaengig (eingelegt am 31.10.2025).
   belegt.
 - Durchfuehrungsbeschluss (EU) 2023/1795 der Kommission vom 10.07.2023
   (CELEX:32023D1795).
-- Mitteilung zum Rechtsmittel C-703/25 P im Amtsblatt der EU, EUR-Lex
-  ELI `C/2025/6610`.
+- Mitteilung zum Rechtsmittel C-703/25 P im Amtsblatt der EU, Reihe C,
+  C/2025/6610 vom 22.12.2025 (ELI `C/2025/6610`; CELEX 62025CN0703), am
+  2026-12-25 im Volltext gelesen. Vier Rechtsmittelgruende, u. a.
+  Unabhaengigkeit des DPRC und seine Errichtung durch Gesetz (Art. 47 Abs. 2
+  GRCh, Art. 45 Abs. 2 DSGVO) sowie Sammelerhebung ohne vorherige Genehmigung
+  (Art. 7, 8 GRCh). Antraege: Aufhebung des Urteils und Nichtigerklaerung des
+  Beschlusses (EU) 2023/1795, hilfsweise Zurueckverweisung an das Gericht.
 
 ## Aenderungsvermerk
 
@@ -132,3 +139,6 @@ C-703/25 P beim EuGH anhaengig (eingelegt am 31.10.2025).
   "zwoelf Zwecke" gestrichen (im Urteil nicht auffindbar).
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2):
   Uebersicht der geprueften Klagegruende (2 bis 5) ergaenzt.
+- **2026-12-25**: Amtsblatt-Fundstelle mit Datum bestaetigt, Rechtsmittelgruende
+  und Antraege nach der Amtsblatt-Mitteilung ergaenzt, Verfahrensstand
+  (anhaengig) ueber die Cellar-Abfrage zu C-703/25 aktualisiert.

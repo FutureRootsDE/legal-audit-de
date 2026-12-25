@@ -1,11 +1,11 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/kurzpapiere.html
   - https://www.bfdi.bund.de/
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
 
@@ -35,6 +35,13 @@ Das Verzeichnis von Verarbeitungstätigkeiten (VVT) ist die interne Datenschutz-
 4. **keine** besonderen Kategorien (Art. 9) oder strafrechtlichen Daten (Art. 10)
 
 → In der Praxis: **Fast jedes Unternehmen braucht ein VVT**, weil die laufende Verarbeitung von Mitarbeiter- und Kundendaten selten „nur gelegentlich" ist.
+
+**Beschlossene Neufassung, noch nicht in Kraft (Stand 2026-12-25):** Die Verordnung zur Ausweitung von KMU-Erleichterungen (Verfahren 2025/0130(COD), PE-CONS 49/26) wurde am 24.11.2026 vom Parlament und am 11.12.2026 vom Rat angenommen und am 16.12.2026 unterzeichnet. Sie tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt in Kraft (Art. 8); bis zum 2026-12-25 war sie dort nicht veröffentlicht. Bis dahin gilt die oben dargestellte Fassung. Nach Art. 1 Nr. 2 lautet Art. 30 Abs. 5 DSGVO künftig im Kern:
+- Die Pflichten nach Abs. 1 und 2 gelten nicht für Unternehmen oder Einrichtungen mit weniger als **1000 Beschäftigten** (der Kommissionsvorschlag sah 750 vor).
+- Rückausnahme je Verarbeitungstätigkeit: Ein VVT bleibt Pflicht, soweit die spezifische Tätigkeit voraussichtlich ein **hohes Risiko** nach Art. 35 birgt, insbesondere in den Fällen des Art. 35 Abs. 3, und in jedem Fall bei Kerntätigkeiten, die nach Art. 37 Abs. 1 lit. b oder c einen Datenschutzbeauftragten erfordern.
+- Behörden und öffentliche Stellen sollen von der Ausnahme nicht profitieren (Erwägungsgründe).
+
+Nummer der Verordnung, Amtsblatt-Fundstelle und Tag des Inkrafttretens: <<VERIFIKATION AUSSTEHEND>> (Stand 2026-12-25; Prüfauftrag: EUR-Lex-Tagesausgaben Reihe L ab 28.12.2026, danach Abschnitt auf geltendes Recht umstellen).
 
 ### Zwei Perspektiven
 
@@ -168,3 +175,8 @@ Quelle der Daten: [Aktive Anmeldung via Double-Opt-In]
 - 2026-11-15: Korrekturen aus doppelter unabhängiger Prüfung (Runde 2):
   Abmahnrisiko zu C-21/23 im Vermerk vom 2026-11-14 nach dem Tenor
   praezisiert (Art. 30 DSGVO als Marktverhaltensregel ungeklaert).
+- 2026-12-25: Beschlossene Neufassung des Art. 30 Abs. 5 DSGVO ergaenzt
+  (PE-CONS 49/26, deutsche Fassung; Verfahrensdaten laut Legislative
+  Observatory des Parlaments; EUR-Lex-Tagesausgaben Reihe L vom 17. bis
+  23.12.2026, letzte abrufbare Ausgabe, ohne Treffer). Der Hinweis "nur Kommissionsvorschlag" im Vermerk vom
+  2026-11-14 ist damit ueberholt.

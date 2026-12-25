@@ -1,5 +1,6 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
+quelle-primaer: https://www.gesetze-im-internet.de/ttdsg/__25.html
 quellen-sekundaer:
   - https://usercentrics.com/de/
   - https://www.cookiebot.com/de/
@@ -8,6 +9,7 @@ quellen-sekundaer:
   - https://borlabs.io/borlabs-cookie/
   - https://complianz.io/
 verifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
 
@@ -198,3 +200,4 @@ Wenn ein Wechsel ansteht:
 - **2026-11-14** (Batch E3, Live-Pruefung): Jeden CMP-Eintrag live abgerufen. Usercentrics-Preisstaffel (Free / 7 / 15 / 30 / 50 EUR + Corporate) gegen usercentrics.com/de/preise/ bestaetigt. Cookiebot-Staffel (Free / 7 / 15 / 30 / 50 / 90 EUR, Premium Small aufwaerts je Domain) gegen cookiebot.com/de/pricing/ bestaetigt; Zugehoerigkeit zu Usercentrics A/S erneut bestaetigt. Osano-Sitz prazisiert: osano.com/plans nennt nur "Osano, Inc., Public Benefit Corp" plus UK- und International-Compliance-Gesellschaft, keine Stadt mehr (alte Angabe "Austin, Texas" entfernt). Klaro (klaro.org): BSD-3-Lizenz, Maintainer KIProtect, keine IAB-TCF-Zertifizierung bestaetigt. Borlabs-Produktseite zeigt aktuell weder konkrete Version noch die Jahres-Staffel, nur "ab 49 EUR" — Markierung als VERIFIKATION AUSSTEHEND gesetzt. Complianz (complianz.io): Firmensitz Groningen bestaetigt, neu Zugehoerigkeit zu iubenda eingetragen. Consent-O-Matic (consentomatic.au.dk): erreichbar, Aarhus-University-Entwicklung bestaetigt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): CMP als uebliches Mittel statt Pflicht (§ 25 Abs. 1 TDDDG); Klaro-Tarife oeffentlich; Borlabs unterstuetzt IAB TCF 2.4 laut Hersteller und ist in der TCF-Auswahl ergaenzt; Borlabs-Versionsnummer durch Verweis auf den Changelog ersetzt, Preisstaffel auf sechs Stufen netto, beide Verifikationsmarker entfernt; Usercentrics-TCF-Version durch Verweis auf die IAB-CMP-Liste ersetzt; Ablehnen-Button nicht mehr BGH I ZR 7/16 zugeordnet; Datum zu LG Muenchen I 3 O 17493/20 ergaenzt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Art. 7 und § 26 TDDDG / EinwV ergaenzt; TCF als branchenueblich statt gesetzliche Pflicht gefasst; Consent Mode als Vorgabe von Google ohne gesetzliche Pflicht, Jahr und Reichweite entfernt, Einstufung CRIT aufgehoben (jetzt MED); Embeds, Fonts, Geo-Targeting, Einwilligungsnachweis und Cookie-Banner auf Impressum/Datenschutzerklaerung norm- bzw. wortnah gefasst; Hinweis zu EU-Sitz und Unterauftragsverarbeitern ergaenzt.
+- **2026-12-25**: `quelle-primaer` ergaenzt (Leitnorm, URL abgerufen); Inhalte im Uebrigen nicht neu geprueft.

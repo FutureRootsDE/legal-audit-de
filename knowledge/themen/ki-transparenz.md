@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 quellen-sekundaer:
   - http://data.europa.eu/eli/reg/2026/1744/oj
@@ -10,11 +10,11 @@ quellen-sekundaer:
   - https://www.gesetze-im-internet.de/ki-mig/
   - https://recht.bund.de/bgbl/1/2026/223
 verifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 eli: http://data.europa.eu/eli/reg/2024/1689/oj
 eli-aendvo: http://data.europa.eu/eli/reg/2026/1744/oj
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) auf Basis oeffentlicher
@@ -26,12 +26,12 @@ eli-aendvo: http://data.europa.eu/eli/reg/2026/1744/oj
 >
 > **Status-Hinweis:** Art. 50 KI-VO ist seit **02.08.2026 anwendbar**. Chatbot-
 > Hinweise, Deepfake-Kennzeichnung und maschinenlesbare Markierung synthetischer
-> Inhalte sind damit bereits seit ueber drei Monaten geltendes Recht. Der
+> Inhalte sind damit bereits seit ueber vier Monaten geltendes Recht. Der
 > Digital Omnibus on AI (VO (EU) 2026/1744, in Kraft seit 27.07.2026 nach ihrem
 > Art. 4) hat die
 > Transparenzpflichten des Art. 50 Abs. 1 bis 4 inhaltlich **nicht entschaerft**;
-> er fuehrt lediglich in Art. 111 Abs. 4 eine Uebergangsfrist bis 02.12.2026 fuer
-> die maschinenlesbare Markierung durch generative KI-Systeme ein, die bereits
+> er enthielt lediglich in Art. 111 Abs. 4 eine (abgelaufene) Frist bis 02.12.2026 fuer
+> die maschinenlesbare Markierung durch generative KI-Systeme, die bereits
 > vor dem 02.08.2026 in Verkehr gebracht wurden. Wortlaut Art. 111 Abs. 4
 > KI-VO n. F. (Art. 1 Nr. 39 Buchst. b Omnibus-VO): "Anbieter von KI-Systemen,
 > einschließlich KI-Systemen mit allgemeinem Verwendungszweck, die synthetische
@@ -74,7 +74,7 @@ Die am **08.05.2026** veröffentlichten **Entwurf-Leitlinien der Kommission zu A
 
 **Pflicht:** Der Anbieter stellt sicher, dass die Ausgaben "in einem maschinenlesbaren Format gekennzeichnet und als künstlich erzeugt oder manipuliert erkennbar sind" (Art. 50 Abs. 2 Satz 1).
 
-**Übergangsfrist nach Art. 111 Abs. 4 KI-VO n. F. (eingefügt durch Art. 1 Nr. 39 Buchst. b Omnibus-VO, in Kraft 27.07.2026):** Anbieter von KI-Systemen (einschließlich GPAI), die synthetische Audio-, Bild-, Video- oder Textinhalte erzeugen und vor dem **02.08.2026** in Verkehr gebracht wurden, treffen die erforderlichen Maßnahmen, um Art. 50 Abs. 2 bis zum **02.12.2026** nachzukommen. Für Neuprodukte ab 02.08.2026 gilt die Pflicht sofort.
+**Übergangsfrist nach Art. 111 Abs. 4 KI-VO n. F. (eingefügt durch Art. 1 Nr. 39 Buchst. b Omnibus-VO, in Kraft 27.07.2026):** Anbieter von KI-Systemen (einschließlich GPAI), die synthetische Audio-, Bild-, Video- oder Textinhalte erzeugen und vor dem **02.08.2026** in Verkehr gebracht wurden, treffen die erforderlichen Maßnahmen, um Art. 50 Abs. 2 bis zum **02.12.2026** nachzukommen. Für Neuprodukte ab 02.08.2026 galt die Pflicht sofort. **Die Übergangsfrist ist abgelaufen (Stand 2026-12-25): Art. 50 Abs. 2 gilt jetzt auch für Altsysteme.**
 
 **Technische Loesungen (aufgegriffen im Code of Practice vom 10.06.2026):**
 - **C2PA** (Coalition for Content Provenance and Authenticity) — Metadaten
@@ -110,7 +110,7 @@ DSGVO-Anforderungen (Art. 9 DSGVO, besondere Kategorien personenbezogener Daten)
 
 **Texte (Art. 50 Abs. 4 Unterabs. 2):** Betreiber eines KI-Systems, das Text erzeugt oder manipuliert, "der veröffentlicht wird, um die Öffentlichkeit über Angelegenheiten von öffentlichem Interesse zu informieren", muessen offenlegen, dass der Text kuenstlich erzeugt oder manipuliert wurde. Ausnahme (Wortlaut): "Diese Pflicht gilt nicht, wenn die Verwendung zur Aufdeckung, Verhütung, Ermittlung oder Verfolgung von Straftaten gesetzlich zugelassen ist oder wenn die durch KI erzeugten Inhalte einem Verfahren der menschlichen Überprüfung oder redaktionellen Kontrolle unterzogen wurden und wenn eine natürliche oder juristische Person die redaktionelle Verantwortung für die Veröffentlichung der Inhalte trägt."
 
-**Zusatz-Verbote ab 02.12.2026 (Art. 113 Abs. 3 Buchst. a KI-VO n. F.):** Durch Art. 1 Nr. 7 VO (EU) 2026/1744 wird Art. 5 Abs. 1 Unterabs. 1 KI-VO um die Buchstaben **ba** (nicht einvernehmliche intime Bildnisse, NCII) und **bb** (Material i. S. v. Art. 2 Buchst. c und e RL 2011/93/EU, CSAM) ergänzt. Die neuen Abs. 1a und 1b konkretisieren die Voraussetzungen: Inverkehrbringen/Inbetriebnahme eines solchen KI-Systems ist **nur** verboten, wenn (i) die Erzeugung oder Manipulation die **Zweckbestimmung** des Systems ist oder (ii) sie aufgrund Gestaltung, Training, Architektur, Fähigkeiten oder nutzerseitiger Funktionen ein nach vernünftigem Ermessen absehbares und reproduzierbares Ergebnis ist, ohne dass erhebliche technische Änderungen erforderlich sind, **und** das System nicht über zumutbare und angemessene technische Sicherheitsmaßnahmen und andere Schutzvorkehrungen verfügt, um dies ... zuverlässig zu verhindern ... **Verwendung** ist nur verboten, wenn der Betreiber das System zu genau diesem Zweck einsetzt. Die Buchstaben ba und bb erfassen damit nicht jeden nicht-einvernehmlichen intimen Deepfake pauschal, sondern knüpfen an die Systemgestaltung bzw. Zweckbestimmung an.
+**Zusatz-Verbote seit 02.12.2026 (Art. 113 Abs. 3 Buchst. a KI-VO n. F.):** Durch Art. 1 Nr. 7 VO (EU) 2026/1744 wird Art. 5 Abs. 1 Unterabs. 1 KI-VO um die Buchstaben **ba** (nicht einvernehmliche intime Bildnisse, NCII) und **bb** (Material i. S. v. Art. 2 Buchst. c und e RL 2011/93/EU, CSAM) ergänzt. Die neuen Abs. 1a und 1b konkretisieren die Voraussetzungen: Inverkehrbringen/Inbetriebnahme eines solchen KI-Systems ist **nur** verboten, wenn (i) die Erzeugung oder Manipulation die **Zweckbestimmung** des Systems ist oder (ii) sie aufgrund Gestaltung, Training, Architektur, Fähigkeiten oder nutzerseitiger Funktionen ein nach vernünftigem Ermessen absehbares und reproduzierbares Ergebnis ist, ohne dass erhebliche technische Änderungen erforderlich sind, **und** das System nicht über zumutbare und angemessene technische Sicherheitsmaßnahmen und andere Schutzvorkehrungen verfügt, um dies ... zuverlässig zu verhindern ... **Verwendung** ist nur verboten, wenn der Betreiber das System zu genau diesem Zweck einsetzt. Die Buchstaben ba und bb erfassen damit nicht jeden nicht-einvernehmlichen intimen Deepfake pauschal, sondern knüpfen an die Systemgestaltung bzw. Zweckbestimmung an.
 
 ### Art. 50 Abs. 5 — Barrierefreiheit
 
@@ -132,7 +132,7 @@ Die Befolgung eines Praxisleitfadens kann den Nachweis der Einhaltung erleichter
 - **Emotionserkennung in Sales-Tools**: verboten, soweit Emotionen von Beschaeftigten am Arbeitsplatz abgeleitet werden (Art. 5 Abs. 1 Buchst. f KI-VO); gegenueber Kunden Hochrisiko (Anhang III Nr. 1 Buchst. c) und informationspflichtig (Art. 50 Abs. 3)
 - **KI-Kompetenz Art. 4** nicht dokumentiert: Pflicht bleibt bestehen, nur Formulierung durch Omnibus von "stellen sicher" zu "ergreifen Massnahmen" entschaerft — Schulungsdokumentation bleibt faktisch notwendig
 - **Keine Dokumentation**, dass Kennzeichnung umgesetzt ist — bei Behoerdenanfrage nicht nachweisbar
-- **Legacy-Systeme vor 02.08.2026** ohne Nachruestungs-Plan bis 02.12.2026 (Art. 111 Abs. 4, nur Art. 50 Abs. 2, nur Anbieter)
+- **Legacy-Systeme vor 02.08.2026** ohne umgesetzte Nachruestung (Frist am 02.12.2026 abgelaufen, Art. 111 Abs. 4, nur Art. 50 Abs. 2, nur Anbieter)
 
 ## Empfohlene Elemente (Umsetzung von Art. 50 Abs. 1 KI-VO)
 
@@ -161,7 +161,7 @@ Fuer **KI-generierten Text im CMS**:
 
 ## Relevanz fuer Codebase-Typen
 
-- **Next.js SaaS**: Art. 50 Abs. 1 bei Chatbot; Abs. 2 bei Bild-/Textgenerierung nur, soweit die SaaS als Anbieter selbst das generierende KI-System bereitstellt. Hohe Relevanz. Altbestand: nur die maschinenlesbare Markierung nach Art. 50 Abs. 2 fuer generative Systeme, die vor dem 02.08.2026 in Verkehr gebracht wurden, bis 02.12.2026 nachruesten (Art. 111 Abs. 4; nur Anbieter). Fuer Art. 50 Abs. 1, 3, 4 gilt keine Uebergangsfrist.
+- **Next.js SaaS**: Art. 50 Abs. 1 bei Chatbot; Abs. 2 bei Bild-/Textgenerierung nur, soweit die SaaS als Anbieter selbst das generierende KI-System bereitstellt. Hohe Relevanz. Altbestand: nur die maschinenlesbare Markierung nach Art. 50 Abs. 2 fuer generative Systeme, die vor dem 02.08.2026 in Verkehr gebracht wurden, musste bis 02.12.2026 nachgeruestet sein (Art. 111 Abs. 4; nur Anbieter); die Frist ist abgelaufen. Fuer Art. 50 Abs. 1, 3, 4 galt keine Uebergangsfrist.
 - **Landingpage**: Art. 50 Abs. 1 bei LandingPage-Chatbot. Oft uebersehen.
 - **n8n Automation**: bei Content-Automation als Betreiber Abs. 4 (Deepfake-Bilder und -Videos; Texte zu Angelegenheiten von oeffentlichem Interesse); Abs. 2 nur, wer selbst Anbieter des generierenden Systems ist; Abs. 1 wenn n8n-Bot auf Social Media antwortet.
 - **E-Commerce**: KI-Produktempfehlungen regelmaessig NICHT Art. 50; fuer KI-generierte Produktfotos trifft die Markierungspflicht nach Abs. 2 den Anbieter des Bildgenerators, nicht den Shop; der Shop als Betreiber muss nur Deepfakes offenlegen (Abs. 4).
@@ -191,3 +191,4 @@ Keine bisher. Art. 50 ist erst seit 02.08.2026 anwendbar; Rechtsprechung entsteh
 - **2026-11-14 (Voraufnahme)**: Status umgestellt von "ab 02.08.2026" auf "seit 02.08.2026 anwendbar".
 - **2026-10-24**: BNetzA-Zuständigkeit nach KI-MIG ergänzt.
 - **2026-11-15: Korrekturen aus doppelter unabhängiger Prüfung (Runde 2)**: Sanktionen zu Art. 50 (Art. 99 Abs. 4 Buchst. g KI-VO, KI-MIG, OWiG) ergänzt; Legaldefinition Deepfake (Art. 3 Nr. 60); Art. 5 Abs. 1a Buchst. a ii n. F. im Wortlaut ergänzt; Praxisleitfäden ohne Konformitätsvermutung (ErwG 41 VO (EU) 2026/1744); Übergangsfrist Art. 111 Abs. 4 auf Art. 50 Abs. 2 und Anbieter beschränkt; Emotionserkennung nach Art. 5 Abs. 1 Buchst. f; Überschrift der Chat-Elemente als Empfehlung; § 4 KI-MIG (KI-Marktüberwachungskammer) ergänzt.
+- **2026-12-25**: Rechtsstand-Delta: Übergangsfrist nach Art. 111 Abs. 4 und Geltungsbeginn der Verbote Art. 5 Abs. 1 Buchst. ba, bb (02.12.2026) als eingetreten formuliert; Beleg Cellar CELEX:32026R1744, Art. 1 Nr. 39 Buchst. b, Nr. 40 Buchst. a.

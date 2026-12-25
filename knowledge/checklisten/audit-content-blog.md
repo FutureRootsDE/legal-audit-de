@@ -1,10 +1,11 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
+quelle-primaer: https://www.gesetze-im-internet.de/ddg/__5.html
 gilt-fuer: Blog, Corporate-Blog, YouTube-Channel, Podcast, Social-Media-Content, Newsletter
 verifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) erstellt. Es ist
@@ -82,7 +83,7 @@ Content-Produktion beruehrt:
 
 ## Pass 5: KI-Spezifisch (AI Act-Stufung)
 
-Anwendbarkeit (Stand 2026-11-14, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) und KI-Kompetenz (Art. 4) seit **02.02.2025** (Art. 4 seit 27.07.2026 Verhaltenspflicht; zwei neue Verbote NCII/CSAM ab 02.12.2026), GPAI-Pflichten seit **02.08.2025**, **Art. 50 (Transparenz) seit 02.08.2026 anwendbar** mit maschinenlesbarer Markierung (Altbestand vor 02.08.2026 nachzuruesten bis 02.12.2026, Art. 111 Abs. 4).
+Anwendbarkeit (Stand 2026-12-25, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) und KI-Kompetenz (Art. 4) seit **02.02.2025** (Art. 4 seit 27.07.2026 Verhaltenspflicht; zwei neue Verbote NCII/CSAM seit 02.12.2026), GPAI-Pflichten seit **02.08.2025**, **Art. 50 (Transparenz) seit 02.08.2026 anwendbar** mit maschinenlesbarer Markierung (auch fuer Altbestand vor 02.08.2026: Nachruestfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen).
 
 - [ ] **KI-Kompetenz** Art. 4 KI-VO n. F. (seit 27.07.2026 i. d. F. VO (EU) 2026/1744): "Massnahmen ergreifen" zur Unterstuetzung der KI-Kompetenz; **keine Pflicht** zur **Garantie** eines bestimmten Niveaus (Art. 4 Abs. 1 Satz 2 n. F.) — Nachweis geeigneter Foerdermassnahmen fuer alle Redakteure mit KI-Einsatz dennoch dokumentieren
 - [ ] **KI-generierter Text** zu Angelegenheiten von oeffentlichem Interesse → Offenlegungspflicht nach Art. 50 Abs. 4 UAbs. 2 KI-VO; Ausnahme nur, wenn der Text einer menschlichen Ueberpruefung oder redaktionellen Kontrolle unterzogen wurde und eine natuerliche oder juristische Person die redaktionelle Verantwortung traegt
@@ -269,3 +270,7 @@ Neben eigener Website: jedes Social-Profil ist eigenstaendiges Telemedium. Siehe
 
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): Werbekennzeichnung an § 5a Abs. 4 Saetze 2 und 3 UWG und [[themen/werbekennzeichnung]] angeglichen (keine allgemeine Kennzeichnungspflicht); KI-Texte Art. 50 Abs. 4 UAbs. 2 mit vollstaendiger Ausnahme; KI-Bilder/Audio/Video und KI-Stimmen: Betreiberpflicht nur bei Deepfakes, Art. 50 Abs. 2 trifft den Anbieter; BFSG-Ausnahmen § 1 Abs. 4; Crossposting-Hinweis § 18 Abs. 3 MStV nur bei personenaehnlichen Konten; Double-Opt-In mit I ZR 164/09; Absenderidentitaet statt Impressum in jeder Mail; Paid Newsletter § 312k auf CRIT; NetzDG besteht fort.
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): JMStV statt MStV/JMStV; Model Release § 22 Satz 1 KUG, Art. 6 Abs. 1 und Art. 7 Abs. 1 DSGVO; Interview-Freigabe ohne gesetzliche Pflicht; Screenshots § 51 Satz 1 und 3, § 63 UrhG; KI-Bilder § 2 Abs. 2, § 23 UrhG; Avatare Art. 50 Abs. 4 UAbs. 1 i. V. m. Art. 3 Nr. 60; Melde- und Abhilfeverfahren Art. 16 DSA; Newsletter-Nachweis Art. 7 Abs. 1 DSGVO ohne gesetzliche Zweijahresfrist; COPPA als US-Recht; BFSG-Podcast-Transkript; LG Muenchen I 42 O 14139/24 laut Pressemitteilung; fluechtige Anbieterangaben (Sitz, Lizenzinhalte, Cookie-Verhalten) durch Pruefhinweise ersetzt.
+
+## Aenderungsvermerk (2026-12-25)
+
+- Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).

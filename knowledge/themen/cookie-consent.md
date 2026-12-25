@@ -1,12 +1,12 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/ttdsg/__25.html
 quellen-sekundaer:
   - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en
   - https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf
   - https://www.gesetze-im-internet.de/einwv/
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
 
@@ -148,3 +148,10 @@ zu verwalten.
 - [[urteile/eugh-planet49]]
 - [[urteile/bgh-cookie-einwilligung]]
 - [[urteile/bgh-google-fonts]]
+
+## Aenderungsvermerk 2026-12-25
+
+- Digital-Omnibus-Vorschlag COM(2025) 837: weiterhin nicht verabschiedet. Der Rat
+  hat am 21.10.2026 sein Verhandlungsmandat festgelegt (Dok. 14756/26), im
+  Parlament steht die Ausschussentscheidung aus (2025/0360(COD), Abruf
+  2026-12-25). § 25 TDDDG und Art. 6, 7 DSGVO gelten unveraendert fort.
