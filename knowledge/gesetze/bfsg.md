@@ -1,12 +1,12 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bfsg/
 quellen-sekundaer:
   - https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Produkte-und-Dienstleistungen/Barrierefreiheitsstaerkungsgesetz/FAQ/faq_node.html
   - https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/barrierefreiheitsstaerkungsgesetz.html
   - https://www.bundesregierung.de/breg-de/aktuelles/barrierefreiheitsstaerkungsgesetz-2353790
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE]
 ---
 
@@ -123,7 +123,7 @@ Weiterbetrieb mit vor dem 28.06.2025 eingesetzten Produkten und Fortbestand von 
 
 ## Zitierbare Urteile
 
-**Stand 2026-11-14: weiterhin keine hoechstrichterliche BFSG-Rechtsprechung** zur UWG-Abmahnfaehigkeit dokumentiert. Erste Abmahnwellen sind seit Sommer 2025 aktenkundig (u. a. CLAIM Rechtsanwalts GmbH; zweite Welle Herbst 2025). Marktueberwachung (Stand 2026-12-25): Die MLBF hat am 29.01.2026 ihre Strategien beschlossen, die neben anlassbezogenen auch anlassunabhaengige Kontrollen und bei webbasierten Diensten automatisierte Vorpruefungen vorsehen; am 01.06.2026 nannte sie den Aufbau und die Bearbeitung von fast 700 Meldungen als Schwerpunkt. Kontrollergebnisse oder Bussgeldbescheide sind auf mlbf-barrierefrei.de nicht veroeffentlicht. Bussgelder bis 100.000 EUR (§ 37 Abs. 2 BFSG; in den uebrigen Faellen bis 10.000 EUR) moeglich.
+**Stand 2026-11-14: weiterhin keine hoechstrichterliche BFSG-Rechtsprechung** zur UWG-Abmahnfaehigkeit dokumentiert. Erste Abmahnwellen sind seit Sommer 2025 aktenkundig (u. a. CLAIM Rechtsanwalts GmbH; zweite Welle Herbst 2025). Marktueberwachung (Stand 2026-12-25): Die MLBF hat am 29.01.2026 ihre Strategien beschlossen, die neben anlassbezogenen auch anlassunabhaengige Kontrollen und bei webbasierten Diensten automatisierte Vorpruefungen vorsehen; am 01.06.2026 nannte sie den Aufbau und die Bearbeitung von fast 700 Meldungen als Schwerpunkt. Kontrollergebnisse oder Bussgeldbescheide sind auf mlbf-barrierefrei.de, soweit ersichtlich, nicht veroeffentlicht (Stand 2026-12-26). Bussgelder bis 100.000 EUR (§ 37 Abs. 2 BFSG; in den uebrigen Faellen bis 10.000 EUR) moeglich.
 
 Bisher keine BGH/OLG-Leitentscheidung zur UWG-Abmahnfaehigkeit von BFSG-Verstoessen (§ 3a UWG als Marktverhaltensregelung?) gegen Tier-1-Quellen belegbar; Volltextsuche in der Rechtsprechungsdatenbank des Bundes am 2026-11-14 ohne Treffer (kein Treffer ist kein Gegenbeweis). <<VERIFIKATION AUSSTEHEND>>
 
@@ -157,3 +157,4 @@ Bisher keine BGH/OLG-Leitentscheidung zur UWG-Abmahnfaehigkeit von BFSG-Verstoes
   mlbf-barrierefrei.de belegte Lage ersetzt (Strategie Dienstleistungen, Stand
   08.01.2026; Mitteilungen vom 19.02. und 01.06.2026); BFSGV-Aenderung vom
   10.07.2026 (BGBl. 2026 I Nr. 205) ergaenzt.
+- **2026-12-26**: Aussage zu veroeffentlichten Kontrollergebnissen der MLBF eingeschraenkt.

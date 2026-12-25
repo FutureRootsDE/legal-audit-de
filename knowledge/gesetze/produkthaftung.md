@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/prodhaftg_2026/
 quellen-sekundaer:
   - https://www.recht.bund.de/bgbl/1/2026/321/VO.html
@@ -20,7 +20,7 @@ eli: http://data.europa.eu/eli/dir/2024/2853/oj
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-12-25
+> **Stand:** 2026-12-26
 
 # Produkthaftung: ProdHaftG 2026 und Richtlinie (EU) 2024/2853
 
@@ -122,7 +122,7 @@ Mehrere Ersatzpflichtige haften als Gesamtschuldner (§ 15).
 2. das Produkt nachweislich **verbindlichen Produktsicherheitsanforderungen** nicht entspricht, die vor dem eingetretenen Risiko schuetzen sollen, oder
 3. eine offensichtliche Funktionsstoerung bei vorhersehbarem Gebrauch die Verletzung verursacht hat.
 
-**Kausalitaet** wird vermutet, wenn der Fehler feststeht und die Verletzung typischerweise auf ihn zurueckgeht (Abs. 2). Bei uebermaessigen Beweisschwierigkeiten, insbesondere wegen **technischer oder wissenschaftlicher Komplexitaet**, genuegt der Nachweis der Wahrscheinlichkeit (Abs. 3). Im Uebrigen bleibt die Beweislast beim Klaeger; der Beklagte kann die Vermutungen widerlegen (Art. 10 Abs. 1 und 5 der Richtlinie).
+**Kausalitaet** wird vermutet, wenn der Fehler feststeht und die Verletzung typischerweise auf ihn zurueckgeht (Abs. 2). **Fehler, Kausalitaet oder beides** werden nach Abs. 3 angenommen, wenn **trotz der Offenlegung** von Beweismitteln nach § 19 und unter Beruecksichtigung aller relevanten Umstaende (Nr. 1) der Beweis fuer den Klaeger uebermaessig schwierig ist, insbesondere wegen technischer oder wissenschaftlicher Komplexitaet, **und** (Nr. 2) er nachweist, dass Fehler, Kausalitaet oder beides wahrscheinlich sind. Im Uebrigen bleibt die Beweislast beim Klaeger; der Beklagte kann die Vermutungen widerlegen (Art. 10 Abs. 1 und 5 der Richtlinie).
 
 ### §§ 16 bis 18: Fristen und Unabdingbarkeit
 
@@ -195,3 +195,7 @@ Entscheidungen zum neuen ProdHaftG sind hier nicht hinterlegt (Stand 2026-12-25,
 - [[../themen/agb-muster]]: AGB-Bausteine
 - [[../checklisten/audit-saas]]: Audit-Checkliste SaaS
 - [[../checklisten/audit-ecommerce]]: Audit-Checkliste E-Commerce
+
+## Aenderungsvermerk
+
+- **2026-12-26**: § 20 Abs. 3 ProdHaftG am Wortlaut praezisiert (auch der Fehler erfasst; Beweisschwierigkeiten trotz Offenlegung).

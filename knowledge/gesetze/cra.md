@@ -1,8 +1,13 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
 quellen-sekundaer:
   - https://eur-lex.europa.eu/eli/reg/2024/2847/corrigendum/2025-07-02/oj
+  - https://eur-lex.europa.eu/eli/reg/2024/2847/corrigendum/2025-10-17/oj
+  - https://eur-lex.europa.eu/eli/reg/2024/2847/corrigendum/2026-08-06/oj
+  - https://eur-lex.europa.eu/eli/reg/2025/327/oj
+  - https://eur-lex.europa.eu/eli/reg_del/2025/1535/oj
+  - https://eur-lex.europa.eu/eli/reg_del/2026/881/oj
   - https://eur-lex.europa.eu/eli/C/2026/6013/oj
   - https://eur-lex.europa.eu/eli/reg_impl/2025/2392/oj
   - https://www.recht.bund.de/bgbl/1/2026/355/VO.html
@@ -21,7 +26,7 @@ eli: http://data.europa.eu/eli/reg/2024/2847/oj
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-12-25
+> **Stand:** 2026-12-26
 
 # Cyber Resilience Act (CRA, Cyberresilienz-Verordnung): VO (EU) 2024/2847
 
@@ -51,7 +56,7 @@ Reines SaaS, das nur im Browser genutzt wird, ist nach den Leitlinien der Kommis
 - Erfasst sind auf dem Markt bereitgestellte Produkte, deren bestimmungsgemaesser Zweck oder vernuenftigerweise vorhersehbare Verwendung eine direkte oder indirekte **Datenverbindung** mit einem Geraet oder Netz einschliesst (Art. 2 Abs. 1).
 - **Produkt mit digitalen Elementen** (Art. 3 Nr. 1): "ein Software- oder Hardwareprodukt und dessen Datenfernverarbeitungsloesungen, einschliesslich Software- oder Hardwarekomponenten, die getrennt in den Verkehr gebracht werden".
 - **Bereitstellung auf dem Markt** (Art. 3 Nr. 22): entgeltliche oder unentgeltliche Abgabe **im Rahmen einer Geschaeftstaetigkeit**. Kostenlos heisst also nicht ausgenommen. Eine Geschaeftstaetigkeit kann auch vorliegen, wenn die Nutzung von der Verarbeitung personenbezogener Daten zu anderen Zwecken als Sicherheit, Kompatibilitaet oder Interoperabilitaet abhaengt (Erwaegungsgrund 15).
-- **Ausgenommen** sind unter anderem Produkte, auf die die Verordnungen (EU) 2017/745 (Medizinprodukte), 2017/746 (In-vitro-Diagnostika) oder 2019/2144 (Kfz-Typgenehmigung) anwendbar sind (Art. 2 Abs. 2).
+- **Ausgenommen** sind unter anderem Produkte, auf die die Verordnungen (EU) 2017/745 (Medizinprodukte), 2017/746 (In-vitro-Diagnostika) oder 2019/2144 (Kfz-Typgenehmigung) anwendbar sind (Art. 2 Abs. 2). Ferner nimmt die Delegierte Verordnung (EU) 2025/1535 (ABl. L vom 29.10.2025) Produkte im Anwendungsbereich der VO (EU) Nr. 168/2013 aus (zwei-, drei- und vierraedrige Fahrzeuge der Klasse L). Fahrzeuge der Klasse L1e, die fuer den Pedalantrieb ausgelegt sind (Art. 3 Nr. 94 Buchst. b VO (EU) Nr. 168/2013), bleiben erfasst.
 
 ### Abgrenzung: SaaS, Website und Datenfernverarbeitung
 
@@ -81,7 +86,7 @@ SaaS, PaaS und IaaS koennen stattdessen unter NIS-2 fallen (Erwaegungsgrund 12),
 - **Hersteller** (Art. 3 Nr. 13): entwickelt oder laesst entwickeln und vermarktet unter eigenem Namen oder eigener Marke, auch unentgeltlich.
 - **Einfuehrer** (Art. 3 Nr. 16, Art. 19): bringt Produkte unter Namen oder Marke eines Nicht-EU-Anbieters in der Union in Verkehr. Prueft vorab Konformitaetsbewertung, technische Dokumentation, CE-Kennzeichnung und Herstellerangaben.
 - **Haendler** (Art. 3 Nr. 17, Art. 20): prueft vor der Bereitstellung unter anderem CE-Kennzeichnung, Herstellerangaben und Angabe des Supportendes; kein Verkauf bei Anhaltspunkten fuer Nichtkonformitaet.
-- **Rollenwechsel:** Wer unter **eigener Marke** in Verkehr bringt (White Label) oder ein Produkt **wesentlich aendert**, gilt als Hersteller (Art. 21, 22).
+- **Rollenwechsel:** Wer unter **eigener Marke** in Verkehr bringt (White Label) oder ein Produkt **wesentlich aendert**, gilt als Hersteller (Art. 21, 22; anwendbar ab 11.12.2027).
 
 ### Herstellerpflichten (Art. 13, Anhang I): ab 11.12.2027
 
@@ -108,9 +113,10 @@ SaaS, PaaS und IaaS koennen stattdessen unter NIS-2 fallen (Erwaegungsgrund 12),
 ### Konformitaet und CE-Kennzeichnung (Art. 28 bis 32): ab 11.12.2027
 
 - **Standardfall:** interne Kontrolle, also Selbstbewertung nach Modul A (Art. 32 Abs. 1).
-- **Wichtige Produkte** (Art. 7, Anhang III): Klasse I zum Beispiel Identitaetsmanagementsysteme, Browser, Passwort-Manager, VPN, SIEM, Betriebssysteme. Selbstbewertung nur, soweit harmonisierte Normen, gemeinsame Spezifikationen oder passende Zertifizierungsschemata vollstaendig angewandt werden (Art. 32 Abs. 2). Klasse II zum Beispiel Hypervisoren, Container-Runtimes, Firewalls: keine Selbstbewertung (Art. 32 Abs. 3).
+- **Wichtige Produkte** (Art. 7, Anhang III): Klasse I zum Beispiel Identitaetsmanagementsysteme, Browser, Passwort-Manager, VPN, SIEM, Betriebssysteme. Selbstbewertung nur, soweit harmonisierte Normen, gemeinsame Spezifikationen oder passende Zertifizierungsschemata vollstaendig angewandt werden (Art. 32 Abs. 2). Klasse II zum Beispiel Hypervisoren, Container-Runtimes, Firewalls: grundsaetzlich keine Selbstbewertung (Art. 32 Abs. 3). **Ausnahme fuer freie und quelloffene Software:** Hersteller solcher Produkte der Anhang-III-Kategorien (Klasse I und II) koennen jedes Verfahren nach Abs. 1 nutzen, also auch Modul A, wenn die technische Dokumentation nach Art. 31 beim Inverkehrbringen oeffentlich zugaenglich ist (Art. 32 Abs. 5).
 - **Kritische Produkte** (Art. 8, Anhang IV): zum Beispiel Smart-Meter-Gateways und Chipkarten.
 - Massgeblich ist die **Kernfunktion** des Produkts. Der Einbau einer wichtigen Komponente macht das Gesamtprodukt nicht automatisch zum wichtigen Produkt (Art. 7 Abs. 1). Technische Beschreibung der Kategorien: Durchfuehrungsverordnung (EU) 2025/2392.
+- **Elektronische Patientenaktensysteme (EHR-Systeme):** Art. 104 der VO (EU) 2025/327 (Europaeischer Gesundheitsdatenraum) fasst Art. 13 Abs. 4 und Art. 31 Abs. 3 CRA neu und fuegt Art. 32 Abs. 5a ein: Hersteller weisen die Konformitaet ueber das Verfahren nach Kapitel III jener Verordnung nach. Die VO (EU) 2025/327 gilt im Grundsatz ab 26.03.2027 (Art. 105), die geaenderten CRA-Vorschriften selbst erst ab 11.12.2027.
 - Bei Software steht das CE-Zeichen auf der EU-Konformitaetserklaerung oder auf der begleitenden Website (Art. 30 Abs. 1).
 
 ### Meldepflichten (Art. 14): gelten seit 11.09.2026
@@ -124,6 +130,7 @@ Zu melden sind **aktiv ausgenutzte Schwachstellen** im Produkt (Abs. 1) und **sc
 | Abschlussbericht | spaetestens **14 Tage** nach Verfuegbarkeit einer Korrektur- oder Risikominderungsmassnahme | **ein Monat** nach der 72-Stunden-Meldung |
 
 - **Meldeweg:** einheitliche Meldeplattform der ENISA (Single Reporting Platform, Art. 16), seit 11.09.2026 in Betrieb. Adressat ist das koordinierende CSIRT am Ort der Hauptniederlassung (Art. 14 Abs. 7); die ENISA-Liste nennt fuer Deutschland CERT-Bund beim BSI.
+- **Weitergabe zwischen den CSIRTs:** Das zuerst befasste CSIRT kann die Verbreitung einer Meldung aus Gruenden der Cybersicherheit aufschieben; Voraussetzungen in der Delegierten Verordnung (EU) 2026/881 (ABl. L vom 20.04.2026). Die Meldefristen des Herstellers aendert das nicht.
 - **Nutzer informieren:** betroffene, gegebenenfalls alle Nutzer, samt moeglicher Gegenmassnahmen (Art. 14 Abs. 8).
 - **Kein Ende mit dem Support:** Nach den Leitlinien (Rn. 210) gilt die Meldepflicht auch fuer nicht mehr unterstuetzte Produkte.
 - **Keine Rueckwirkung:** War die aktive Ausnutzung schon vor dem 11.09.2026 bekannt, entsteht keine Meldepflicht (Leitlinien, Rn. 217).
@@ -139,7 +146,9 @@ Zu melden sind **aktiv ausgenutzte Schwachstellen** im Produkt (Abs. 1) und **sc
 
 Bei Unternehmen zaehlt jeweils der hoehere Betrag. **Ausnahmen (Abs. 10):** keine Geldbusse gegen Kleinst- und Kleinunternehmen wegen Versaeumung der **24-Stunden-Frist** und keine Geldbusse gegen Stewards. Achtung: Die urspruengliche deutsche Fassung verwies nur auf "Absaetze 3 bis 9"; berichtigt ist "Absaetze 2 bis 9" (ABl. L, 2025/90555, 2.7.2025).
 
-Art. 14 gilt also schon, waehrend Art. 64 nach Art. 71 Abs. 2 erst ab 11.12.2027 gilt. Daraus folgt keine Unverbindlichkeit: Verbandsklagen sind in Art. 65 vorgesehen (ebenfalls ab 11.12.2027).
+**Berichtigungen der deutschen Fassung:** 2025/90555 (2.7.2025) streicht ausserdem in Art. 13 Abs. 8 die Worte "der erwarteten Produktlebensdauer und": Schwachstellen sind beim Inverkehrbringen und waehrend des Unterstuetzungszeitraums zu behandeln. 2025/90828 (17.10.2025) korrigiert nur eine Nummerierung in Art. 67. 2026/90667 (6.8.2026) betrifft sprachliche Fehler in Art. 7 Abs. 2 Buchst. b, Art. 13 Abs. 15, Art. 17 Abs. 1, Art. 55 Abs. 4 und Anhang VIII.
+
+Art. 14 gilt also schon, waehrend Art. 64 nach Art. 71 Abs. 2 erst ab 11.12.2027 gilt. Auch die Verbandsklagen nach Art. 65 sind erst ab 11.12.2027 vorgesehen. Die Meldepflicht selbst besteht unabhaengig davon bereits.
 
 ## Deutsche Durchfuehrung
 
@@ -158,7 +167,7 @@ Art. 14 gilt also schon, waehrend Art. 64 nach Art. 71 Abs. 2 erst ab 11.12.2027
 
 ## Verhaeltnis zu anderen Regelwerken
 
-- **NIS-2 / BSIG** ([[nis2-bsig]]): NIS-2 reguliert Einrichtungen und deren Betrieb, der CRA Produkte. Beides kann nebeneinander gelten, mit getrennten Meldewegen. CRA-konforme Produkte sollen die Lieferkettenanforderungen erleichtern (Erwaegungsgrund 24).
+- **NIS-2 / BSIG** ([[nis2-bsig]]): NIS-2 reguliert Einrichtungen und deren Betrieb, der CRA Produkte. Beides kann nebeneinander gelten, mit derzeit getrennten Meldewegen. **Vorhaben, kein geltendes Recht:** Nach dem Digital-Omnibus-Vorschlag COM(2025) 837 und dem Verhandlungsmandat des Rates (Dok. 14756/26, 2025/0360(COD)) soll die Meldung eines schwerwiegenden Vorfalls nach Art. 14 Abs. 3 CRA zugleich als Meldung nach Art. 23 Abs. 4 NIS-2-Richtlinie gelten, wenn sie die dort verlangten Informationen enthaelt. CRA-konforme Produkte sollen die Lieferkettenanforderungen erleichtern (Erwaegungsgrund 24).
 - **AI Act** ([[ai-act]]): Hochrisiko-KI-Systeme, die zugleich Produkte mit digitalen Elementen sind, gelten unter den Voraussetzungen des Art. 12 Abs. 1 CRA als konform mit den Cybersicherheitsanforderungen des Art. 15 KI-VO.
 - **DSGVO** ([[dsgvo]]): Der CRA gilt unbeschadet der DSGVO (Erwaegungsgrund 32). CRA-Konformitaet ersetzt weder Art. 25 noch Art. 32 DSGVO, und eine CRA-Meldung ersetzt nicht die Meldung nach Art. 33 DSGVO, siehe [[../themen/meldepflicht-datenpanne]].
 - **Produkthaftung** ([[produkthaftung]]): Der CRA regelt die Update-Pflicht, das Produkthaftungsrecht die Haftung bei Schaeden (Erwaegungsgrund 31). Ein Verstoss gegen verbindliche Produktsicherheitsanforderungen kann die Fehlervermutung des § 20 Abs. 1 Nr. 2 ProdHaftG ausloesen.
@@ -168,7 +177,7 @@ Art. 14 gilt also schon, waehrend Art. 64 nach Art. 71 Abs. 2 erst ab 11.12.2027
 - **"Wir sind SaaS, der CRA betrifft uns nicht"**, obwohl eine Mobile App, ein Desktop-Client, ein CLI-Tool oder ein Agent ausgeliefert wird
 - **"Gilt erst 2027"**: Fuer Art. 14 ist das falsch, auch bei alten Versionen
 - **Kein Prozess fuer die 24-Stunden-Fruehwarnung**: niemand bemerkt oder bewertet Hinweise auf aktive Ausnutzung
-- **White Label uebersehen**: Marke auf fremder Software macht zum Hersteller
+- **White Label uebersehen**: Marke auf fremder Software kann zum Hersteller machen (Art. 3 Nr. 13, Art. 21)
 - **Lockfile mit SBOM verwechselt**: Ein Lockfile ist eine gute Quelle, die Pflicht verlangt ein gaengiges maschinenlesbares SBOM-Format
 - **"CRA-konform" verfrueht beworben**: Irrefuehrungsrisiko, siehe [[uwg]]
 
@@ -199,7 +208,7 @@ Hinweise zur Bewertung:
 - **Next.js SaaS**: ausschliesslich im Browser genutzt in der Regel nicht erfasst. Mit eigener App, Desktop-Client oder Self-Hosting-Variante pruefen, samt Backend.
 - **Landingpage**: nicht erfasst. Aussagen zu CE oder CRA-Konformitaet pruefen.
 - **n8n**: interne Workflows sind keine Bereitstellung auf dem Markt. Geschaeftlich vertriebene Nodes oder Self-Hosting-Pakete gesondert einordnen.
-- **E-Commerce**: Wer vernetzte Geraete oder Software verkauft, ist Haendler, bei Drittstaatenware unter Umstaenden Einfuehrer, bei Eigenmarke Hersteller (Pflichten ab 11.12.2027; als Hersteller Art. 14 schon jetzt).
+- **E-Commerce**: Wer vernetzte Geraete oder Software verkauft, ist Haendler, bei Drittstaatenware unter Umstaenden Einfuehrer, bei Eigenmarke Hersteller (Pflichten ab 11.12.2027). Ob fuer Eigenmarken Art. 14 schon jetzt gilt, ist Auslegungsfrage: Art. 21 ist erst ab 11.12.2027 anwendbar; fuer eine heutige Meldepflicht spricht nach Einschaetzung dieses Workspace die Definition in Art. 3 Nr. 13, wenn der Haendler das Produkt entwickeln oder herstellen laesst und unter eigener Marke vermarktet. Vorsorglich Meldeprozess vorsehen.
 - **Content/Blog**: nicht erfasst, ausser es werden Apps oder Plugins vertrieben.
 
 ## Behoerden-Hinweise
@@ -221,3 +230,7 @@ In dieser Datei ist keine Rechtsprechung zum CRA hinterlegt (Stand 2026-12-25). 
 - [[../themen/meldepflicht-datenpanne]]: Meldung von Datenschutzverletzungen
 - [[../checklisten/audit-saas]]: Audit-Checkliste SaaS
 - [[../checklisten/audit-ecommerce]]: Audit-Checkliste E-Commerce
+
+## Aenderungsvermerk
+
+- **2026-12-26**: Korrekturen aus unabhaengiger Zweitpruefung: Open-Source-Ausnahme nach Art. 32 Abs. 5, Aussagen zu Art. 65 und zu Eigenmarken, Berichtigungen, Aenderung durch VO (EU) 2025/327, Delegierte Verordnungen (EU) 2025/1535 und 2026/881, Vorhaben zum Meldeweg. Beleg: Volltexte im Cellar.

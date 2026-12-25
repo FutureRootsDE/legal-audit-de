@@ -1,9 +1,9 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/ttdsg/__25.html
 gilt-fuer: statische Marketing-Sites (Astro, Next.js-SSG, HTML, WordPress, Jekyll, Hugo)
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 > **Haftungsausschluss — Keine Rechtsberatung**
@@ -68,7 +68,7 @@ Landingpages sind hier typisch schlampig — teuerster Abmahn-Vektor.
 - [ ] **Datenschutzerklaerung** nach Art. 13 DSGVO: jede Drittanbieter-Kategorie genannt, Rechtsgrundlagen, Speicherdauer, Betroffenenrechte, Beschwerderecht an Aufsichtsbehoerde
 - [ ] **Werbekennzeichnung** § 5a Abs. 4 UWG bei kommerziellen Inhalten ohne klare Werbe-Indizes
 - [ ] **Barrierefreiheitserklaerung** falls B2C-Online-Dienstleistung im Anwendungsbereich des BFSG (seit 28.06.2025 anwendbar)
-- [ ] **Kuendigungsbutton § 312k BGB** falls die Landingpage den Abschluss eines entgeltlichen Dauerschuldverhaeltnisses mit Verbrauchern ermoeglicht (Abo, Mitgliedschaft, SaaS-Plan): Schaltflaeche "Vertraege hier kuendigen" + Bestaetigungsseite mit "jetzt kuendigen", staendig verfuegbar; Folge bei Verstoss: jederzeitige fristlose Kuendigung (§ 312k Abs. 6 BGB) — Severity CRIT
+- [ ] **Kuendigungsbutton § 312k BGB** falls die Landingpage den Abschluss eines entgeltlichen Dauerschuldverhaeltnisses mit Verbrauchern ermoeglicht (Abo, Mitgliedschaft, SaaS-Plan): Schaltflaeche "Vertraege hier kuendigen" + Bestaetigungsseite mit "jetzt kuendigen", staendig verfuegbar; Folge bei Verstoss: jederzeitige fristlose Kuendigung (§ 312k Abs. 6 BGB). Die Pflicht entsteht grundsaetzlich erst mit Abschluss eines solchen Vertrags (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 3); auf frei zugaenglichen Websites, die Bestandskunden nicht erkennen, Schaltflaeche vorsorglich dauerhaft anzeigen (Einschaetzung, vgl. Rn. 43). Severity CRIT, wenn sie Verbrauchern mit bestehendem Vertrag fehlt; sonst Einzelfall
 - [ ] **Elektronische Widerrufsfunktion nach § 356a BGB** falls die Landingpage einen Verbraucher-Fernabsatzvertrag ueber eine Online-Benutzeroberflaeche ermoeglicht (nicht nur Finanzdienstleistungen): Pflichtschaltflaeche "Vertrag widerrufen" (oder eine andere gleichbedeutende eindeutige Formulierung) + Bestaetigungsschaltflaeche "Widerruf bestaetigen" (oder eine andere gleichbedeutende eindeutige Formulierung) + Eingangsbestaetigung auf dauerhaftem Datentraeger mit Datum und Uhrzeit (§ 356a Abs. 1-4 BGB; gesetze-im-internet.de/bgb/__356a.html); anzuwenden seit **19.06.2026** (Umsetzung RL (EU) 2023/2673, CELEX:32023L2673) — Severity CRIT
 - [ ] Kein AGB-Pflicht bei reiner Marketing-Landingpage ohne Kaufoption
 
@@ -245,3 +245,4 @@ Landingpages blenden gern "Wie in der Presse" ein — § 51 UrhG + Markenrecht k
 ## Aenderungsvermerk (2026-12-25)
 
 - Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).
+- 2026-12-26: § 312k BGB: Entstehung der Pflicht grundsaetzlich erst nach Vertragsschluss (BGH I ZR 243/25, Leitsatz 3, Volltext gelesen); Severity entsprechend differenziert.

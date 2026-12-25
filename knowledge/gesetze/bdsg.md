@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bdsg_2018/
 quellen-sekundaer:
   - https://www.bfdi.bund.de/
@@ -87,7 +87,7 @@ Nur Verstöße gegen § 30 Abs. 1 und Abs. 2 Satz 1 BDSG (Verbraucherkredite), G
 - **HR-Tools (Personio, BambooHR) ohne AVV:** Wenn US-gehostet zusätzlich Drittland-Problem.
 - **Videoüberwachung von Mitarbeiter-Bereichen** ohne Beteiligung eines bestehenden Betriebsrats (§ 87 Abs. 1 Nr. 6 BetrVG) und ohne Information der Beschäftigten (Art. 13 DSGVO; in öffentlich zugänglichen Räumen § 4 Abs. 2 BDSG): doppelt problematisch.
 - **Bewerbermanagement:** Unbegrenzte Speicherung von abgelehnten Bewerbern. Faustregel: max. 6 Monate nach Absage.
-- **Whistleblower-Plattformen:** HinSchG + § 26 Abs. 1 Satz 2 BDSG + DSGVO.
+- **Whistleblower-Plattformen:** HinSchG + DSGVO; ob § 26 Abs. 1 Satz 2 BDSG noch anwendbar ist, ist offen, siehe [[themen/beschaeftigtendatenschutz]].
 
 ## Relevanz für Codebase-Typen
 
@@ -174,3 +174,5 @@ Nur Verstöße gegen § 30 Abs. 1 und Abs. 2 Satz 1 BDSG (Verbraucherkredite), G
   § 1 (Länder subsidiär, Abs. 5 Vorrang der DSGVO), §§ 5 bis 7 (Überschrift),
   § 26 Abs. 4 (Kollektivvereinbarungen, EuGH C-65/23), § 41 (OWiG ohne §§ 17,
   35, 36; Landgericht), DSK-Dokumente zum Beschäftigtendatenschutz, Kürzel BayLDA.
+- **2026-12-26**: Whistleblower-Hinweis: Anwendbarkeit von § 26 Abs. 1 Satz 2 BDSG als
+  offen gekennzeichnet (BAG 8 AZR 209/21, Rn. 16 f.).

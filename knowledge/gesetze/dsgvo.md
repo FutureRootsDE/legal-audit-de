@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://eur-lex.europa.eu/eli/reg/2016/679/oj
 eli: http://data.europa.eu/eli/reg/2016/679/oj
 quellen-sekundaer:
@@ -7,7 +7,7 @@ quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/
   - https://www.bfdi.bund.de/DE/Home/home_node.html
 verifiziert-am: 2026-11-15
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 > **Haftungsausschluss — Keine Rechtsberatung**
@@ -17,7 +17,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 >
 > **Gesetzgebungsstand:** Die konsolidierte Fassung der DSGVO (CELEX 32016R0679)
 > ist unveraendert in Kraft. Die EU-Kommission hat am 19.11.2025 einen
@@ -90,7 +90,7 @@ Art. 25: **Datenschutz durch Technikgestaltung** (by design) und **durch datensc
 Muss per **AVV** (Auftragsverarbeitungsvertrag) geregelt sein. Pflichtinhalte in Abs. 3 (Gegenstand, Dauer, Art, Zweck, Pflichten, Sub-Auftragsverarbeiter nur mit Genehmigung).
 
 ### Art. 30 — Verzeichnis von Verarbeitungstätigkeiten (VVT)
-Pflicht für jeden Verantwortlichen und Auftragsverarbeiter. Ausnahme nur für Stellen mit weniger als 250 Mitarbeitern, wenn die Verarbeitung kein Risiko birgt, nur gelegentlich erfolgt und keine Daten nach Art. 9 Abs. 1 oder Art. 10 betrifft (Art. 30 Abs. 5). Neufassung vom Rat am 11.12.2026 angenommen, am 16.12.2026 unterzeichnet, Stand 2026-12-25 noch nicht im Amtsblatt veröffentlicht: Schwelle künftig 1000 Beschäftigte, Pflicht nur noch für Verarbeitungen mit voraussichtlich hohem Risiko; Einzelheiten in [[themen/verarbeitungsverzeichnis]].
+Pflicht für jeden Verantwortlichen und Auftragsverarbeiter. Ausnahme nur für Stellen mit weniger als 250 Mitarbeitern, wenn die Verarbeitung kein Risiko birgt, nur gelegentlich erfolgt und keine Daten nach Art. 9 Abs. 1 oder Art. 10 betrifft (Art. 30 Abs. 5). Neufassung vom Rat am 11.12.2026 angenommen, am 16.12.2026 unterzeichnet, Stand 2026-12-26 noch nicht im Amtsblatt veröffentlicht: Ab 1000 Beschäftigten bleibt die volle Pflicht. Stellen mit weniger als 1000 Beschäftigten sind künftig befreit, außer für Verarbeitungstätigkeiten mit voraussichtlich hohem Risiko nach Art. 35 und in jedem Fall für Kerntätigkeiten, die nach Art. 37 Abs. 1 lit. b oder c einen Datenschutzbeauftragten erfordern; Einzelheiten in [[themen/verarbeitungsverzeichnis]].
 
 ### Art. 32 — Sicherheit der Verarbeitung (TOM)
 Angemessene technische/organisatorische Maßnahmen: Pseudonymisierung, Verschlüsselung, Verfügbarkeit, Belastbarkeit, Wiederherstellbarkeit, regelmäßige Überprüfung.
@@ -149,7 +149,7 @@ Zwei Stufen:
 - **EuGH C-40/17 (Fashion ID), 29.07.2019** — Website-Betreiber, der ein Social Plugin einbindet, ist mit dem Plugin-Anbieter gemeinsam verantwortlich, beschränkt auf das Erheben der Daten und deren Weitergabe durch Übermittlung
 - **EuGH C-582/14 (Breyer), 19.10.2016** — Dynamische IP ist für den Websitebetreiber ein personenbezogenes Datum, wenn er über rechtliche Mittel verfügt, die betreffende Person bestimmen zu lassen
 - **EuGH C-300/21 (Österreichische Post), 04.05.2023** — Art. 82 DSGVO setzt Verstoss, Schaden und Kausalitaet (kumulativ) voraus; der bloße Verstoß genügt nicht; eine Erheblichkeitsschwelle ist unzulässig
-- **BGH VI ZR 97/22, 23.06.2026** (ECLI:DE:BGH:2026:230626UVIZR97.22.0): Fehlversand von Bewerberdaten an einen Dritten; immaterieller Schaden bejaht (Rn. 21), Unterlassungsanspruch nur nach nationalem Recht und nur bei Wiederholungsgefahr (Rn. 26)
+- **BGH VI ZR 97/22, 23.06.2026** (ECLI:DE:BGH:2026:230626UVIZR97.22.0): Fehlversand von Bewerberdaten an einen Dritten; immaterieller Schaden bejaht (Rn. 21), präventive Unterlassung ohne Löschungsantrag nicht aus der DSGVO, sondern allenfalls nach nationalem Recht, wenn künftige Beeinträchtigungen zu besorgen sind; ob Art. 17 DSGVO dem entgegensteht, blieb offen (Rn. 26). Nach einem Verstoß wird die Wiederholungsgefahr tatsächlich vermutet, die Entkräftung unterliegt strengen Anforderungen (Rn. 28) und gelang hier ausnahmsweise (Rn. 29); eine Erstbegehungsgefahr war nicht geltend gemacht (Rn. 30)
 - **BGH VI ZR 10/24, 18.11.2024** (ECLI:DE:BGH:2024:181124UVIZR10.24.0): Bloßer, auch kurzzeitiger Kontrollverlust über eigene Daten kann immaterieller Schaden nach Art. 82 Abs. 1 DSGVO sein
 - **BGH I ZR 7/16 (Cookie II), 28.05.2020** — Bestätigt EuGH Planet49
 - **BGH I ZR 186/17 (App-Zentrum III), 27.03.2025** — Qualifizierte Einrichtungen (Verbraucherverbaende) duerfen Verstoesse gegen Art. 12, 13 DSGVO nach § 8 Abs. 3 Nr. 3 UWG und § 3 Abs. 1 Satz 1 Nr. 1 UKlaG vor Zivilgerichten verfolgen
@@ -188,3 +188,7 @@ Zwei Stufen:
   14756/26; Legislative Observatory 2025/0360(COD)); beschlossene Aenderung von
   Art. 30 Abs. 5 (PE-CONS 49/26, 2025/0130(COD)) als noch nicht in Kraft
   aufgenommen; BGH VI ZR 97/22 ergaenzt.
+- **2026-12-26**: Korrekturen aus unabhaengiger Zweitpruefung: kuenftiger Art. 30
+  Abs. 5 (PE-CONS 49/26, Art. 1 Nr. 2) und BGH VI ZR 97/22 (Rn. 26 bis 30) am
+  Volltext praezisiert; Amtsblatt Reihe L bis zur Ausgabe vom 23.12.2026 ohne
+  Veroeffentlichung der Aenderung.

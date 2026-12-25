@@ -1,11 +1,11 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 gilt-fuer: Mobile Apps (iOS/Android nativ, React Native, Expo, Flutter, Capacitor/Ionic)
 quelle-primaer: https://www.gesetze-im-internet.de/ttdsg/__25.html
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf
   - https://www.edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf
-verifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 
@@ -15,7 +15,7 @@ geltungsbereich: [DE, EU]
 > **keine Rechtsberatung** im Sinne des § 2 RDG. Eine Pruefung durch einen
 > zugelassenen Rechtsanwalt ist zwingend, bevor eine App veroeffentlicht wird.
 >
-> **Stand:** 2026-12-25
+> **Stand:** 2026-12-26
 
 # Audit-Checkliste: Mobile App (iOS / Android)
 
@@ -99,17 +99,18 @@ Speichern von und Zugriff auf Informationen im Endgeraet sind nur mit Einwilligu
 - [ ] **Vertragspartner geklaert:** Schliesst der Nutzer den Vertrag mit dem App-Anbieter oder mit dem Store-Betreiber? Davon haengt ab, wen die Pflichten aus §§ 312j, 312k, 356a BGB treffen; Store-Vertragsbedingungen anwaltlich pruefen lassen
 - [ ] **Button-Loesung** (§ 312j Abs. 3 BGB) bei eigenem Checkout: "zahlungspflichtig bestellen" oder entsprechend eindeutig; sonst kein Vertrag (Abs. 4). Pflichtinformationen unmittelbar davor (Abs. 2), auch auf kleinen Displays, siehe [[themen/button-loesung]]
 - [ ] **Paywall:** Gesamtpreis (§ 3 PAngV), Laufzeit, Verlaengerung und Preis nach der Testphase klar erkennbar, siehe [[themen/preisangaben]]
-- [ ] **Kuendigungsschaltflaeche** (§ 312k BGB): Eine Smartphone-App ist eine "Webseite" im Sinne der Norm (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 1). Sind entgeltliche Dauerschuldverhaeltnisse in der App abschliessbar, muss auch dort "Vertraege hier kuendigen" mit Bestaetigungsseite und "jetzt kuendigen" staendig verfuegbar sein; Severity CRIT
+- [ ] **Kuendigungsschaltflaeche** (§ 312k BGB): Eine Smartphone-App ist eine "Webseite" im Sinne der Norm (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 1). Hat der Nutzer ein entgeltliches Dauerschuldverhaeltnis und sind Vertraege dieser Art in der App abschliessbar, muss er dort "Vertraege hier kuendigen" mit Bestaetigungsseite und "jetzt kuendigen" staendig verfuegbar vorfinden, auch bei offline geschlossenem Vertrag (Rn. 35). Severity CRIT, wenn die Schaltflaeche Nutzern mit bestehendem Vertrag fehlt
   - Entgeltlich ist nur eine **Geldzahlung**, nicht die Ueberlassung personenbezogener Daten (Leitsatz 2)
+  - **Zeitpunkt:** Die Pflicht entsteht grundsaetzlich erst nach Vertragsschluss (Leitsatz 3, Rn. 32 bis 41). Fehlt die Schaltflaeche registrierten Nutzern ohne Abo, ist das fuer sich kein Verstoss; die Klage des Verbraucherverbands blieb deshalb erfolglos. Eine an den Vertragsstatus gekoppelte Anzeige ist in der App moeglich (Rn. 43, 46). Frei zugaengliche Websites, die Bestandskunden nicht erkennen, gesondert beurteilen (Rn. 43)
 - [ ] **Elektronische Widerrufsfunktion** (§ 356a BGB, seit 19.06.2026) bei Fernabsatzvertraegen ueber eine Online-Benutzeroberflaeche; dazu zaehlen laut Erwaegungsgrund 37 der RL (EU) 2023/2673 Websites und Anwendungen. "Vertrag widerrufen", danach "Widerruf bestaetigen", Eingangsbestaetigung mit Datum und Uhrzeit auf dauerhaftem Datentraeger; Severity CRIT, siehe [[themen/widerrufsbelehrung]]
 - [ ] **Sofortiger Zugang zu digitalen Inhalten:** Widerrufsrecht erlischt nur bei ausdruecklicher Zustimmung, bestaetigter Kenntnis und den weiteren Voraussetzungen des § 356 Abs. 6 BGB
 - [ ] **Aktualisierungen** (§ 327f BGB): Funktions- und Sicherheitsupdates fuer Verbraucher waehrend des Bereitstellungszeitraums; Plan fuer das Ende der Unterstuetzung alter OS-Versionen
-- [ ] **Produkthaftung:** Software ist Produkt im Sinne des neuen ProdHaftG (§ 2 Abs. 1 Nr. 3; in Kraft seit 09.12.2026, fuer frueher in Verkehr gebrachte Produkte gilt altes Recht, § 23). Relevant v. a. bei Gesundheits-, Steuerungs- und Datenspeicher-Apps; Haftung nicht zum Nachteil Geschaedigter abdingbar (§ 18)
+- [ ] **Produkthaftung:** Software ist Produkt im Sinne des neuen ProdHaftG (§ 2 Abs. 1 Nr. 3; ausgenommen freie und Open-Source-Software, die ausserhalb einer Geschaeftstaetigkeit entwickelt oder bereitgestellt wird; in Kraft seit 09.12.2026, fuer frueher in Verkehr gebrachte Produkte gilt altes Recht, § 23). Relevant v. a. bei Gesundheits-, Steuerungs- und Datenspeicher-Apps; Haftung nicht zum Nachteil Geschaedigter abdingbar (§ 18)
 
 ## Pass 6: Push-Nachrichten und Werbung
 
 - [ ] Funktions- und Werbe-Push als getrennte Kategorien/Kanaele umgesetzt
-- [ ] **Werbe-Push nur nach vorheriger ausdruecklicher Einwilligung.** Elektronische Post umfasst nach Art. 2 Buchst. h RL 2002/58/EG jede ueber ein oeffentliches Kommunikationsnetz verschickte Text-, Ton- oder Bildnachricht, die im Netz oder Endgeraet bis zum Abruf gespeichert werden kann. Ob App-Push darunter faellt, ist nach dem Stand der KB nicht hoechstrichterlich entschieden; vorsorglich § 7 Abs. 2 Nr. 2 UWG anwenden
+- [ ] **Werbe-Push nur nach vorheriger ausdruecklicher Einwilligung.** Elektronische Post umfasst nach Art. 2 Buchst. h RL 2002/58/EG jede ueber ein oeffentliches Kommunikationsnetz verschickte Text-, Ton- oder Bildnachricht, die im Netz oder Endgeraet bis zum Abruf gespeichert werden kann. Ob App-Push darunter faellt und ob dazu hoechstrichterliche Rechtsprechung vorliegt, ist hier nicht belegt <<VERIFIKATION AUSSTEHEND>>; vorsorglich § 7 Abs. 2 Nr. 2 UWG anwenden
 - [ ] Betriebssystem-Freigabe fuer Mitteilungen nicht als Werbeeinwilligung werten: sie nennt den Werbezweck nicht
 - [ ] Abmeldung in der App ohne Umweg; Widerspruch gegen Direktwerbung nach Art. 21 Abs. 2 DSGVO wirkt auch fuer Push
 - [ ] Werbung in der App erkennbar, siehe [[themen/werbekennzeichnung]]
@@ -166,7 +167,7 @@ Wird die App abgelehnt oder entfernt, koennen dem Anbieter Rechte aus Art. 4 und
 
 ### CRIT
 
-- Kuendigungsschaltflaeche fehlt in der App trotz dort abschliessbarem Abo (§ 312k BGB; BGH I ZR 243/25)
+- Kuendigungsschaltflaeche fehlt in der App fuer Nutzer mit bestehendem kostenpflichtigem Abo (§ 312k BGB; BGH I ZR 243/25, Leitsaetze 1 und 3)
 - Widerrufsfunktion fehlt bei Vertragsschluss in der App (§ 356a BGB)
 - Werbe- oder Tracking-SDK sendet Werbe-ID vor Einwilligung (§ 25 Abs. 1 TDDDG)
 - Impressum fehlt in der App (§ 5 DDG)
@@ -180,12 +181,12 @@ Wird die App abgelehnt oder entfernt, koennen dem Anbieter Rechte aus Art. 4 und
 - Kontoloeschung nur per E-Mail oder nur lokal wirksam
 - API-Schluessel im App-Paket mit Zugriff auf Kundendaten
 - BFSG-pflichtige App nicht mit Screenreader bedienbar
+- KI-Chat ohne Hinweis (Art. 50 Abs. 1 KI-VO; Geldbusse nach Art. 99 Abs. 4 Buchst. g)
 
 ### MED
 
 - Crash-Reporting mit Nutzer-ID ohne dokumentierte Begruendung
 - Impressum oder Datenschutzerklaerung nur nach Login erreichbar
-- KI-Chat ohne Hinweis (Art. 50 Abs. 1 KI-VO); bei Verwechslungsgefahr HIGH
 
 ### LOW
 
@@ -215,3 +216,7 @@ Wird die App abgelehnt oder entfernt, koennen dem Anbieter Rechte aus Art. 4 und
 - [[themen/tool-katalog]]
 - [[checklisten/audit-saas]]
 - [[checklisten/audit-api]]
+
+## Aenderungsvermerk
+
+- **2026-12-26**: Korrekturen aus unabhaengiger Zweitpruefung: § 312k BGB nach BGH I ZR 243/25 (Leitsaetze 1 bis 3, Volltext gelesen), Open-Source-Ausnahme im ProdHaftG, KI-Hinweis auf HIGH, Verifikationsmarker zu Werbe-Push gesetzt; Datei daher nur noch teilverifiziert.

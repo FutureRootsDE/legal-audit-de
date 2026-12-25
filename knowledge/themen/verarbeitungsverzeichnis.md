@@ -1,11 +1,11 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/kurzpapiere.html
   - https://www.bfdi.bund.de/
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 
@@ -36,12 +36,12 @@ Das Verzeichnis von Verarbeitungstätigkeiten (VVT) ist die interne Datenschutz-
 
 → In der Praxis: **Fast jedes Unternehmen braucht ein VVT**, weil die laufende Verarbeitung von Mitarbeiter- und Kundendaten selten „nur gelegentlich" ist.
 
-**Beschlossene Neufassung, noch nicht in Kraft (Stand 2026-12-25):** Die Verordnung zur Ausweitung von KMU-Erleichterungen (Verfahren 2025/0130(COD), PE-CONS 49/26) wurde am 24.11.2026 vom Parlament und am 11.12.2026 vom Rat angenommen und am 16.12.2026 unterzeichnet. Sie tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt in Kraft (Art. 8); bis zum 2026-12-25 war sie dort nicht veröffentlicht. Bis dahin gilt die oben dargestellte Fassung. Nach Art. 1 Nr. 2 lautet Art. 30 Abs. 5 DSGVO künftig im Kern:
+**Beschlossene Neufassung, noch nicht in Kraft (Stand 2026-12-26):** Die Verordnung zur Ausweitung von KMU-Erleichterungen (Verfahren 2025/0130(COD), PE-CONS 49/26) wurde am 24.11.2026 vom Parlament und am 11.12.2026 vom Rat angenommen und am 16.12.2026 unterzeichnet. Sie tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt in Kraft (Art. 8); bis zum 2026-12-26 war sie dort nicht veröffentlicht (letzte Ausgabe der Reihe L: 23.12.2026). Bis dahin gilt die oben dargestellte Fassung. Nach Art. 1 Nr. 2 lautet Art. 30 Abs. 5 DSGVO künftig im Kern:
 - Die Pflichten nach Abs. 1 und 2 gelten nicht für Unternehmen oder Einrichtungen mit weniger als **1000 Beschäftigten** (der Kommissionsvorschlag sah 750 vor).
 - Rückausnahme je Verarbeitungstätigkeit: Ein VVT bleibt Pflicht, soweit die spezifische Tätigkeit voraussichtlich ein **hohes Risiko** nach Art. 35 birgt, insbesondere in den Fällen des Art. 35 Abs. 3, und in jedem Fall bei Kerntätigkeiten, die nach Art. 37 Abs. 1 lit. b oder c einen Datenschutzbeauftragten erfordern.
 - Behörden und öffentliche Stellen sollen von der Ausnahme nicht profitieren (Erwägungsgründe).
 
-Nummer der Verordnung, Amtsblatt-Fundstelle und Tag des Inkrafttretens: <<VERIFIKATION AUSSTEHEND>> (Stand 2026-12-25; Prüfauftrag: EUR-Lex-Tagesausgaben Reihe L ab 28.12.2026, danach Abschnitt auf geltendes Recht umstellen).
+Nummer der Verordnung, Amtsblatt-Fundstelle und Tag des Inkrafttretens: <<VERIFIKATION AUSSTEHEND>> (Stand 2026-12-26; Prüfauftrag: EUR-Lex-Tagesausgaben Reihe L ab 28.12.2026, danach Abschnitt auf geltendes Recht umstellen).
 
 ### Zwei Perspektiven
 
@@ -180,3 +180,6 @@ Quelle der Daten: [Aktive Anmeldung via Double-Opt-In]
   Observatory des Parlaments; EUR-Lex-Tagesausgaben Reihe L vom 17. bis
   23.12.2026, letzte abrufbare Ausgabe, ohne Treffer). Der Hinweis "nur Kommissionsvorschlag" im Vermerk vom
   2026-11-14 ist damit ueberholt.
+- **2026-12-26**: Veroeffentlichungsstand erneut geprueft: EUR-Lex-Tagesausgaben
+  Reihe L vom 16. bis 23.12.2026 ohne Treffer; Legislative Observatory meldet
+  "awaiting publication in Official Journal".

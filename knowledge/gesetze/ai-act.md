@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 quellen-sekundaer:
   - http://data.europa.eu/eli/reg/2026/1744/oj
@@ -23,7 +23,7 @@ eli-aendvo: http://data.europa.eu/eli/reg/2026/1744/oj
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # KI-Verordnung (EU AI Act) — VO (EU) 2024/1689, geaendert durch VO (EU) 2026/1744
 
@@ -241,3 +241,4 @@ Mittelbar relevant:
 - **2026-11-14 (Voraufnahme)**: Vollständige Überarbeitung wegen Inkrafttreten der VO (EU) 2026/1744 (Digital Omnibus on AI) am 27.07.2026.
 - **2026-10-24**: KI-MIG (BGBl. 2026 I Nr. 223) und BNetzA-Zuständigkeit ergänzt.
 - **2026-12-25**: Rechtsstand-Delta: Übergangsfrist nach Art. 111 Abs. 4 KI-VO und Geltungsbeginn der Verbote nach Art. 5 Abs. 1 Buchst. ba, bb (jeweils 02.12.2026) als eingetreten formuliert; Wortlaut am Cellar-Volltext CELEX:32026R1744 (Art. 1 Nr. 39 Buchst. b, Nr. 40) erneut geprüft. Weitere Änderungsrechtsakte zur KI-VO sind im Cellar am 2026-12-25 nicht verzeichnet. Übrige Abschnitte nicht neu geprüft.
+- **2026-12-26**: Stand-Angabe im Kopf an das Aktualisierungsdatum angeglichen; keine inhaltliche Änderung.

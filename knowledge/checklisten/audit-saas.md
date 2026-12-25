@@ -1,9 +1,9 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 gilt-fuer: SaaS-Anwendungen (Next.js/React, Node/Python-Backend, PostgreSQL, Cloud-Hosting)
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 > **Haftungsausschluss — Keine Rechtsberatung**
@@ -93,7 +93,7 @@ Ziel: § 25 TDDDG + DSGVO sauber umgesetzt.
 - [ ] **AGB** (falls vorhanden) mit wirksamer Einbeziehung (§§ 305 ff. BGB), inbesondere AGB-rechtliche Klauselkontrolle
 - [ ] **Widerrufsbelehrung** (bei B2C) — siehe [[themen/widerrufsbelehrung]]
 - [ ] **Button-Loesung** "zahlungspflichtig bestellen" (§ 312j Abs. 3 BGB) bei kostenpflichtigen Services — Pflicht-Wortlaut (oder gleichbedeutend) nach § 312j Abs. 3 Satz 2 BGB; bei Verstoss ist der Vertrag nach § 312j Abs. 4 BGB nicht schwebend, sondern endgueltig unwirksam (BGH, Urt. v. 09.10.2025, I ZR 159/24) — siehe [[themen/button-loesung]]
-- [ ] **Kuendigungsbutton § 312k BGB** bei Abo-/SaaS-Vertraegen mit Verbrauchern: Schaltflaeche "Vertraege hier kuendigen" (oder gleichwertig) + Bestaetigungsseite mit Button "jetzt kuendigen", staendig verfuegbar und leicht zugaenglich (§ 312k Abs. 2 BGB); Bestaetigung sofort auf elektronischem Wege in Textform (§ 312k Abs. 4 BGB); Folge bei Verstoss: jederzeitige fristlose Kuendigung durch Verbraucher moeglich (§ 312k Abs. 6 BGB) — Severity CRIT
+- [ ] **Kuendigungsbutton § 312k BGB** bei Abo-/SaaS-Vertraegen mit Verbrauchern: Schaltflaeche "Vertraege hier kuendigen" (oder gleichwertig) + Bestaetigungsseite mit Button "jetzt kuendigen", staendig verfuegbar und leicht zugaenglich (§ 312k Abs. 2 BGB); Bestaetigung sofort auf elektronischem Wege in Textform (§ 312k Abs. 4 BGB); Folge bei Verstoss: jederzeitige fristlose Kuendigung durch Verbraucher moeglich (§ 312k Abs. 6 BGB). Die Pflicht entsteht grundsaetzlich erst mit Abschluss eines solchen Vertrags (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 3); auf frei zugaenglichen Websites, die Bestandskunden nicht erkennen, Schaltflaeche vorsorglich dauerhaft anzeigen (Einschaetzung, vgl. Rn. 43). Severity CRIT, wenn sie Verbrauchern mit bestehendem Vertrag fehlt; sonst Einzelfall
 - [ ] **Preisangaben-Transparenz** (PAngV — Gesamtpreis inkl. USt, monatlich/jaehrlich)
 - [ ] **Erloeschen des Widerrufsrechts**: Bei Dienstleistungen (z. B. SaaS) erlischt das Widerrufsrecht erst mit vollstaendiger Erbringung der Dienstleistung, wenn der Verbraucher vor Beginn ausdruecklich zugestimmt und seine Kenntnis bestaetigt hat (§ 356 Abs. 5 BGB); fuer digitale Inhalte gilt § 356 Abs. 6 BGB
 - [ ] **Elektronische Widerrufsfunktion nach § 356a BGB** bei B2C-Vertraegen, die ueber eine Online-Benutzeroberflaeche geschlossen werden (nicht auf Finanzdienstleistungen beschraenkt): Pflichtschaltflaeche "Vertrag widerrufen" (oder eine andere gleichbedeutende eindeutige Formulierung) waehrend der gesamten Widerrufsfrist erreichbar + Bestaetigungsschaltflaeche "Widerruf bestaetigen" (oder eine andere gleichbedeutende eindeutige Formulierung) + Eingangsbestaetigung auf dauerhaftem Datentraeger mit Datum und Uhrzeit (§ 356a Abs. 1-4 BGB; gesetze-im-internet.de/bgb/__356a.html); anzuwenden seit **19.06.2026** (Umsetzung RL (EU) 2023/2673, CELEX:32023L2673) — Severity CRIT
@@ -199,7 +199,7 @@ Code allein reicht nicht — laufe zusaetzlich `/legal-audit-live <production-ur
 
 ### CRIT
 
-- Kuendigungsbutton fehlt bei B2C-Abo (§ 312k Abs. 2 BGB; Folge § 312k Abs. 6 BGB)
+- Kuendigungsbutton fehlt Verbrauchern mit bestehendem Abo (§ 312k Abs. 2 BGB; Folge § 312k Abs. 6 BGB)
 - Elektronische Widerrufsfunktion fehlt bei B2C-Vertragsschluss ueber die Online-Oberflaeche (§ 356a BGB)
 - AVV fehlt fuer einen oder mehrere aktive Provider
 - Google Fonts ohne Consent im Frontend geladen (LG Muenchen I, 20.01.2022, 3 O 17493/20); Google Maps ohne Consent (§ 25 TDDDG / Art. 6 DSGVO)
@@ -303,3 +303,4 @@ Siehe [[anwaelte-tools/fachanwaelte-it-recht]] und [[anwaelte-tools/kanzleien-sa
 ## Aenderungsvermerk (2026-12-25)
 
 - Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).
+- 2026-12-26: § 312k BGB: Entstehung der Pflicht grundsaetzlich erst nach Vertragsschluss (BGH I ZR 243/25, Leitsatz 3, Volltext gelesen); Severity entsprechend differenziert.

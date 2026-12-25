@@ -1,9 +1,9 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bgb/__312j.html
 gilt-fuer: WooCommerce, Shopware 6, Shopify, Magento, PrestaShop, JTL
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 > **Haftungsausschluss — Keine Rechtsberatung**
@@ -111,7 +111,7 @@ Besonderheit Shop: **Warenkorb-Cookie ist technisch notwendig** (kein Consent). 
 - [ ] **BGH, Urt. v. 09.10.2025, I ZR 159/24** (ECLI:DE:BGH:2025:091025UIZR159.24.0): Bei Verstoss gegen § 312j Abs. 3 BGB ist der Vertrag nach § 312j Abs. 4 BGB nicht schwebend, sondern endgueltig unwirksam; ein Neuabschluss ist durch Bestaetigung nach § 141 BGB moeglich. Den Pflichtwortlaut der Schaltflaeche regelt § 312j Abs. 3 Satz 2 BGB, nicht dieses Urteil.
 - [ ] Checkout-Seite: Wesentliche Produktmerkmale, Gesamtpreis, Versand, Laufzeit unmittelbar vor dem Button (§ 312j Abs. 2 BGB)
 - [ ] **Abo-Fallen** (Art. 246a § 1 Abs. 1 Satz 1 Nr. 8, 14, 15 EGBGB i. V. m. § 312j Abs. 2 BGB): bei wiederkehrenden Leistungen Mindestlaufzeit + Gesamtkosten transparent
-- [ ] **Kuendigungsbutton § 312k BGB** bei Abo-/Dauerschuldverhaeltnissen mit Verbrauchern: Schaltflaeche "Vertraege hier kuendigen" (oder gleichwertig) auf der Website + Bestaetigungsseite mit Button "jetzt kuendigen", staendig verfuegbar und leicht zugaenglich (§ 312k Abs. 2 BGB); Bestaetigung der Kuendigung sofort auf elektronischem Wege in Textform (§ 312k Abs. 4 BGB); Folge bei Verstoss: jederzeitige fristlose Kuendigung durch Verbraucher moeglich (§ 312k Abs. 6 BGB); anzuwenden seit 01.07.2022 (Gesetz fuer faire Verbrauchervertraege); nicht fuer Webseiten, die Finanzdienstleistungen betreffen, und nicht fuer Vertraege ueber Finanzdienstleistungen (§ 312k Abs. 1 Satz 2 Nr. 2 BGB) — Severity CRIT
+- [ ] **Kuendigungsbutton § 312k BGB** bei Abo-/Dauerschuldverhaeltnissen mit Verbrauchern: Schaltflaeche "Vertraege hier kuendigen" (oder gleichwertig) auf der Website + Bestaetigungsseite mit Button "jetzt kuendigen", staendig verfuegbar und leicht zugaenglich (§ 312k Abs. 2 BGB); Bestaetigung der Kuendigung sofort auf elektronischem Wege in Textform (§ 312k Abs. 4 BGB); Folge bei Verstoss: jederzeitige fristlose Kuendigung durch Verbraucher moeglich (§ 312k Abs. 6 BGB); anzuwenden seit 01.07.2022 (Gesetz fuer faire Verbrauchervertraege); nicht fuer Webseiten, die Finanzdienstleistungen betreffen, und nicht fuer Vertraege ueber Finanzdienstleistungen (§ 312k Abs. 1 Satz 2 Nr. 2 BGB). Die Pflicht entsteht grundsaetzlich erst mit Abschluss eines solchen Vertrags (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 3); auf frei zugaenglichen Websites, die Bestandskunden nicht erkennen, Schaltflaeche vorsorglich dauerhaft anzeigen (Einschaetzung, vgl. Rn. 43). Severity CRIT, wenn sie Verbrauchern mit bestehendem Vertrag fehlt; sonst Einzelfall
 - [ ] [[themen/button-loesung]]
 
 ### AGB
@@ -236,7 +236,7 @@ E-Commerce lebt von Trust-Signalen — Abmahn-HOT-Zone. Siehe [[themen/siegel-we
 ### CRIT
 
 - Elektronische Widerrufsfunktion fehlt oder unvollstaendig (§ 356a BGB)
-- Kuendigungsbutton fehlt bei Abo-/Dauerschuldvertraegen (§ 312k Abs. 2 BGB; Folge § 312k Abs. 6 BGB)
+- Kuendigungsbutton fehlt Verbrauchern mit bestehendem Abo-/Dauerschuldvertrag (§ 312k Abs. 2 BGB; Folge § 312k Abs. 6 BGB)
 - 30-Tage-Tiefstpreis-Anzeige fehlt bei reduzierten Artikeln (§ 11 PAngV; EuGH C-330/23; BGH I ZR 183/24)
 - Button-Text "Weiter" oder "Bestaetigen" statt "zahlungspflichtig bestellen" (§ 312j Abs. 3 Satz 2 BGB; Folge: Vertrag endgueltig unwirksam, § 312j Abs. 4 BGB, BGH I ZR 159/24)
 - Widerrufsbelehrung nicht in Bestaetigungs-Mail als Textform mitgeschickt
@@ -337,3 +337,4 @@ E-Commerce lebt von Trust-Signalen — Abmahn-HOT-Zone. Siehe [[themen/siegel-we
 ## Aenderungsvermerk (2026-12-25)
 
 - Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. Ferner zwei verstrichene Geltungsdaten (DVO (EU) 2025/1960, VO (EU) 2025/40) sprachlich auf "seit" umgestellt. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).
+- 2026-12-26: § 312k BGB: Entstehung der Pflicht grundsaetzlich erst nach Vertragsschluss (BGH I ZR 243/25, Leitsatz 3, Volltext gelesen); Severity entsprechend differenziert.
