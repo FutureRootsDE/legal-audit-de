@@ -10,11 +10,13 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 HOOKS = REPO / ".claude" / "hooks"
 sys.path.insert(0, str(HOOKS))
 
+import _hook_common as common  # noqa: E402
 import _kb_text as kb_text  # noqa: E402
 import session_start  # noqa: E402
 
@@ -24,6 +26,16 @@ MANY_HITS = ("AGB, Impressum, Widerruf, Newsletter, Cookies, AVV, TOM, DSFA, VVT
              "Marke, NIS2, BFSG, Datenpanne, Drittland, Google Fonts, Social Media, Siegel, Planet49, DSK, EDPB, BfDI, "
              "Pre-Launch, Kanzleien, Cookiebot, Tool-Katalog, Zitatrecht, Influencer, Preisangaben, GPSR prüfen")
 DISCLAIMER = "> **Haftungsausschluss: Keine Rechtsberatung**\n\n"
+
+
+def link_directory(link: Path, target: Path) -> None:
+    """Junction on Windows (needs no privileges, is no symlink), symlink elsewhere."""
+    if os.name == "nt":
+        import _winapi
+
+        _winapi.CreateJunction(str(target), str(link))
+    else:
+        os.symlink(target, link, target_is_directory=True)
 
 
 class HookCase(unittest.TestCase):
@@ -42,10 +54,10 @@ class HookCase(unittest.TestCase):
             TMPDIR=str(self.temp), TEMP=str(self.temp), TMP=str(self.temp),
         )
 
-    def run_hook(self, script: str, event, **env) -> subprocess.CompletedProcess:
+    def run_hook(self, script: str, event, root: Path = REPO, **env) -> subprocess.CompletedProcess:
         payload = event if isinstance(event, bytes) else json.dumps(event, ensure_ascii=False).encode("utf-8")
         return subprocess.run(
-            [sys.executable, str(HOOKS / script)], input=payload, capture_output=True,
+            [sys.executable, str(root / ".claude" / "hooks" / script)], input=payload, capture_output=True,
             cwd=self.project, env={**self.env, **env}, timeout=60,
         )
 
@@ -55,13 +67,15 @@ class HookCase(unittest.TestCase):
         self.assertEqual(event_name, output["hookEventName"])
         return output["additionalContext"]
 
-    def prompt_context(self, prompt: str, root: Path | None = None) -> str:
-        env = {"LEGAL_AUDIT_PLUGIN_ROOT": str(root)} if root else {}
-        return self.context(self.run_hook("prompt_submit.py", {"prompt": prompt}, **env), "UserPromptSubmit")
+    def prompt_context(self, prompt: str, root: Path = REPO) -> str:
+        return self.context(self.run_hook("prompt_submit.py", {"prompt": prompt}, root), "UserPromptSubmit")
 
     def make_root(self, files: dict[str, str], listed: list[str], limits: dict | None = None) -> Path:
+        """A plugin of its own: copies of the hook scripts next to a small knowledge base."""
         root = self.base / "plugin"
         (root / ".claude" / "hooks").mkdir(parents=True)
+        for script in HOOKS.glob("*.py"):
+            shutil.copy(script, root / ".claude" / "hooks")
         for rel, text in files.items():
             path = root / "knowledge" / rel
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +122,14 @@ class ForeignProject(HookCase):
         self.assertEqual(b"", self.run_hook("prompt_submit.py", {"prompt": "hallo"}).stdout)
         self.assertNotIn("GEHEIM", self.context(self.run_hook("session_start.py", {}), "SessionStart"))
 
+    def test_environment_cannot_move_the_plugin_root(self):
+        root = self.make_root({"INDEX.md": "GEHEIM", "a.md": "GEHEIM"}, ["a.md"])
+        env = {"LEGAL_AUDIT_PLUGIN_ROOT": str(root)}
+        self.assertEqual(b"", self.run_hook("prompt_submit.py", {"prompt": "trigger"}, **env).stdout)
+        context = self.context(self.run_hook("session_start.py", {}, **env), "SessionStart")
+        self.assertNotIn("GEHEIM", context)
+        self.assertIn((REPO / "knowledge").as_posix(), context)
+
     def test_invalid_input_is_harmless(self):
         for payload in (b"", b"kein json", b"[]", b"\xff\xfe", b'{"prompt": 5}'):
             result = self.run_hook("prompt_submit.py", payload)
@@ -121,12 +143,13 @@ class Containment(HookCase):
         listed = ["../../outside.md", "..\\..\\outside.md", str(outside), outside.as_posix(),
                   "sub/../ok.md", "notes.txt", "C:evil.md", "ok.md"]
         root = self.make_root({"ok.md": "INHALT", "notes.txt": "TEXT"}, listed)
-        result = self.run_hook("prompt_submit.py", {"prompt": "trigger"}, LEGAL_AUDIT_PLUGIN_ROOT=str(root))
+        result = self.run_hook("prompt_submit.py", {"prompt": "trigger"}, root)
         context = self.context(result, "UserPromptSubmit")
         self.assertIn("INHALT", context)
         self.assertNotIn("GEHEIM", context)
         self.assertNotIn("TEXT", context)
-        self.assertEqual(7, result.stderr.decode("utf-8").count("abgewiesen"))
+        rejected = len(set(listed)) - 1  # both spellings of the absolute path are equal on POSIX
+        self.assertEqual(rejected, result.stderr.decode("utf-8").count("abgewiesen"))
 
     def test_symlink_out_of_the_kb_is_rejected(self):
         outside = self.base / "outside.md"
@@ -203,8 +226,7 @@ class Budget(HookCase):
 
     def test_only_the_start_of_the_prompt_is_matched(self):
         root = self.make_root({"a.md": "INHALT"}, ["a.md"])
-        env = {"LEGAL_AUDIT_PLUGIN_ROOT": str(root)}
-        late = self.run_hook("prompt_submit.py", {"prompt": "x" * 20_000 + "trigger"}, **env)
+        late = self.run_hook("prompt_submit.py", {"prompt": "x" * 20_000 + "trigger"}, root)
         self.assertEqual(b"", late.stdout)
         self.assertIn("INHALT", self.prompt_context("x" * 19_000 + "trigger", root))
 
@@ -292,20 +314,68 @@ class Dedup(HookCase):
     def test_parallel_runs_have_one_winner_also_after_the_window(self):
         self.assertEqual(1, self._parallel_outputs())
         marker, = (self.temp / "legal-audit-de").iterdir()
-        past = time.time() - 600
+        past = time.time() - common.DEDUP_WINDOW_SECONDS - 1
         os.utime(marker, (past, past))
         self.assertEqual(1, self._parallel_outputs())
+
+    def test_window_covers_parallel_starts_but_no_later_event(self):
+        self.assertEqual(10, common.DEDUP_WINDOW_SECONDS)
+        event = {"session_id": "s1", "source": "compact"}
+        self.assertTrue(self.run_hook("session_start.py", event).stdout)
+        marker, = (self.temp / "legal-audit-de").iterdir()
+        past = time.time() - 11
+        os.utime(marker, (past, past))
+        self.assertTrue(self.run_hook("session_start.py", event).stdout)
+
+    @staticmethod
+    def _old_files(directory: Path, *names: str) -> list[Path]:
+        paths = [directory / name for name in names]
+        for path in paths:
+            path.touch()
+            os.utime(path, (1, 1))
+        return paths
 
     def test_old_markers_are_removed_and_foreign_files_kept(self):
         directory = self.temp / "legal-audit-de"
         directory.mkdir()
-        old, foreign = directory / ("a" * 64), directory / "notizen.txt"
-        for path in (old, foreign):
-            path.touch()
-            os.utime(path, (1, 1))
+        key = "a" * 64
+        old = self._old_files(directory, f"hook-event-{key}.marker", f"hook-event-{key}.123.marker")
+        foreign = self._old_files(directory, "notizen.txt", key, f"{key}.123", f"hook-event-{key}.marker.bak",
+                                  f"x-hook-event-{key}.marker", "hook-event-abc.marker")
         self.run_hook("prompt_submit.py", self.PROMPT)
-        self.assertFalse(old.exists())
-        self.assertTrue(foreign.exists())
+        self.assertEqual([], [path.name for path in old if path.exists()])
+        self.assertEqual([], [path.name for path in foreign if not path.exists()])
+
+    def test_created_marker_matches_the_cleanup_pattern(self):
+        self.run_hook("prompt_submit.py", self.PROMPT)
+        marker, = (self.temp / "legal-audit-de").iterdir()
+        self.assertRegex(marker.name, r"\Ahook-event-[0-9a-f]{64}\.marker\Z")
+
+    def test_linked_marker_directory_is_left_alone(self):
+        target = self.base / "elsewhere"
+        target.mkdir()
+        old = self._old_files(target, f"hook-event-{'a' * 64}.marker", "b" * 64)
+        link_directory(self.temp / "legal-audit-de", target)
+        for _ in range(2):  # no dedup: every run loads
+            self.assertTrue(self.run_hook("prompt_submit.py", self.PROMPT).stdout)
+        self.assertEqual({path.name for path in old}, {path.name for path in target.iterdir()})
+
+    def test_marker_directory_of_another_user_is_left_alone(self):
+        directory = self.temp / "legal-audit-de"
+        directory.mkdir()
+        old, = self._old_files(directory, f"hook-event-{'a' * 64}.marker")
+        other = directory.stat().st_uid + 1
+        with mock.patch.object(common.tempfile, "gettempdir", return_value=str(self.temp)), \
+                mock.patch.object(common.os, "getuid", return_value=other, create=True), \
+                mock.patch.object(common, "warn"):
+            self.assertTrue(common.claim_event("s1", "x"))
+            self.assertTrue(common.claim_event("s1", "x"))
+        self.assertEqual([old], list(directory.iterdir()))
+
+    @unittest.skipUnless(os.name == "posix", "POSIX-Rechte")
+    def test_marker_directory_is_private(self):
+        self.run_hook("prompt_submit.py", self.PROMPT)
+        self.assertEqual(0o700, (self.temp / "legal-audit-de").stat().st_mode & 0o777)
 
     def test_fails_open_when_markers_cannot_be_written(self):
         (self.temp / "legal-audit-de").write_text("keine Ablage", encoding="utf-8")
@@ -362,6 +432,12 @@ class PostWrite(HookCase):
         self.assertIn("F-001", message)
         self.assertNotIn("F-002", message)
         self.assertIn("Disclaimer-Block", message)
+
+    def test_ids_are_compared_as_whole_tokens(self):
+        for ids, code in ((("F-100", "F-1000"), 0), (("F-100", "F-100a"), 0), (("F-1000", "F-1000"), 2)):
+            body = DISCLAIMER + "".join(f"## Finding {finding}: Titel\n" for finding in ids)
+            result = self.post(self.write("docs/legal-audit/LegalAudit.md", body))
+            self.assertEqual(code, result.returncode, ids)
 
     def test_unexpected_input_is_harmless(self):
         for payload in (b"", b"[]", b'{"tool_input": []}', b'{"tool_input": {"file_path": 1}}'):
