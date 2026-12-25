@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 API_BASE = "https://testphase.rechtsinformationen.bund.de/v1"
 EU_BASE = "https://publications.europa.eu/webapi/rdf/sparql"
 DEFAULT_CACHE_TTL_DAYS = 7
+EXIT_UNCHECKED = 4  # --strict: at least one citation could not be checked (source unreachable or offline)
 STATUSES = ("VERIFIED", "DATE_MISMATCH", "NOT_IN_DATASET", "NOT_COVERED", "ERROR", "UNCHECKED", "PENDING")
 
 

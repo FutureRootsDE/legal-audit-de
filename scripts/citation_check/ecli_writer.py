@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Callable
 
 from .api import ApiClient
+from .cache import os_error_category
 from .classify import LookupMap, classify, lookup_citation
 from .eu_classify import decision_hits
 from .eu_client import EuClient
@@ -63,6 +64,11 @@ class EcliOutcome:
     dry_run: bool = False
 
 
+def _os_detail(exc: OSError) -> str:
+    """Reason of a filesystem error without the local path that str(exc) would append."""
+    return short(exc.strerror or (os_error_category(exc) if exc.filename else exc))
+
+
 def digest_of(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -90,7 +96,7 @@ def _main_reference(lines: list[str], body_start: int) -> tuple[Citation | None,
     found = extract_citations(az_line, "")
     date_line = next((ln for ln in lines[body_start:]
                       if re.search(r"\*\*(?:Datum|Entscheidungstermin|Entscheidungsdatum)", ln)), None)
-    dates = find_dates(date_line) if date_line else []
+    dates = sorted(find_dates(date_line)) if date_line else []  # leftmost date, whatever its format
     return (found[0] if found else None), (dates[0][2] if dates else None)
 
 
@@ -141,7 +147,7 @@ def atomic_write(path: Path, data: bytes, guard: Callable[[], None] | None = Non
         try:
             os.chmod(tmp_name, path.stat().st_mode & 0o777)
         except OSError as exc:
-            _warn(warnings, f"{path.name}: Dateirechte nicht uebernommen (chmod): {exc}")
+            _warn(warnings, f"{path.name}: Dateirechte nicht uebernommen (chmod): {_os_detail(exc)}")
         if guard is not None:
             guard()
         os.replace(tmp_name, path)
@@ -149,7 +155,7 @@ def atomic_write(path: Path, data: bytes, guard: Callable[[], None] | None = Non
         try:
             os.unlink(tmp_name)
         except OSError as exc:
-            _warn(warnings, f"{path.name}: Temp-Datei {Path(tmp_name).name} nicht entfernt: {exc}")
+            _warn(warnings, f"{path.name}: Temp-Datei {Path(tmp_name).name} nicht entfernt: {_os_detail(exc)}")
         raise
 
 
@@ -167,7 +173,7 @@ def _read_for_plan(md: Path, urteile: Path) -> bytes:
         with md.open("rb") as handle:
             raw = handle.read(MAX_FILE_BYTES + 1)
     except OSError as exc:
-        raise _Skip(f"nicht lesbar: {short(exc)}") from None
+        raise _Skip(f"nicht lesbar: {_os_detail(exc)}") from None
     if len(raw) > MAX_FILE_BYTES:
         raise _Skip("Datei zu gross")
     return raw
@@ -234,7 +240,7 @@ def _final_guard(update: EcliUpdate, urteile: Path) -> None:
     try:
         current = update.path.read_bytes()
     except OSError as exc:
-        raise _Skip(f"nicht lesbar: {short(exc)}") from None
+        raise _Skip(f"nicht lesbar: {_os_detail(exc)}") from None
     if digest_of(current) != update.digest:
         raise _Skip("Datei seit der Planung geaendert, uebersprungen")
 
@@ -250,7 +256,7 @@ def apply_updates(updates: list[EcliUpdate], kb_path: Path) -> ApplyResult:
         except _Skip as skip:
             result.skipped.append({"file": update.file, "reason": skip.reason})
         except OSError as exc:
-            result.failed.append({"file": update.file, "error": short(exc)})
+            result.failed.append({"file": update.file, "error": _os_detail(exc)})
         else:
             result.written.append(update)
     return result

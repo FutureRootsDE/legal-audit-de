@@ -11,7 +11,7 @@ import json
 import re
 from urllib.parse import urlencode
 
-from .eu_az import CELEX_RE, ECLI_EU_RE, DOC_TYPES, EuCase, celex_candidates, doc_type_of
+from .eu_az import CELEX_RE, ECLI_EU_RE, DOC_TYPES, HYPHENS, EuCase, celex_candidates, doc_type_of
 
 SPARQL_BASE = "https://publications.europa.eu/webapi/rdf/sparql"
 JOIN_URI = "http://publications.europa.eu/resource/case/celex%3A"
@@ -44,8 +44,8 @@ class EuShapeError(ValueError):
 
 # Interim relief: German title wording, or a file number with suffix R ("C-204/21 R", "T-1/20 P R");
 # the trailing word boundary keeps RENV, REC and rev out.
-INTERIM_TITLE = re.compile(r"vorl(?:ä|ae)ufige[rn]? rechtsschutz|einstweilige[rn]? anordnung"
-                           r"|(?:\brechtssache\s+)?\b[ct]-[0-9]+/[0-9]+(?:\s?p)?\s?r\b")
+INTERIM_TITLE = re.compile(r"vorl(?:ä|ae)ufige[rnms]? rechtsschutz|einstweilige[rn]? anordnung"
+                           rf"|\b[ct][{HYPHENS}][0-9]+/[0-9]+(?:\s?p)?\s?r\b")
 
 
 def build_query(case: EuCase) -> str:
