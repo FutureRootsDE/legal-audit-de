@@ -2,15 +2,22 @@
 """
 SessionStart-Hook fuer legal-audit-de (Python-Implementierung fuer UTF-8-Korrektheit).
 
-1. Liest knowledge/INDEX.md und gibt es als additionalContext zurueck.
+1. Liest knowledge/INDEX.md aus dem Plugin (nie aus dem Nutzerprojekt) und gibt
+   es als additionalContext zurueck.
 2. Prueft Pro-Mode-Marker (Standard-Kontext statt 1M) und ergaenzt
    einen Reminder im additionalContext, damit der Orchestrator bei
    Subagent-Dispatches die `-pro`-Varianten waehlt.
 """
+from __future__ import annotations
+
 import json
 import os
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # keep the plugin directory clean
+
+import _hook_common as common  # noqa: E402
 
 PRO_MODE_FILENAME = "pro-mode.json"
 FALLBACK_FILENAME = "legal-audit-de-pro-mode.json"
@@ -55,46 +62,35 @@ def pro_mode_reminder(marker: dict) -> str:
     ).format(path=marker_path, set_at=set_at)
 
 
+def index_context() -> str | None:
+    index_path = common.plugin_root() / "knowledge" / "INDEX.md"
+    try:
+        content = index_path.read_text(encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        common.warn(f"INDEX.md nicht lesbar: {exc}")
+        return None
+    return (
+        "# legal-audit-de: Knowledge Base Index (SessionStart-Hook)\n\n"
+        "Der UserPromptSubmit-Hook laedt passende KB-Dateien **on demand**, wenn der "
+        "Prompt relevante Schlagwoerter enthaelt. "
+        "Zum expliziten Laden: `/legal-kb <thema>`. "
+        f"KB-Ordner: `{index_path.parent.as_posix()}`\n\n---\n\n{content}"
+    )
+
+
 def main() -> int:
-    # Force UTF-8 for stdout on Windows
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    common.use_utf8_streams()
+    event = common.read_event()
 
-    project_dir = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-    index_path = os.path.join(project_dir, "knowledge", "INDEX.md")
-
-    pieces: list[str] = []
-
-    if os.path.isfile(index_path):
-        try:
-            with open(index_path, "r", encoding="utf-8") as f:
-                content = f.read()
-        except Exception:
-            content = None
-        if content is not None:
-            header = (
-                "# legal-audit-de — Knowledge Base Index (via SessionStart-Hook geladen)\n\n"
-                "Die vollstaendigen Inhalte der unten gelisteten KB-Dateien werden "
-                "**on demand** per UserPromptSubmit-Hook geladen, wenn der Prompt "
-                "relevante Schlagwoerter enthaelt (siehe `.claude/hooks/triggers.json`). "
-                "Zum expliziten Laden: `/legal-kb <thema>`.\n\n---\n\n"
-            )
-            pieces.append(header + content)
-
+    # Reminder first: it must survive if Claude Code truncates long context.
     marker = load_pro_mode_marker()
-    if marker is not None:
-        pieces.append(pro_mode_reminder(marker))
-
+    reminder = pro_mode_reminder(marker).strip() if marker is not None else None
+    pieces = [piece for piece in (reminder, index_context()) if piece]
     if not pieces:
         return 0
 
-    out = {
-        "hookSpecificOutput": {
-            "hookEventName": "SessionStart",
-            "additionalContext": "".join(pieces),
-        }
-    }
-    print(json.dumps(out, ensure_ascii=False))
+    if common.claim_event(event.get("session_id"), "SessionStart", str(event.get("source", ""))):
+        common.emit_context("SessionStart", "\n\n".join(pieces))
     return 0
 
 

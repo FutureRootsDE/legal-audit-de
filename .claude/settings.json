@@ -1,5 +1,43 @@
 {
-  "_comment": "Hooks are now registered via .claude-plugin/plugin.json (Claude Code Plugin API). This settings.json provides permission grants for the plugin's commands and agents.",
+  "_comment": "Clone mode: when this repository itself is opened as a workspace, these hooks run from the checkout. Installed as a plugin, the hooks come from .claude-plugin/plugin.json instead. If both are active, the scripts deduplicate their output per session. The hook command is a sh/PowerShell polyglot: sh runs line 2 (python3, otherwise python), PowerShell skips lines 1 to 3 as a block comment and runs line 4.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nif python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session_start.py\"; else python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session_start.py\"; fi; exit $?\n#> | Out-Null\n& python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session_start.py\"; exit $LASTEXITCODE",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nif python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/prompt_submit.py\"; else python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/prompt_submit.py\"; fi; exit $?\n#> | Out-Null\n& python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/prompt_submit.py\"; exit $LASTEXITCODE",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nif python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/post_write.py\"; else python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/post_write.py\"; fi; exit $?\n#> | Out-Null\n& python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/post_write.py\"; exit $LASTEXITCODE",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
     "allow": [
       "Read(**)",

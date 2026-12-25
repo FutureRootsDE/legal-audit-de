@@ -20,7 +20,7 @@
     "germany",
     "eu-law",
     "audit",
-    "tddg",
+    "tdddg",
     "uwg",
     "ai-act",
     "bdsg",
@@ -43,7 +43,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/session_start.py\""
+            "command": "echo `# <#` >/dev/null\nif python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then python3 \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/session_start.py\"; else python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/session_start.py\"; fi; exit $?\n#> | Out-Null\n& python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/session_start.py\"; exit $LASTEXITCODE",
+            "timeout": 30
           }
         ]
       }
@@ -54,7 +55,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/prompt_submit.py\""
+            "command": "echo `# <#` >/dev/null\nif python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then python3 \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/prompt_submit.py\"; else python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/prompt_submit.py\"; fi; exit $?\n#> | Out-Null\n& python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/prompt_submit.py\"; exit $LASTEXITCODE",
+            "timeout": 15
           }
         ]
       }
@@ -65,7 +67,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/post_write.py\""
+            "command": "echo `# <#` >/dev/null\nif python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then python3 \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/post_write.py\"; else python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/post_write.py\"; fi; exit $?\n#> | Out-Null\n& python \"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/post_write.py\"; exit $LASTEXITCODE",
+            "timeout": 15
           }
         ]
       }

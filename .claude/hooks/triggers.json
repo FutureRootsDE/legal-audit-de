@@ -1,33 +1,34 @@
 {
-  "_comment": "Schlagwort-zu-KB-Chunk-Mapping. Der UserPromptSubmit-Hook matcht jeden Regex gegen den Prompt (case-insensitive). Pro Match werden die zugeordneten KB-Dateien als additionalContext geladen. Alle Pfade relativ zu knowledge/.",
-  "_version": 1,
+  "_comment": "Schlagwort-zu-KB-Mapping. Der UserPromptSubmit-Hook sucht jeden Regex in den ersten 20.000 Zeichen des Prompts ((?i) = ohne Gross-/Kleinschreibung, (?-i:...) = genaue Schreibweise). Treffer werden in der Reihenfolge dieser Liste als ganze Dateien geladen, bis das Budget in limits erreicht ist; der Rest wird nur als Liste mit /legal-kb-Hinweis genannt. Die erste Datei wird immer geladen. Pfade relativ zu knowledge/, nur .md. Muster eng halten: kurze Woerter mit \\b begrenzen, statt .* nur begrenzte Luecken wie [^\\n]{0,60}.",
+  "_version": 2,
+  "limits": { "max_files": 4, "max_bytes": 64000 },
   "triggers": [
     {
-      "pattern": "(?i)\\b(cookie|banner|consent|einwilligung|tcf|cmp)\\b",
+      "pattern": "(?i)(\\b(cookies?|consent|einwilligung(en)?|tcf)\\b|(?-i:\\bCMP\\b))",
       "files": ["themen/cookie-consent.md", "urteile/bgh-cookie-einwilligung.md"]
     },
     {
-      "pattern": "(?i)(impressum|anbieter|§\\s*5\\s*(DDG|TMG))",
+      "pattern": "(?i)(impressum|anbieterkennzeichnung|§\\s*5\\s*(DDG|TMG)\\b)",
       "files": ["themen/impressum.md", "gesetze/ddg.md"]
     },
     {
-      "pattern": "(?i)\\b(agb|allgemeine\\s+gesch[aä]ftsbedingungen|§\\s*30[5-9]|§\\s*310)\\b",
+      "pattern": "(?i)(\\bagbs?\\b|allgemeinen?\\s+gesch(ä|a|ae)ftsbedingungen|§\\s*30[5-9]\\b|§\\s*310\\b)",
       "files": ["themen/agb-muster.md", "gesetze/bgb-agb.md"]
     },
     {
-      "pattern": "(?i)\\b(tracking|analytics|pixel|google\\s*analytics|meta\\s*pixel|plausible|matomo|hotjar)\\b",
+      "pattern": "(?i)(\\b(tracking|analytics|plausible|matomo|hotjar)\\b|\\b(meta|facebook|tiktok|linkedin|tracking)[-\\s]*pixel)",
       "files": ["themen/tracking-analytics.md"]
     },
     {
-      "pattern": "(?i)(drittland|schrems|scc|standardvertragsklausel|data\\s*transfer|angemessenheitsbeschluss)",
+      "pattern": "(?i)(drittland|drittstaat|schrems|\\bsccs?\\b|standardvertragsklausel|\\b(international|third[-\\s]*country|cross[-\\s]*border)\\s+data\\s*transfers?\\b|angemessenheitsbeschluss)",
       "files": ["themen/drittland-transfer.md", "urteile/eugh-schrems-ii.md"]
     },
     {
-      "pattern": "(?i)(ai\\s*act|ki[-\\s]*(vo|verordnung|transparenz)|\\bgpt\\b|\\bclaude\\b|\\bmistral\\b|\\bllm\\b|chatgpt)",
+      "pattern": "(?i)(\\bai\\s*act\\b|\\bki[-\\s]*(vo|verordnung|transparenz)|\\bgpt\\b|\\bmistral\\b|\\bllm\\b|chatgpt)",
       "files": ["themen/ki-transparenz.md", "gesetze/ai-act.md"]
     },
     {
-      "pattern": "(?i)(widerruf|fernabsatz|§\\s*31[23]|button[-\\s]*l[oö]sung|widerrufsbutton|widerrufsfunktion|§\\s*356a|\\b356a\\b)",
+      "pattern": "(?i)(widerruf|fernabsatz|§\\s*31[23]\\b|button[-\\s]*l(ö|o|oe)sung|§\\s*356a|\\b356a\\b)",
       "files": ["themen/widerrufsbelehrung.md", "themen/button-loesung.md"]
     },
     {
@@ -47,11 +48,11 @@
       "files": ["checklisten/audit-ecommerce.md"]
     },
     {
-      "pattern": "(?i)(digital[- ]?omnibus|omnibus[- ]?(verordnung|paket|vo)|ki[- ]?omnibus|ai[- ]?omnibus)",
+      "pattern": "(?i)(digital[- ]?omnibus|omnibus[- ]?(verordnung|paket|vo\\b)|\\bki[- ]?omnibus|\\bai[- ]?omnibus)",
       "files": ["gesetze/ai-act.md", "gesetze/dsgvo.md"]
     },
     {
-      "pattern": "(?i)(art\\.?\\s*82\\s*(abs\\.?\\s*\\d+\\s*)?(ds-?gvo|gdpr)|immaterielle[rn]?\\s+schaden|kontrollverlust|(scraping|scraper)[^.]{0,60}(ds-?gvo|gdpr|schadensersatz|schaden|kontrollverlust)|(ds-?gvo|gdpr|schadensersatz|schaden|kontrollverlust)[^.]{0,60}(scraping|scraper))",
+      "pattern": "(?i)(\\bart\\.?\\s*82\\s*(abs\\.?\\s*\\d+\\s*)?(ds-?gvo|gdpr)|immaterielle[rn]?\\s+schaden|kontrollverlust|(scraping|scraper)[^.]{0,60}(ds-?gvo|gdpr|schadensersatz|schaden|kontrollverlust)|(ds-?gvo|gdpr|schadensersatz|schaden|kontrollverlust)[^.]{0,60}(scraping|scraper))",
       "files": ["urteile/bgh-vi-zr-10-24-kontrollverlust.md"]
     },
     {
@@ -59,88 +60,168 @@
       "files": ["urteile/eug-latombe-dpf.md", "themen/drittland-transfer.md"]
     },
     {
-      "pattern": "(?i)(google[-\\s]*fonts?|webfonts?)",
+      "pattern": "(?i)(google[-\\s]*fonts?\\b|\\bwebfonts?\\b)",
       "files": ["urteile/bgh-google-fonts.md", "urteile/eugh-c-654-25-google-fonts-vorlage.md"]
     },
     {
-      "pattern": "(?i)(newsletter|email[-\\s]*marketing|§\\s*7\\s*UWG|double[-\\s]*opt[-\\s]*in|opt[-\\s]*out)",
+      "pattern": "(?i)(newsletter|\\be-?mail[-\\s]*marketing|§\\s*7\\s*UWG|double[-\\s]*opt[-\\s]*in|\\bopt[-\\s]*out\\b)",
       "files": ["themen/email-marketing.md", "gesetze/uwg.md"]
     },
     {
-      "pattern": "(?i)(barrierefreiheit|bfsg|wcag|\\ba11y\\b|accessibility)",
+      "pattern": "(?i)(barrierefreiheit|\\bbfsg\\b|\\bwcag\\b|\\ba11y\\b|\\baccessibility\\b)",
       "files": ["themen/barrierefreiheit.md", "gesetze/bfsg.md"]
     },
     {
-      "pattern": "(?i)(urheber|bildrecht|stockfoto|§\\s*44b|text[-\\s]*data[-\\s]*mining|creative\\s*commons)",
+      "pattern": "(?i)(urheber|bildrecht|stockfoto|§\\s*44b|text[-\\s]*(and|und|&)?[-\\s]*data[-\\s]*mining|creative\\s*commons)",
       "files": ["themen/urheber-stockfoto.md", "themen/ki-content.md", "gesetze/urhg.md"]
     },
     {
-      "pattern": "(?i)(nis2|kritis|it[-\\s]*sicherheit|\\bbsig\\b)",
+      "pattern": "(?i)(\\bnis-?2\\b|\\bkritis\\b|\\bit[-\\s]*sicherheit|\\bbsig\\b)",
       "files": ["gesetze/nis2-bsig.md"]
     },
     {
-      "pattern": "(?i)(avv|art\\.?\\s*28|auftragsverarbeitung|auftragsverarbeiter)",
+      "pattern": "(?i)(\\bavvs?\\b|\\bart\\.?\\s*28\\b|auftragsverarbeit)",
       "files": ["themen/avv-muster.md"]
     },
     {
-      "pattern": "(?i)(art\\.?\\s*30|verarbeitungsverzeichnis|vvt)",
+      "pattern": "(?i)(\\bart\\.?\\s*30\\b|verarbeitungsverzeichnis|\\bvvt\\b)",
       "files": ["themen/verarbeitungsverzeichnis.md"]
     },
     {
-      "pattern": "(?i)(art\\.?\\s*32|\\btom\\b|technisch.?organisatorisch)",
+      "pattern": "(?i)(\\bart\\.?\\s*32\\b|(?-i:\\bTOMs?\\b)|technisch.{0,5}organisatorisch|technische\\s+und\\s+organisatorische)",
       "files": ["themen/tom.md"]
     },
     {
-      "pattern": "(?i)(art\\.?\\s*35|dsfa|datenschutzfolgenabsch[aä]tzung)",
+      "pattern": "(?i)(\\bart\\.?\\s*35\\b|\\bdsfa\\b|datenschutz-?folgenabsch(ä|a|ae)tzung)",
       "files": ["themen/dsfa.md"]
     },
     {
-      "pattern": "(?i)(datenpanne|data\\s*breach|art\\.?\\s*33|meldepflicht)",
+      "pattern": "(?i)(datenpanne|data\\s*breach|\\bart\\.?\\s*33\\b|meldepflicht)",
       "files": ["themen/meldepflicht-datenpanne.md"]
     },
     {
-      "pattern": "(?i)(preisangabe|pangv|grundpreis)",
+      "pattern": "(?i)(preisangabe|\\bpangv\\b|grundpreis)",
       "files": ["themen/preisangaben.md", "gesetze/pangv.md"]
     },
     {
-      "pattern": "(?i)(datenschutzerkl[aä]rung|privacy\\s*policy|\\bdse\\b)",
+      "pattern": "(?i)(datenschutzerkl(ä|a|ae)rung|privacy\\s*policy|\\bdse\\b)",
       "files": ["themen/datenschutzerklaerung.md"]
     },
     {
-      "pattern": "(?i)(werbekennzeichnung|influencer|#werbung|#anzeige)",
+      "pattern": "(?i)(werbekennzeichnung|\\binfluencer|#werbung|#anzeige)",
       "files": ["themen/werbekennzeichnung.md"]
     },
     {
-      "pattern": "(?i)(marke|markenrecht|§\\s*14\\s*MarkenG|markenverletzung)",
+      "pattern": "(?i)(\\bmarken?\\b|\\bmarken(recht|gesetz|verletzung|schutz|anmeldung|inhaber)|\\bwortmarke|\\bbildmarke|\\bmarkeng\\b)",
       "files": ["gesetze/markeng.md"]
     },
     {
-      "pattern": "(?i)(dsa|digital\\s*services\\s*act|plattform[-\\s]*pflicht)",
+      "pattern": "(?i)(\\bdsa\\b|digital\\s*services\\s*act|plattform[-\\s]*pflicht)",
       "files": ["gesetze/dsa.md"]
     },
     {
-      "pattern": "(?i)(dma|digital\\s*markets\\s*act|gatekeeper)",
+      "pattern": "(?i)(\\bdma\\b|digital\\s*markets\\s*act|\\bgatekeeper[-\\s]*(pflicht|plattform|status|unternehmen))",
       "files": ["gesetze/dma.md"]
     },
     {
-      "pattern": "(?i)(social[-\\s]*media|facebook[-\\s]*page|fanpage|instagram[-\\s]*business|tiktok|linkedin[-\\s]*company|fashion[-\\s]*id|shariff|like[-\\s]*button|2[-\\s]*klick[-\\s]*l[oö]sung|joint[-\\s]*controller)",
+      "pattern": "(?i)(social[-\\s]*media|facebook[-\\s]*page|fanpage|instagram[-\\s]*business|\\btiktok\\b|linkedin[-\\s]*company|fashion[-\\s]*id\\b|\\bshariff\\b|\\blike[-\\s]*button|2[-\\s]*klick[-\\s]*l(ö|o|oe)sung|joint[-\\s]*controller)",
       "files": ["themen/social-media-datenschutz.md"]
     },
     {
-      "pattern": "(?i)(kug|kunsturhebergesetz|§\\s*22\\s*kug|§\\s*23\\s*kug|persönlichkeitsrecht|bildnis|foto.*dritter|recht.*am.*eigenen.*bild)",
+      "pattern": "(?i)(\\bkug\\b|\\bkunsturhg\\b|kunsturhebergesetz|pers(ö|oe)nlichkeitsrecht|\\bbildnis|\\bfotos?\\b[^\\n]{0,40}\\bdritter\\b|\\brecht\\s+am\\s+eigenen\\s+bild)",
       "files": ["themen/fotos-dritter-kug.md"]
     },
     {
-      "pattern": "(?i)(siegel|auszeichnung|testsiegel|tüv[-\\s]*siegel|trusted[-\\s]*shops|g[uü]tesiegel|zertifikat.*werbung|pr[uü]fsiegel)",
+      "pattern": "(?i)(\\bsiegel\\b|(test|g(ü|u|ue)te|pr(ü|u|ue)f|t(ü|u|ue)v[-\\s]*)siegel|\\bauszeichnung(en)?\\b|trusted[-\\s]*shops|\\bzertifikat[^\\n]{0,60}werbung)",
       "files": ["themen/siegel-werbung.md"]
     },
     {
-      "pattern": "(?i)(§\\s*51\\s*urhg|zitatrecht|zitat.*recht|gro[ßs]zitat|kleinzitat|bildzitat)",
+      "pattern": "(?i)(§\\s*51\\s*urhg|zitatrecht|\\bzitate?\\b[^\\n]{0,40}recht|gro(ß|s|ss)zitat|kleinzitat|bildzitat)",
       "files": ["themen/zitatrecht.md"]
     },
     {
-      "pattern": "(?i)(tool[-\\s]*katalog|tool[-\\s]*[uü]bersicht|welches[-\\s]*tool|saas[-\\s]*tool.*dsgvo|drittanbieter[-\\s]*tool)",
+      "pattern": "(?i)(\\btool[-\\s]*katalog|\\btool[-\\s]*(ü|u|ue)bersicht|welches[-\\s]*tool[^\\n]{0,60}(dsgvo|datenschutz)|saas[-\\s]*tool[^\\n]{0,60}dsgvo|drittanbieter[-\\s]*tool)",
       "files": ["themen/tool-katalog.md"]
+    },
+    {
+      "pattern": "(?i)(\\btdddg\\b|\\bttdsg\\b|endger(ä|a|ae)te-?zugriff)",
+      "files": ["gesetze/tdddg.md"]
+    },
+    {
+      "pattern": "(?i)(\\bbdsg\\b|bundesdatenschutzgesetz|besch(ä|a|ae)ftigtendatenschutz)",
+      "files": ["gesetze/bdsg.md"]
+    },
+    {
+      "pattern": "(?i)(\\bplanet\\s*49\\b|\\bC-673/17\\b)",
+      "files": ["urteile/eugh-planet49.md"]
+    },
+    {
+      "pattern": "(?i)(bundeskartellamt|\\bC-252/21\\b)",
+      "files": ["urteile/eugh-meta-bundeskartellamt.md"]
+    },
+    {
+      "pattern": "(?i)(\\binbox[-\\s]*(werbung|advertising)|\\bI\\s*ZR\\s*25/19\\b|\\bC-102/20\\b)",
+      "files": ["urteile/bgh-inbox-werbung.md"]
+    },
+    {
+      "pattern": "(?i)(\\bbfdi\\b|bundesdatenschutzbeauftragte|bundesbeauftragten?\\s+f(ü|ue)r\\s+den\\s+datenschutz)",
+      "files": ["behoerden/bfdi-leitfaeden.md"]
+    },
+    {
+      "pattern": "(?i)(\\bdsk\\b|datenschutzkonferenz)",
+      "files": ["behoerden/dsk-beschluesse.md"]
+    },
+    {
+      "pattern": "(?i)(\\bedsa\\b|\\bedpb\\b|europ(ä|ae)ischer?\\s+datenschutzausschuss)",
+      "files": ["behoerden/edsa-leitlinien.md"]
+    },
+    {
+      "pattern": "(?i)(landesdatenschutz|landesbeauftragten?\\b|\\bbaylda\\b|\\blfdi\\b|\\bldi\\s*nrw\\b)",
+      "files": ["behoerden/landesbeauftragte-kontakte.md"]
+    },
+    {
+      "pattern": "(?i)(aufsichtsbeh(ö|oe)rde|meldeportal)",
+      "files": ["anwaelte-tools/tools-aufsichtsbehoerden.md", "behoerden/landesbeauftragte-kontakte.md"]
+    },
+    {
+      "pattern": "(?i)(\\b(blog|content)[-\\s]*(audit|checkliste)|\\bblog\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste))",
+      "files": ["checklisten/audit-content-blog.md"]
+    },
+    {
+      "pattern": "(?i)(\\blanding[-\\s]*page\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)[^\\n]{0,60}\\blanding[-\\s]*page)",
+      "files": ["checklisten/audit-landingpage.md"]
+    },
+    {
+      "pattern": "(?i)(\\bn8n\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)[^\\n]{0,60}\\bn8n\\b)",
+      "files": ["checklisten/audit-n8n.md"]
+    },
+    {
+      "pattern": "(?i)(\\bpre[-\\s]*launch\\b|\\blaunch[-\\s]*checkliste|\\bvor\\s+(dem\\s+)?(launch|livegang|go[-\\s]*live)\\b)",
+      "files": ["checklisten/general-pre-launch.md"]
+    },
+    {
+      "pattern": "(?i)(\\b(externer?n?|betrieblicher?n?)\\s+(dsb|datenschutzbeauftragte)|\\bdatenschutzbeauftragten?r?\\b)",
+      "files": ["anwaelte-tools/datenschutzbeauftragte.md"]
+    },
+    {
+      "pattern": "(?i)(\\bfachanw(a|ä|ae)lt|\\banwaltssuche\\b|\\banwalt\\b[^\\n]{0,40}\\b(empfehlen|empfehlung|finden|suche)\\b)",
+      "files": ["anwaelte-tools/fachanwaelte-it-recht.md"]
+    },
+    {
+      "pattern": "(?i)(\\bkanzleien\\b|\\bkanzlei\\b[^\\n]{0,60}\\b(saas|empfehl|datenschutz|it-?recht)|\\bsaas[-\\s]*kanzlei)",
+      "files": ["anwaelte-tools/kanzleien-saas-spezialisiert.md"]
+    },
+    {
+      "pattern": "(?i)(consent[-\\s]*management|\\b(usercentrics|cookiebot|borlabs|onetrust|klaro)\\b)",
+      "files": ["anwaelte-tools/tools-consent-mgmt.md"]
+    },
+    {
+      "pattern": "(?i)((datenschutz(erkl(ä|a|ae)rungs?)?|impressums?|agb|rechtstexte?)[-\\s]*generator)",
+      "files": ["anwaelte-tools/tools-generatoren.md"]
+    },
+    {
+      "pattern": "(?i)(\\b(cookie|website|datenschutz|dsgvo|consent)[-\\s]*scanner|\\bwebbkoll\\b)",
+      "files": ["anwaelte-tools/tools-scanner.md"]
     }
   ]
 }
