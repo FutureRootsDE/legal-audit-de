@@ -18,7 +18,7 @@ geltungsbereich: [DE]
 > selbst. Pruefe Zulassung und Fachanwaltstitel stets auf der Website der
 > zustaendigen Rechtsanwaltskammer.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Fachanwaelte fuer IT-Recht — Qualifikationen, Zertifikate, Suchportale
 

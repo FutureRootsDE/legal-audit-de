@@ -25,7 +25,7 @@ geltungsbereich: [DE]
 > anker fuer eigene Recherche. Konkrete Mandate schliesst der Nutzer selbst.
 > Budget-Ranges sind Marktindikationen; individuelle Angebote koennen variieren.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Kanzleien fuer SaaS / Digital / Tech / Datenschutz
 

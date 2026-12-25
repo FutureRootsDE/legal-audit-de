@@ -16,7 +16,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # BGH VI ZR 10/24 — Kontrollverlust als immaterieller Schaden (Facebook-Scraping)
 

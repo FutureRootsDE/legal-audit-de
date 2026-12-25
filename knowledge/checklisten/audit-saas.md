@@ -12,7 +12,7 @@ geltungsbereich: [DE, EU]
 > **keine Rechtsberatung** im Sinne des § 2 RDG. Eine Pruefung durch einen
 > zugelassenen Rechtsanwalt ist zwingend, bevor ein SaaS-Produkt live geht.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Audit-Checkliste: SaaS-Anwendung (Next.js/React)
 

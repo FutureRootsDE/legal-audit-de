@@ -22,7 +22,7 @@ geltungsbereich: [DE]
 > illustrative Beispiele aus oeffentlich zugaenglichen Quellen. Das ist keine
 > Vermittlung. Pruefe Zertifikate und Qualifikation selbststaendig.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Datenschutzbeauftragte (DSB) — Zertifikate und externe Anbieter
 

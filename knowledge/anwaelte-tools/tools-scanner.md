@@ -21,7 +21,7 @@ geltungsbereich: [DE, EU, weltweit]
 > nicht DSGVO-Konformitaet; ein "rotes" Ergebnis ist nicht automatisch ein
 > DSGVO-Verstoss.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Scanner- und Audit-Tools
 

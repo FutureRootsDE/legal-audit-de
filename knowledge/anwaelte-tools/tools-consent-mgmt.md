@@ -19,7 +19,7 @@ geltungsbereich: [DE, EU]
 > "zertifizierte" CMP kann durch falsche Konfiguration DSGVO-widrig sein
 > (z.B. Dark Patterns, Pre-Tick, fehlender Ablehnen-Button).
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Consent-Management-Platforms (CMP)
 

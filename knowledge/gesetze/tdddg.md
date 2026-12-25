@@ -16,7 +16,7 @@ geltungsbereich: [DE]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 >
 > **Hinweis zur URL:** Das Gesetz wurde 2024 in TDDDG umbenannt. Der URL-Pfad
 > auf gesetze-im-internet.de bleibt jedoch `/ttdsg/`; der Pfad `/tdddg/` liefert

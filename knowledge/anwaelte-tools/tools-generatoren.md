@@ -19,7 +19,7 @@ geltungsbereich: [DE]
 > erklaerungen und AGB brauchen Individualisierung fuer den konkreten Stack und
 > Geschaeftsmodell. Generator-Ausgaben sind Startpunkte, keine Endergebnisse.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Rechtstext-Generatoren und -Tools
 

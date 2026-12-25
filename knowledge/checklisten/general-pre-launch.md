@@ -12,7 +12,7 @@ geltungsbereich: [DE, EU]
 > **keine Rechtsberatung** im Sinne des § 2 RDG. Diese Generalist-Checkliste
 > ersetzt nicht die Pruefung durch einen Fachanwalt vor Launch.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Generische Pre-Launch-Checkliste
 

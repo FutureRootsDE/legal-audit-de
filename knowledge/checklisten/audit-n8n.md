@@ -13,7 +13,7 @@ geltungsbereich: [DE, EU]
 > "schattenhafte" Datenverarbeitung, die in Verarbeitungsverzeichnissen und
 > Datenschutzerklaerungen fehlt. Vor jeder Produktiv-Nutzung pruefen.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # Audit-Checkliste: n8n-Workflows
 

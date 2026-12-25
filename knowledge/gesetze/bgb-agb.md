@@ -23,7 +23,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-10-24
+> **Stand:** 2026-12-26
 
 # BGB — AGB-Recht, Button-Loesung, Widerruf
 

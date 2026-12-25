@@ -12,7 +12,7 @@ geltungsbereich: [DE, EU]
 > **keine Rechtsberatung** im Sinne des § 2 RDG. Vor Live-Gang Pruefung durch
 > einen Fachanwalt fuer IT-Recht bzw. einen Datenschutzbeauftragten.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Audit-Checkliste: Landingpage / Marketing-Website
 

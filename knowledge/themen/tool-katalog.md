@@ -13,7 +13,7 @@ geltungsbereich: [DE, EU]
 
 > **Haftungsausschluss — Keine Rechtsberatung**
 > Dieses Dokument wurde mit Unterstützung KI-gestützter Recherche erstellt und dient ausschließlich der internen Orientierung. Es ersetzt keine anwaltliche Beratung. Rechtslage, Behörden-Praxis und Tool-Konfigurationen können sich jederzeit ändern — prüfe im Einzelfall mit aktueller Primärquelle. Die Einordnung einzelner Tools (Einwilligungspflicht, Drittland-Status) hängt stets von der konkreten Konfiguration und vom Einsatzkontext ab.
-> **Stand:** 2026-11-14 (teilverifiziert; Anbieter-Einordnungen und
+> **Stand:** 2026-12-25 (teilverifiziert; Anbieter-Einordnungen und
 > DPF-Status nicht vollstaendig neu geprueft)
 
 # Tool-Katalog — DSGVO-Einordnung gängiger Web-Tools

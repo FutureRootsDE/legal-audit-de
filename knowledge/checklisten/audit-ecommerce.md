@@ -13,7 +13,7 @@ geltungsbereich: [DE, EU]
 > vor Launch zwingend Pruefung durch einen Fachanwalt fuer IT-/E-Commerce-Recht
 > oder ein Schutzpaket (z.B. IT-Recht Kanzlei Muenchen).
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Audit-Checkliste: E-Commerce-Shop
 

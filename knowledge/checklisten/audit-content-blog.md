@@ -12,7 +12,7 @@ geltungsbereich: [DE, EU]
 > **keine Rechtsberatung** im Sinne des § 2 RDG. Content-Produktion ist
 > urheberrechts-, wettbewerbs- und werbekennzeichnungsrechtlich anspruchsvoll.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Audit-Checkliste: Content / Blog / YouTube / Podcast
 

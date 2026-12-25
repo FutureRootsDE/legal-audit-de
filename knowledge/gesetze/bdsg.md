@@ -16,7 +16,7 @@ geltungsbereich: [DE]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 >
 > **Fassung:** Fassung vom 30.06.2017, Textnachweis ab 25.05.2018. Zuletzt
 > geaendert durch Art. 3 des Gesetzes vom 12.05.2026 (BGBl. 2026 I Nr. 139);

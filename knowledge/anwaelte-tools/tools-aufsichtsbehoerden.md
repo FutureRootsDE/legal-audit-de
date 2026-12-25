@@ -18,7 +18,7 @@ geltungsbereich: [DE]
 > Falsch adressierte oder unvollstaendige Meldungen werden mit Bussgeldern
 > geahndet.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Meldewege an Aufsichtsbehoerden — Portale und Prozesse
 
