@@ -13,11 +13,18 @@ Das `pre-commit.sh` in diesem Verzeichnis ist ein Template, das du in **jedem Pr
 **Staging-Dateien gegen diese Schlagwoerter im Pfad:**
 - Pflicht-Texte: `datenschutz`, `privacy`, `impressum`, `imprint`, `agb`, `terms`, `widerruf`, `cookie`, `consent`
 - Tracking-Integration: `google-analytics`, `gtm`, `google-tag-manager`, `meta-pixel`, `facebook-pixel`, `posthog`, `hotjar`, `segment`, `plausible`, `matomo`
-- Auth/User-Daten: `auth`, `user-profile`, `account-deletion`
+- Auth/User-Daten: `auth` (nicht `author`), `user-profile`, `account-deletion`, `account-delete`
 - AVV: `avv`, `dpa`, `subprocessor`
 
 **Plus Root-Komponenten** (Layouts), weil die gerne Tracking-Scripts injizieren:
 - `src/app/layout.tsx`, `pages/_app.tsx`, `astro.config.mjs`, `nuxt.config.ts` u.a.
+
+**Alter des Audits**, in dieser Reihenfolge ermittelt aus:
+1. Datum in `docs/legal-audit/LegalAudit.md`: Zeile "Auditiert am", ersatzweise "Stand:" (Format `YYYY-MM-DD`, Zukunftsdaten werden ignoriert)
+2. Datum des letzten Commits der Datei
+3. Änderungszeit der Datei, nur wenn sie noch nie committet wurde
+
+Die Änderungszeit allein ist nicht belastbar, weil `git clone` sie auf den aktuellen Zeitpunkt setzt.
 
 ## Installations-Varianten
 
@@ -106,4 +113,4 @@ export LEGAL_AUDIT_STRICT=1
 → `LEGAL_AUDIT_STRICT=0` setzen, oder Hook komplett bypassen mit `git commit --no-verify` (nur im Notfall).
 
 **Hook ignoriert Audit, obwohl `docs/legal-audit/LegalAudit.md` existiert:**
-→ Pruefe mit `stat <file>`, ob die Datei-Mtime sinnvoll ist. Auf Windows ggf. `stat -c %Y` vs. `stat -f %m` pruefen.
+→ Pruefe das Datum in der Zeile "Auditiert am" der Datei. Es muss das Format `YYYY-MM-DD` haben und darf nicht in der Zukunft liegen, sonst zaehlt das Datum des letzten Commits.
