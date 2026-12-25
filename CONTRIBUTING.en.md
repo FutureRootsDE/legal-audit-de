@@ -70,14 +70,14 @@ After any change to a standard agent (`legal-auditor`, `legal-researcher`, `lega
 
 ```bash
 # Regenerate Pro-Mode variants (-pro files are deterministically derived)
-python3 scripts/sync-pro-variants.py --apply
+python scripts/sync-pro-variants.py --apply
 
 # Sync all platform adapters (Codex, Copilot)
-python3 scripts/sync-platforms.py --apply
+python scripts/sync-platforms.py --apply
 
 # Validated in CI via:
-python3 scripts/sync-pro-variants.py --check
-python3 scripts/sync-platforms.py --check
+python scripts/sync-pro-variants.py --check
+python scripts/sync-platforms.py --check
 ```
 
 To change only the Pro-Mode protocol block: it lives in `scripts/sync-pro-variants.py` (`PRO_PROTOCOL_BLOCK`), not in the agent files themselves.
@@ -102,7 +102,7 @@ pip install -r requirements.txt  # if present
 
 # Test hooks
 python .claude/hooks/session_start.py
-python .claude/hooks/prompt_submit.py <<< "test prompt about cookies"
+python .claude/hooks/prompt_submit.py <<< '{"prompt": "test prompt about cookies"}'
 
 # Try scripts
 python scripts/legal-status.py
