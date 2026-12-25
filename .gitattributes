@@ -1,0 +1,19 @@
+# Text files are stored and checked out with LF on every platform
+* text=auto eol=lf
+
+# Shell scripts break with CRLF
+*.sh text eol=lf
+
+# Binary files: no conversion, no text diff
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary

@@ -248,6 +248,12 @@ class Render(Base):
         self.assertEqual(section(html, "part-a").count(LAWYER_SENTENCE), 2)
         self.assertEqual(section(html, "part-b").count(LAWYER_SENTENCE), 2)
 
+    def test_input_quoting_the_lawyer_sentence_does_not_break_the_count(self):
+        findings = findings_with_defects(["CK-01"])
+        findings["results"][0]["evidence"][1]["excerpt"] = f'<p class="lawyer">{LAWYER_SENTENCE}</p>'
+        html = self.build(findings)
+        self.assertEqual(html.count(f'<p class="lawyer">{LAWYER_SENTENCE}</p>'), 2)
+
     def test_page_counter_text_comes_from_texts_not_css_file(self):
         html = self.build(valid_findings(CAT))
         self.assertIn(f'@bottom-right {{ content: "{PAGE_WORD} " counter(page) " {PAGE_OF_WORD} " counter(pages); }}', html)

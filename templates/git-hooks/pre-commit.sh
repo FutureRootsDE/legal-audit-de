@@ -79,9 +79,13 @@ SENSITIVE_FILES=""
 while IFS= read -r file; do
   [[ -z "$file" ]] && continue
   lower=$(echo "$file" | tr '[:upper:]' '[:lower:]')
+  # "author(s)" is not "auth": drop it from the match text, but keep authorization/authorisation
+  probe="${lower//authoriz/auth-iz}"
+  probe="${probe//authoris/auth-is}"
+  probe="${probe//author/}"
 
   for pat in "${SENSITIVE_PATTERNS[@]}"; do
-    if [[ "$lower" == *"$pat"* ]]; then
+    if [[ "$probe" == *"$pat"* ]]; then
       SENSITIVE_FILES+="  $file  (Pattern: $pat)"$'\n'
       break
     fi
@@ -99,15 +103,40 @@ if [[ -z "$SENSITIVE_FILES" ]]; then
   exit 0
 fi
 
+# YYYY-MM-DD -> epoch seconds (GNU date, then BSD date); prints nothing for an invalid date
+date_to_epoch() {
+  date -u -d "$1" +%s 2>/dev/null || date -u -j -f "%Y-%m-%d %H:%M:%S" "$1 00:00:00" +%s 2>/dev/null || true
+}
+
+# Audit time as epoch seconds. The file mtime is no evidence: git clone/checkout sets it to "now".
+# Order: date in the file ("Auditiert am", then "Stand"), last commit of the file, mtime only if the file
+# was never committed. Dates in the future are ignored.
+audit_epoch() {
+  local file="$1" now="$2" label day epoch
+  for label in "Auditiert am" "Stand:"; do
+    day=$(grep -m1 -F "$label" "$file" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -n1 || true)
+    [[ -z "$day" ]] && continue
+    epoch=$(date_to_epoch "$day")
+    if [[ -n "$epoch" ]] && (( epoch <= now + 86400 )); then
+      echo "$epoch"
+      return
+    fi
+  done
+  epoch=$(git log -1 --format=%ct -- "$file" 2>/dev/null || true)
+  if [[ -z "$epoch" ]]; then
+    epoch=$(stat -c %Y "$file" 2>/dev/null || stat -f %m "$file" 2>/dev/null || echo 0)
+  fi
+  echo "$epoch"
+}
+
 # Pruefe Audit-Alter
 AUDIT_FILE="docs/legal-audit/LegalAudit.md"
 AUDIT_AGE_DAYS=-1
 AUDIT_STATUS="FEHLT"
 
 if [[ -f "$AUDIT_FILE" ]]; then
-  AUDIT_MTIME=$(stat -c %Y "$AUDIT_FILE" 2>/dev/null || stat -f %m "$AUDIT_FILE" 2>/dev/null || echo 0)
   NOW=$(date +%s)
-  AUDIT_AGE_DAYS=$(( (NOW - AUDIT_MTIME) / 86400 ))
+  AUDIT_AGE_DAYS=$(( (NOW - $(audit_epoch "$AUDIT_FILE" "$NOW")) / 86400 ))
   if (( AUDIT_AGE_DAYS <= MAX_AGE_DAYS )); then
     AUDIT_STATUS="AKTUELL ($AUDIT_AGE_DAYS Tage alt)"
   else

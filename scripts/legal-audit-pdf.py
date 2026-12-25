@@ -13,10 +13,11 @@ Output:
 """
 import argparse
 import html
-import os
+import re
 import shutil
 import subprocess
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 
@@ -24,6 +25,7 @@ HTML_SHELL = """<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="{csp}">
 <title>Anwalts-Briefing — {title}</title>
 <style>
   @page {{ margin: 2cm; }}
@@ -50,11 +52,101 @@ HTML_SHELL = """<!DOCTYPE html>
 """
 
 
+# No scripts, no network, no forms. Inline styles are needed by the shell; images only as data: URI.
+CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
+       "base-uri 'none'; form-action 'none'")
+
+ALLOWED_TAGS = frozenset(
+    "h1 h2 h3 h4 h5 h6 p br hr div span strong em b i del sup sub code pre blockquote "
+    "ul ol li dl dt dd table thead tbody tfoot tr th td a img".split())
+VOID_TAGS = frozenset({"br", "hr", "img"})
+ALLOWED_ATTRS = frozenset({"id", "class", "title", "alt", "align", "colspan", "rowspan", "start"})
+SAFE_SCHEMES = frozenset({"http", "https", "mailto"})
+_SCHEME_RE = re.compile(r"([^/?#:]*):")
+_DATA_IMAGE_RE = re.compile(r"data:image/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+\Z")
+_ALIGN_STYLE_RE = re.compile(r"text-align:\s*(?:left|right|center);?\Z")
+
+
+def safe_href(value: str) -> str | None:
+    """Link target if it is http(s), mailto, a relative path or an in-page anchor; else None."""
+    cleaned = re.sub(r"[\x00-\x20\x7f]+", "", value)  # browsers ignore these inside a scheme
+    if cleaned.replace("\\", "/").startswith("//"):  # protocol-relative; a UNC path under file://
+        return None
+    scheme = _SCHEME_RE.match(cleaned)
+    if scheme and scheme.group(1).lower() not in SAFE_SCHEMES:
+        return None
+    return cleaned
+
+
+class _Sanitizer(HTMLParser):
+    """Rebuilds the HTML from an allowlist; every other tag becomes visible, escaped text."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.out: list[str] = []
+
+    def set_cdata_mode(self, *args, **kwargs) -> None:
+        """Parse script/style content like normal markup, so an unclosed tag cannot swallow the rest."""
+
+    def _attributes(self, tag: str, attrs: list[tuple[str, str | None]]) -> str:
+        kept = [(name, value or "") for name, value in attrs if name in ALLOWED_ATTRS]
+        for name, value in attrs:
+            if tag == "a" and name == "href" and safe_href(value or "") is not None:
+                kept.append((name, safe_href(value or "")))
+            elif tag in ("th", "td") and name == "style" and _ALIGN_STYLE_RE.match(value or ""):
+                kept.append((name, value))
+        return "".join(f' {name}="{html.escape(value, quote=True)}"' for name, value in kept)
+
+    def _image(self, attrs: list[tuple[str, str | None]]) -> str:
+        values = {name: value or "" for name, value in attrs}
+        src, alt = values.get("src", ""), values.get("alt", "")
+        if _DATA_IMAGE_RE.match(src):
+            return f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(alt, quote=True)}">'
+        return html.escape(f"[Bild: {alt or 'ohne Beschreibung'} ({src})]")
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag not in ALLOWED_TAGS:
+            self.out.append(html.escape(self.get_starttag_text() or f"<{tag}>"))
+        elif tag == "img":
+            self.out.append(self._image(attrs))
+        else:
+            self.out.append(f"<{tag}{self._attributes(tag, attrs)}>")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag not in ALLOWED_TAGS:
+            self.out.append(html.escape(f"</{tag}>"))
+        elif tag not in VOID_TAGS:
+            self.out.append(f"</{tag}>")
+
+    def handle_data(self, data: str) -> None:
+        self.out.append(html.escape(data))
+
+    def handle_comment(self, data: str) -> None:
+        self.out.append(html.escape(f"<!--{data}-->"))
+
+    def handle_decl(self, decl: str) -> None:
+        self.out.append(html.escape(f"<!{decl}>"))
+
+    def unknown_decl(self, data: str) -> None:
+        self.out.append(html.escape(f"<![{data}]>"))
+
+    def handle_pi(self, data: str) -> None:
+        self.out.append(html.escape(f"<?{data}>"))
+
+
+def sanitize_html(fragment: str) -> str:
+    """Raw HTML in the audit files comes from audited third-party code: never pass it through."""
+    parser = _Sanitizer()
+    parser.feed(fragment)
+    parser.close()
+    return "".join(parser.out)
+
+
 def render_markdown(text: str) -> str:
     """Very lightweight MD→HTML. For production quality, prefer pandoc."""
     try:
         import markdown  # type: ignore
-        return markdown.markdown(text, extensions=["tables", "fenced_code", "toc"])
+        return sanitize_html(markdown.markdown(text, extensions=["tables", "fenced_code", "toc"]))
     except ImportError:
         # Fallback: pre-escaped in <pre>
         escaped = html.escape(text)
@@ -113,7 +205,7 @@ def build_html(audit_dir: Path, project_title: str) -> str:
         parts.append('</section>')
 
     content = "\n".join(parts)
-    return HTML_SHELL.format(title=html.escape(project_title), content=content)
+    return HTML_SHELL.format(csp=html.escape(CSP, quote=False), title=html.escape(project_title), content=content)
 
 
 def try_pandoc(html_path: Path, pdf_path: Path) -> bool:
