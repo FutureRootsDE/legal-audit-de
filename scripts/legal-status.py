@@ -4,7 +4,7 @@ legal-audit-de Status-Report.
 
 Zeigt:
   - KB-Dateienzahl + Aktualitaets-Status: massgeblich ist allein verifiziert-am. Veraltet ist eine Datei,
-    deren verifiziert-am 90 Tage oder aelter ist, fehlt oder unbrauchbar ist (ungueltig, in der Zukunft)
+    deren verifiziert-am aelter als 90 Tage ist, fehlt oder unbrauchbar ist (ungueltig, in der Zukunft)
   - Dateien mit teilverifiziert-am: zusaetzlich ausgewiesen, ohne Einfluss auf den Aktualitaets-Status
   - Anzahl <<VERIFIKATION AUSSTEHEND>> / <<UNVERIFIZIERT>>-Platzhalter
   - Audit-Historie aus dem Schatten-Archiv (Pfad: scripts/legal_paths.py)
@@ -23,16 +23,15 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from legal_paths import NAVIGATION_FILES, audits_dir, plugin_root  # noqa: E402
+from legal_paths import NAVIGATION_FILES, ArchiveUnavailable, audits_dir, plugin_root  # noqa: E402
 from placeholder_check import EXACT_RE, find_deviant  # noqa: E402
 
-STALE_DAYS = 90
+STALE_DAYS = 90  # stale from day 91 on, like kb-freshness.py
 VERY_STALE_DAYS = 180
 
 
 ROOT = plugin_root()
 KB = ROOT / "knowledge"
-AUDITS = audits_dir()
 AGENTS = ROOT / ".claude" / "agents"
 HOOK_CONFIGS = (".claude-plugin/plugin.json", ".claude/settings.json")
 PRO_MODE_FILENAME = "pro-mode.json"
@@ -99,7 +98,7 @@ def freshness_state(fields: dict[str, str], today: date) -> tuple[str, int]:
     if verified is None or verified > today:
         return "invalid_date", -1
     age = (today - verified).days
-    if age < STALE_DAYS:
+    if age <= STALE_DAYS:
         return "fresh", age
     return ("stale" if age < VERY_STALE_DAYS else "very_stale"), age
 
@@ -132,11 +131,20 @@ def scan_file(path: Path, today: date, root: Path = ROOT) -> dict:
     }
 
 
-def audit_history() -> list[dict]:
-    if not AUDITS.exists():
+def _archive() -> tuple[Path | None, str]:
+    """Archive folder and the text shown for it; without a home directory only the reason."""
+    try:
+        path = audits_dir()
+    except ArchiveUnavailable as error:
+        return None, str(error)
+    return path, str(path)
+
+
+def audit_history(archive: Path | None) -> list[dict]:
+    if archive is None or not archive.exists():
         return []
     history = []
-    for entry in sorted(AUDITS.iterdir()):
+    for entry in sorted(archive.iterdir()):
         if entry.is_dir():
             meta = entry / "META.json"
             shown = entry.relative_to(ROOT) if entry.is_relative_to(ROOT) else entry
@@ -197,21 +205,31 @@ def hook_status(root: Path = ROOT) -> dict:
     return status
 
 
-def pro_mode_status() -> dict:
-    candidates: list[tuple[str, Path]] = []
+def _home() -> Path | None:
+    try:
+        return Path.home()
+    except RuntimeError:  # no home directory: only the explicit locations are left
+        return None
+
+
+def _pro_mode_candidates() -> list[Path]:
+    home = _home()
+    candidates: list[Path] = []
     plugin_data = os.environ.get("CLAUDE_PLUGIN_DATA")
     if plugin_data:
-        candidates.append(("claude_plugin_data", Path(plugin_data) / PRO_MODE_FILENAME))
-    candidates.append(("claude_fallback", Path.home() / ".claude" / FALLBACK_PRO_MODE_FILENAME))
-    codex_home = os.environ.get("CODEX_HOME") or (Path.home() / ".codex")
-    candidates.append(("codex", Path(codex_home) / FALLBACK_PRO_MODE_FILENAME))
-    copilot_home = os.environ.get("COPILOT_HOME") or (Path.home() / ".copilot")
-    candidates.append(("copilot", Path(copilot_home) / FALLBACK_PRO_MODE_FILENAME))
+        candidates.append(Path(plugin_data) / PRO_MODE_FILENAME)
+    for variable, folder in (("", ".claude"), ("CODEX_HOME", ".codex"), ("COPILOT_HOME", ".copilot")):
+        base = os.environ.get(variable) or (home and home / folder)
+        if base:
+            candidates.append(Path(base) / FALLBACK_PRO_MODE_FILENAME)
+    return candidates
 
+
+def pro_mode_status() -> dict:
     enabled = False
     marker: dict | None = None
     marker_path: str | None = None
-    for _label, path in candidates:
+    for path in _pro_mode_candidates():
         if not path.is_file():
             continue
         try:
@@ -311,13 +329,14 @@ def build_report(verbose: bool, today: date | None = None, root: Path = ROOT) ->
     today = today or date.today()
     cats = kb_categories(root / "knowledge")
     files = _scan_all(cats, today, root)
+    archive, archive_text = _archive()
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "project_dir": str(ROOT),
         "kb": _kb_section(cats, files),
         "placeholders": _placeholder_section(files),
-        "audits": audit_history(),
-        "audits_dir": str(AUDITS),
+        "audits": audit_history(archive),
+        "audits_dir": archive_text,
         "hooks": hook_status(),
         "pro_mode": pro_mode_status(),
     }
@@ -333,9 +352,9 @@ def _kb_lines(kb: dict) -> list[str]:
         f"  Kategorien: " + ", ".join(f"{k}={v}" for k, v in kb['by_category'].items()),
         f"  Aktualitaet:",
         "    (Alter der vollstaendigen Verifikation: verifiziert-am)",
-        f"    - Aktuell (<90 Tage):     {kb['aktualitaet']['fresh_under_90d']}",
-        f"    - Stale (90-180 Tage):    {kb['aktualitaet']['stale_90_to_180d']}",
-        f"    - Sehr Stale (>180 Tage): {kb['aktualitaet']['very_stale_over_180d']}",
+        f"    - Aktuell (bis 90 Tage):  {kb['aktualitaet']['fresh_under_90d']}",
+        f"    - Stale (91-179 Tage):    {kb['aktualitaet']['stale_90_to_180d']}",
+        f"    - Sehr Stale (ab 180):    {kb['aktualitaet']['very_stale_over_180d']}",
         f"    - Ohne verifiziert-am:    {kb['aktualitaet']['unverified']}",
         f"    - Ohne Frontmatter:       {kb['aktualitaet']['no_frontmatter']}",
     ]

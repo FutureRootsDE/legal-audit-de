@@ -5,7 +5,7 @@ description: Liefert Empfehlungen fuer Fachanwaelte, Kanzleien und Verifizierung
 
 # Legal Verify — Expert & Tool Recommendations
 
-> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Gibt strukturierte Empfehlungen fuer die menschliche / Tool-basierte Verifikation KI-erstellter Rechts-Analysen.
 

@@ -6,7 +6,7 @@ allowed-tools: Bash, Read, Grep, Glob, Write, Edit, WebFetch, Task
 
 # /legal-doc-check
 
-> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Fuehre eine strukturierte Rechts-Pruefung auf einem **einzelnen Dokument** durch, das der User uebergibt. Typische Faelle:
 

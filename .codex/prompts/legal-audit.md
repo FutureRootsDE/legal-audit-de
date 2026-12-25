@@ -10,7 +10,7 @@ allowed-tools: shell.exec, file.read, search.grep, file.glob, file.write, file.e
 -->
 # /legal-audit
 
-> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Fuehre einen strukturierten Rechts-Audit auf der unter `$ARGUMENTS` uebergebenen Codebase durch.
 
@@ -23,8 +23,11 @@ Vollstaendiger Audit wie unten beschrieben.
 Nach dem Audit: vergleicht mit dem vorherigen Audit desselben Projekts aus dem Schatten-Archiv (die Kopie des laufenden Audits wird uebersprungen). Liefert Diff-Report (neue/behobene/geaenderte Findings).
 Implementierung:
 ```bash
-python "${CODEX_PLUGIN_ROOT}/scripts/audit-compare.py" --auto <pfad>
+python "${CODEX_PLUGIN_ROOT}/scripts/audit-compare.py" --auto <pfad> --exclude <archivordner>
 ```
+`<archivordner>` ist die in diesem Lauf angelegte Schatten-Kopie (Ordnername `<projektname>-<JJJJMMTT-HHMMSS>` oder
+Pfad, siehe Output-Verifikation). So bleibt sie auch dann aussen vor, wenn `LegalAudit.md` danach noch bearbeitet
+wurde. Gibt es noch keine Kopie, lass `--exclude` weg.
 
 ### `/legal-audit <pfad> --pdf`
 Nach dem Audit: generiert `anwalts-briefing.html` (+ PDF falls pandoc installiert) aus allen Output-Dateien fuer Anwalts-Uebergabe.
@@ -102,7 +105,7 @@ python "${CODEX_PLUGIN_ROOT}/scripts/audit-compare.py" --print-archive-dir
 ```
 Lege ihn an, falls er fehlt. `<projektname>` ist exakt der Ordnername des Zielprojekts; `--compare` findet
 die Kopie nur unter diesem Namensschema. Kopiere den kompletten Ordner `docs/legal-audit/`, erst nachdem
-alle Dateien fertig sind.
+alle Dateien fertig sind. Merke dir den angelegten Ordner: `--compare` uebergibt ihn als `--exclude <archivordner>`.
 
 ## Nach Abschluss
 

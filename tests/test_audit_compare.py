@@ -43,7 +43,7 @@ class ArchiveCase(unittest.TestCase):
         self.current = self.project / "docs" / "legal-audit" / "LegalAudit.md"
         self.current.parent.mkdir(parents=True)
         self.write_current(audit("F-001", "F-002"))
-        patcher = mock.patch.object(COMPARE, "AUDITS", self.archive)
+        patcher = mock.patch.object(COMPARE, "audits_dir", lambda: self.archive)
         patcher.start()
         self.addCleanup(patcher.stop)
 
@@ -101,7 +101,7 @@ class PreviousAudit(ArchiveCase):
         self.assertIsNone(self.previous())
 
     def test_missing_archive(self):
-        with mock.patch.object(COMPARE, "AUDITS", self.base / "missing"):
+        with mock.patch.object(COMPARE, "audits_dir", lambda: self.base / "missing"):
             self.assertIsNone(self.previous())
 
     def test_utc_marker_is_converted_to_local_time(self):
@@ -132,6 +132,29 @@ class Cli(ArchiveCase):
         done = self.run_cli("--auto", str(self.project), "--json")
         summary = json.loads(done.stdout)["diff"]["summary"]
         self.assertEqual((summary["neu"], summary["behoben"], summary["identisch"]), (1, 1, 1))
+
+    def test_exclude_skips_the_edited_copy_of_the_running_audit(self):
+        self.store("app-20261001-100000", audit("F-001", "F-003"))
+        self.store("app-20261110-115500", audit("F-001"))  # copied first, LegalAudit.md edited afterwards
+        for value in ("app-20261110-115500", str(self.archive / "app-20261110-115500")):
+            done = self.run_cli("--auto", str(self.project), "--json", "--exclude", value)
+            self.assertEqual(Path(json.loads(done.stdout)["previous"]).parent.name, "app-20261001-100000")
+
+    def test_exclude_keeps_an_unchanged_previous_audit(self):
+        self.store("app-20261001-100000", audit("F-001", "F-002"))
+        self.store("app-20261110-115500", audit("F-001"))
+        done = self.run_cli("--auto", str(self.project), "--json", "--exclude", "app-20261110-115500")
+        self.assertEqual(json.loads(done.stdout)["diff"]["summary"]["identisch"], 2)
+
+    def test_unknown_exclude_warns_and_falls_back_to_the_heuristic(self):
+        self.store("app-20261001-100000", audit("F-001"))
+        self.store("app-20261110-120005", audit("F-001", "F-002"))
+        done = self.run_cli("--auto", str(self.project), "--json", "--exclude", "app-20250101")
+        self.assertEqual(Path(json.loads(done.stdout)["previous"]).parent.name, "app-20261001-100000")
+        self.assertIn("app-20250101", done.stderr)
+
+    def test_exclude_needs_auto(self):
+        self.assertEqual(self.run_cli(str(self.current), str(self.current), "--exclude", "x").returncode, 2)
 
     def test_auto_without_previous_audit(self):
         done = self.run_cli("--auto", str(self.project))

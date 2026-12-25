@@ -1,18 +1,18 @@
 ---
 name: legal-update-sources
-description: Aktualisiert KB-Artikel gegen Primaerquellen. Nutze diese Skill wenn /legal-update aufgerufen wird ODER wenn die Verifikation eines im aktuellen Arbeitskontext verwendeten KB-Artikels 90 Tage oder aelter ist (dann zuerst nur den User warnen und /legal-update empfehlen).
+description: Aktualisiert KB-Artikel gegen Primaerquellen. Nutze diese Skill wenn /legal-update aufgerufen wird ODER wenn die Verifikation eines im aktuellen Arbeitskontext verwendeten KB-Artikels aelter als 90 Tage ist (dann zuerst nur den User warnen und /legal-update empfehlen).
 ---
 
 # Knowledge-Base Aktualitaets-Workflow
 
-> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Haelt die Rechts-KB aktuell gegen Primaerquellen.
 
 ## Trigger
 
 - Expliziter Aufruf: `/legal-update <slug>` oder `/legal-update --stale-only`
-- Stale-Hinweis: wenn das `verifiziert-am:` einer verwendeten KB-Datei 90 Tage oder aelter ist oder fehlt, warnt Claude den User mit dem tatsaechlichen Alter und empfiehlt `/legal-update <slug>`. Der Hook prueft das Alter nicht — lies es aus dem Frontmatter. Das Update selbst startet erst auf Wunsch des Users.
+- Stale-Hinweis: wenn das `verifiziert-am:` einer verwendeten KB-Datei aelter als 90 Tage ist oder fehlt, warnt Claude den User mit dem tatsaechlichen Alter und empfiehlt `/legal-update <slug>`. Der Hook prueft das Alter nicht — lies es aus dem Frontmatter. Das Update selbst startet erst auf Wunsch des Users.
 
 ## Delegation
 
@@ -35,7 +35,7 @@ Die Recherche- und Verifikations-Arbeit uebernimmt der `legal-researcher`-Agent.
 
 ## Stale-Detection
 
-Ein KB-Artikel gilt als "stale", wenn `verifiziert-am:` 90 Tage oder aelter ist, fehlt oder ungueltig ist. `aktualisiert:` (letzte Bearbeitung) ersetzt die Verifikation nicht. `scripts/legal-status.py` weist 90 bis 180 Tage als "stale" und ab 180 Tagen als "sehr stale" aus.
+Ein KB-Artikel gilt als "stale", wenn `verifiziert-am:` aelter als 90 Tage ist, fehlt oder ungueltig ist. `aktualisiert:` (letzte Bearbeitung) ersetzt die Verifikation nicht. `scripts/legal-status.py` weist 91 bis 179 Tage als "stale" und ab 180 Tagen als "sehr stale" aus.
 
 `teilverifiziert-am:` aendert daran nichts: auch eine teilverifizierte Datei ist veraltet, wenn ihr `verifiziert-am:` es ist. Der Status-Report weist Teilverifikationen zusaetzlich aus; vervollstaendige sie einzeln per `/legal-update <slug>`.
 

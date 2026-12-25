@@ -24,6 +24,7 @@ Frontmatter eingefuegt (Vorschau mit --dry-run). Marker entfernt das Skript nie.
 Exit-Codes:
   0  Lauf beendet (ohne --strict auch bei Abweichungen oder nicht erreichbarer Quelle)
   1  nur mit --strict: DATE_MISMATCH bzw. mit --check-norms NORM_MISSING, ABSATZ_MISSING, BGBL_MISSING
+     (NORM_AMBIGUOUS, eine nicht eindeutige Zahl in einer §§-Liste, ist nur ein Hinweis)
   2  Aufruffehler oder KB-Verzeichnis nicht gefunden
   3  Schreibfehler bei --write-ecli
   4  nur mit --strict: kein Fehler gefunden, aber Zitate nicht pruefbar (ERROR oder UNCHECKED)

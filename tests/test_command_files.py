@@ -59,6 +59,7 @@ CLIENT_TEST_TOOLS = {
 CLIENT_TEST_FORBIDDEN = ("fill", "fill_form", "type_text", "upload_file", "handle_dialog", "drag",
                          "performance_start_trace", "performance_stop_trace",
                          "performance_analyze_insight", "take_heapsnapshot")
+PYTHON_FALLBACK = "Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`."
 QUOTE_RE = re.compile("„([^“”]*)“")
 
 
@@ -76,13 +77,20 @@ class PluginPaths(unittest.TestCase):
         for path in self.sources:
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("${CLAUDE_PROJECT_DIR}", text, path)
-            self.assertNotIn("python3", text, path)
+            self.assertEqual(text.count("python3"), text.count(PYTHON_FALLBACK), path)
             self.assertNotRegex(text, r"python scripts/(?!sync-pro-variants)", path)
 
     def test_every_file_explains_the_paths(self):
         for path in self.sources:
             text = path.read_text(encoding="utf-8")
             self.assertEqual(text.count("> **Pfade:** `knowledge/`"), 1, path)
+            notice = next(line for line in text.splitlines() if line.startswith("> **Pfade:**"))
+            self.assertTrue(notice.endswith(PYTHON_FALLBACK), path)
+
+    def test_audit_excludes_its_own_shadow_copy(self):
+        for rel in ("commands/legal-audit.md", "skills/legal-audit-codebase/SKILL.md"):
+            text = (ROOT / ".claude" / rel).read_text(encoding="utf-8")
+            self.assertRegex(text, r'audit-compare\.py" --auto <\w+> --exclude <archivordner>', rel)
 
     def test_called_scripts_exist(self):
         for path in self.sources:

@@ -59,7 +59,7 @@ class FreshnessCriterion(MiniKb):
         self.assertEqual(self.state_of("b.md"), "fresh")
 
     def test_buckets_at_the_boundaries(self):
-        cases = {"2026-08-17": "fresh", "2026-08-16": "stale", "2026-05-19": "stale", "2026-05-18": "very_stale"}
+        cases = {"2026-08-16": "fresh", "2026-08-15": "stale", "2026-05-19": "stale", "2026-05-18": "very_stale"}
         for verified, expected in cases.items():
             with self.subTest(verified=verified):
                 self.write("c.md", doc(f"aktualisiert: {verified}\nverifiziert-am: {verified}"))

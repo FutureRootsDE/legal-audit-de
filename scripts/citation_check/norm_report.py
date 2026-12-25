@@ -6,12 +6,14 @@ from .text import clean_structure, strip_controls
 
 BGBL_STATUSES = ("BGBL_OK", "BGBL_MISSING", "BGBL_UNCHECKED", "ERROR")
 SOURCE_LABELS = {"cache": "Cache (ungeprueft)", "gii": "gesetze-im-internet.de", "none": "-"}
-PROBLEMS = ("NORM_MISSING", "ABSATZ_MISSING", "NORM_UNKNOWN_LAW", "ERROR", "NORM_OLD_VERSION")
+PROBLEMS = ("NORM_MISSING", "ABSATZ_MISSING", "NORM_UNKNOWN_LAW", "ERROR", "NORM_OLD_VERSION",
+            "NORM_AMBIGUOUS")
 LABELS = {
     "NORM_MISSING": "NORM_MISSING: Paragraph nicht vorhanden oder weggefallen",
     "ABSATZ_MISSING": "ABSATZ_MISSING: Absatz oder Satz nicht vorhanden",
     "NORM_UNKNOWN_LAW": "NORM_UNKNOWN_LAW: Gesetz nicht zugeordnet oder nicht (mehr) im Inhaltsverzeichnis",
     "ERROR": "ERROR: Quelle nicht erreichbar oder Antwort unbrauchbar",
+    "NORM_AMBIGUOUS": "NORM_AMBIGUOUS: Zahl in einer §§-Liste nicht eindeutig (Hinweis, kein Fehler)",
     "NORM_OLD_VERSION": "NORM_OLD_VERSION: alte Fassung (a. F.), nicht geprueft",
 }
 
