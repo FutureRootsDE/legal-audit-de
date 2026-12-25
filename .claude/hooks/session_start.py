@@ -33,7 +33,10 @@ def load_pro_mode_marker() -> dict | None:
     plugin_data = os.environ.get("CLAUDE_PLUGIN_DATA")
     if plugin_data:
         candidates.append(Path(plugin_data) / PRO_MODE_FILENAME)
-    candidates.append(Path.home() / ".claude" / FALLBACK_FILENAME)
+    try:
+        candidates.append(Path.home() / ".claude" / FALLBACK_FILENAME)
+    except RuntimeError:  # no home directory: the index must load anyway
+        pass
     for path in candidates:
         if not path.is_file():
             continue

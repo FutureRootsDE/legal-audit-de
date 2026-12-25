@@ -22,12 +22,13 @@ Minor-Release: Hooks arbeiten im installierten Plugin zuverlässig, neun neue KB
 - **Anwalts-Briefing:** Roh-HTML aus den Audit-Dateien wird gefiltert, die HTML-Datei hat eine Content Security Policy. Links mit Leerzeichen im Pfad bleiben gültig.
 - **Pre-Commit-Hook für Zielprojekte:** Das Audit-Alter stammt aus dem Datum im Audit statt aus dem Änderungsdatum der Datei.
 - **Codex-Agents:** Der Modellhinweis (`model_note`) erscheint wieder.
+- **Ohne Home-Verzeichnis:** `session_start.py` liefert den INDEX auch dann, wenn sich kein Home-Verzeichnis ermitteln lässt; `legal-audit-pro-mode.py` meldet den Fehler verständlich statt mit einem Traceback.
 
 ### Neu
 
 - **`scripts/legal_paths.py`:** gemeinsame Pfadlogik; das Audit-Archiv liegt außerhalb des Plugin-Cache (`LEGAL_AUDIT_HOME` als absoluter Pfad, vorhandener Ordner `audits/`, `CLAUDE_PLUGIN_DATA`, sonst `~/.legal-audit-de/audits`).
 - **`scripts/kb-freshness.py`** und Workflow `kb-freshness.yml`: meldet wöchentlich KB-Dateien, deren Verifikation fällig ist.
-- **Trigger:** 65 Muster, enger gefasst und gegen Fehlalarme getestet; jede KB-Datei ist erreichbar. Hooks sind auch im Clone-Modus registriert und 10 Sekunden lang je Sitzung und Prompt gegen doppelte Ausgaben geschützt; der Ordner für die Markerdateien wird nicht genutzt, wenn er eine Verknüpfung ist oder einem anderen Nutzer gehört.
+- **Trigger:** 65 Muster, enger gefasst und gegen Fehlalarme getestet; jede KB-Datei ist erreichbar. Hooks sind auch im Clone-Modus registriert und 10 Sekunden lang je Sitzung und Prompt gegen doppelte Ausgaben geschützt; der Ordner für die Markerdateien wird nicht genutzt, wenn er eine Verknüpfung ist oder einem anderen Nutzer gehört. Erkannt werden auch „Kündigungsbutton“, „Kündigungsschaltfläche“, § 312a bis § 312m BGB, „Recht auf Auskunft“, „Haftung für Softwarefehler“ und „API rechtlich prüfen“; das englische Wort „legal“ allein lädt die Checklisten für Mobile App und API nicht mehr.
 - **Codebase-Typen:** Mobile App und API/Backend werden erkannt und mit eigener Checkliste geprüft.
 - **`/legal-update`** weist im installierten Plugin darauf hin, dass Änderungen im Plugin-Cache landen.
 - **CI:** Release-Gate (Tests, Sync-Checks, Tag gleich Version), Actions per Commit-SHA gepinnt, Tests auf Ubuntu und Windows, Job „Plugin im Fremdprojekt“, `.gitattributes` für einheitliche Zeilenenden. Eine unlesbare oder fehlende Knowledge Base lässt den Platzhalter-Scan scheitern.
@@ -56,6 +57,7 @@ Minor-Release: Hooks arbeiten im installierten Plugin zuverlässig, neun neue KB
 - In einer echten Sitzung getestet: Claude Code 2.1.358 unter Windows, Plugin per `--plugin-dir` in einem leeren Projekt geladen; SessionStart und UserPromptSubmit liefern Kontext.
 - Nicht getestet: die Installation über den Marketplace, echte Sitzungen unter macOS und Linux (die Hook-Tests liefen in einem Linux-Container), die geänderten GitHub-Workflows und die Zitatprüfung gegen die echten Rechtsprechungs-APIs.
 - `/legal-update` schreibt im installierten Plugin in den Plugin-Cache; diese Änderungen gehen beim Update verloren. KB-Pflege gehört in einen Klon des Repos.
+- Der Status `NORM_AMBIGUOUS` erfasst auch Listen, in denen eine Zahl bis 99 in keiner Lesart eine gültige Norm ergibt (Beispiel: `§§ 8 Abs. 1, 95 UWG`). Solche Fälle werden gemeldet, aber nicht als Fehler gewertet; v1.5.1 prüfte diese Stellen ebenfalls nicht. Geplant ist, beide Lesarten nachzuschlagen.
 - Der Pro-Mode nutzt dasselbe Modell wie der Default und ändert dessen Kontextfenster nicht.
 - Drei KB-Dateien gelten als veraltet: `themen/tool-katalog.md` sowie `themen/beschaeftigtendatenschutz.md` und `checklisten/audit-mobile-app.md`, die nur teilverifiziert sind. 70 Dateien sind aktuell, 48 tragen eine Teilverifikation, 55 Verifikationsmarker in 38 Dateien sind offen.
 

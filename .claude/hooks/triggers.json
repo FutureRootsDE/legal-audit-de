@@ -28,7 +28,7 @@
       "files": ["themen/ki-transparenz.md", "gesetze/ai-act.md"]
     },
     {
-      "pattern": "(?i)(widerruf|fernabsatz|§\\s*31[23]\\b|button[-\\s]*l(ö|o|oe)sung|§\\s*356a|\\b356a\\b)",
+      "pattern": "(?i)(widerruf|fernabsatz|§\\s*31(2[a-m]?|3)\\b|k(ü|u|ue)ndigungs[-\\s]*(button|schaltfl(ä|a|ae)che)|button[-\\s]*l(ö|o|oe)sung|§\\s*356a|\\b356a\\b)",
       "files": ["themen/widerrufsbelehrung.md", "themen/button-loesung.md"]
     },
     {
@@ -84,7 +84,7 @@
       "files": ["gesetze/cra.md"]
     },
     {
-      "pattern": "(?i)(produkthaft|\\bprodhaftg\\b|product\\s+liability|2024/2853|\\bki[-\\s]?haftung|\\bsoftware[-\\s]?haftung)",
+      "pattern": "(?i)(produkthaft|\\bprodhaftg\\b|product\\s+liability|2024/2853|\\bki[-\\s]?haftung|\\bsoftware[-\\s]?haftung|\\bhaftung\\s+f(ü|u|ue)r\\s+([^\\W\\d_]{1,30}\\s+)?software)",
       "files": ["gesetze/produkthaftung.md"]
     },
     {
@@ -104,7 +104,7 @@
       "files": ["themen/dsfa.md"]
     },
     {
-      "pattern": "(?i)(\\bauskunfts?(anspruch|recht|ersuchen|antrag|anfrage|verlangen)|\\bbetroffenen(rechte|anfrage)|\\bdsar\\b|\\bart\\.?\\s*15\\b(?=.{0,20}ds-?gvo)|\\bdatenkopie\\b)",
+      "pattern": "(?i)(\\bauskunfts?(anspruch|recht|ersuchen|antrag|anfrage|verlangen)|\\bbetroffenen(rechte|anfrage)|\\bdsar\\b|\\bart\\.?\\s*15\\b(?=.{0,20}ds-?gvo)|\\brecht\\s+auf\\s+auskunft\\b|\\bdatenkopie\\b)",
       "files": ["themen/auskunftsanspruch.md"]
     },
     {
@@ -220,11 +220,11 @@
       "files": ["checklisten/audit-n8n.md"]
     },
     {
-      "pattern": "(?i)(\\b((mobile|smartphone|ios|android)[-\\s]*apps?|react[-\\s]*native|flutter|in[-\\s]*app[-\\s]*purchases?|(app|play)[-\\s]*stores?|push[-\\s]*(nachricht|benachrichtigung)(en)?)\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)[^\\n]{0,60}\\b((mobile|smartphone|ios|android)[-\\s]*apps?|react[-\\s]*native|flutter|in[-\\s]*app[-\\s]*purchases?|(app|play)[-\\s]*stores?|push[-\\s]*(nachricht|benachrichtigung)(en)?)\\b|\\bin[-\\s]*app[-\\s]*(kauf|k(ä|a|ae)ufe)\\b|\\bwerbe[-\\s]*id\\b|\\bidfa\\b)",
+      "pattern": "(?i)(\\b((mobile|smartphone|ios|android)[-\\s]*apps?|react[-\\s]*native|flutter|in[-\\s]*app[-\\s]*purchases?|(app|play)[-\\s]*stores?|push[-\\s]*(nachricht|benachrichtigung)(en)?)\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|(?<!npm )(?<!yarn )audit\\b(?![-\\s]*(logs?|trail|fix)\\b)|compliance|legal[-\\s]*(audit|check)s?\\b|checkliste)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|(?<!npm )(?<!yarn )audit\\b(?![-\\s]*(logs?|trail|fix)\\b)|compliance|legal[-\\s]*(audit|check)s?\\b|checkliste)[^\\n]{0,60}\\b((mobile|smartphone|ios|android)[-\\s]*apps?|react[-\\s]*native|flutter|in[-\\s]*app[-\\s]*purchases?|(app|play)[-\\s]*stores?|push[-\\s]*(nachricht|benachrichtigung)(en)?)\\b|\\bin[-\\s]*app[-\\s]*(kauf|k(ä|a|ae)ufe)\\b|\\bwerbe[-\\s]*id\\b|\\bidfa\\b)",
       "files": ["checklisten/audit-mobile-app.md"]
     },
     {
-      "pattern": "(?i)(\\bapi[-\\s]*(audit|nutzungsbedingungen|checkliste)\\b|\\b(api[-\\s]*(only|dienst|backend)|(rest|graphql|b2b)[-\\s]*api|openapi|entwicklerportal|developer[-\\s]*portal)\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal|checkliste)[^\\n]{0,60}\\b(api[-\\s]*(only|dienst|backend)|(rest|graphql|b2b)[-\\s]*api|openapi|entwicklerportal|developer[-\\s]*portal)\\b)",
+      "pattern": "(?i)(\\bapi[-\\s]*(audit|nutzungsbedingungen|checkliste)\\b|\\b(api[-\\s]*(only|dienst|backend)|(rest|graphql|b2b)[-\\s]*api|openapi|entwicklerportal|developer[-\\s]*portal)\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|(?<!npm )(?<!yarn )audit\\b(?![-\\s]*(logs?|trail|fix)\\b)|compliance|legal[-\\s]*(audit|check)s?\\b|checkliste)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|(?<!npm )(?<!yarn )audit\\b(?![-\\s]*(logs?|trail|fix)\\b)|compliance|legal[-\\s]*(audit|check)s?\\b|checkliste)[^\\n]{0,60}\\b(api[-\\s]*(only|dienst|backend)|(rest|graphql|b2b)[-\\s]*api|openapi|entwicklerportal|developer[-\\s]*portal)\\b|\\bapis?\\b[^\\n]{0,60}\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal[-\\s]*(audit|check)s?\\b)|\\b(dsgvo|datenschutz|rechtlich|rechts-?audit|legal[-\\s]*(audit|check)s?\\b)[^\\n]{0,60}\\bapis?\\b)",
       "files": ["checklisten/audit-api.md"]
     },
     {
