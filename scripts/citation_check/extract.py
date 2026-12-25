@@ -78,11 +78,13 @@ _REPLACED = (r"(?:(?:[0-9]{1,2}\.\s?(?:[0-9]{1,2}\.|Januar|Februar|M(?:ä|ae)rz|
              r"Oktober|November|Dezember)|[0-9]{4}-[0-9]{2}-[0-9]{2}|(?:19|20)[0-9]{2}\b(?!/))"
              rf"|(?:[A-Z0-9][A-Za-z0-9]{{0,6}}\s?(?:\([A-Za-z]{{1,4}}\)\s?)?){{1,3}}\s[0-9]{{1,5}}[/.][0-9]{{2}}\b"
              rf"|[CT]\s?[{HYPHEN}]\s?[0-9]{{1,4}}/[0-9]{{2}}\b)")
-_REPLACED_INTRO = (rf"(?:(?:vom|v\.|am|dem|des|der|den|richtig|bisher|zuvor|Az\.|Aktenzeichen|Urteil|Urt\.|Beschluss|"
-                   rf"Beschl\.|EuGH|EuG|{FEDERAL_COURTS})\s+){{0,4}}")
+_MARKUP = r"[\"'`„(*_]{0,4}"
+_REPLACED_INTRO = (rf"(?:{_MARKUP}(?:vom|v\.|am|dem|des|der|den|richtig|bisher|zuvor|vorher|früher|ursprünglich|"
+                   rf"(?:irrtümlich|fälschlich|versehentlich)(?:erweise)?|Az\.|Aktenzeichen|Urteil|Urt\.|Beschluss|"
+                   rf"Beschl\.|EuGH|EuG|{FEDERAL_COURTS})[*_]{{0,3}}\s+){{0,4}}")
 CORRECTION_RE = re.compile(
     r"\b(?:korrigiert|vormals|fälschlich(?:erweise)?|berichtigt)\b"
-    rf"|(?<!findet )(?<!finden )(?<!fand )(?<!fanden )\bstatt\s+[\"'`„(*]{{0,4}}{_REPLACED_INTRO}[\"'`„(*]{{0,4}}{_REPLACED}",
+    rf"|(?<!findet )(?<!finden )(?<!fand )(?<!fanden )\bstatt\s+{_REPLACED_INTRO}{_MARKUP}{_REPLACED}",
     re.IGNORECASE)
 
 FALLBACK_MAX_GAP = 30  # characters between AZ and a non-adjacent date for the nearest-date fallback

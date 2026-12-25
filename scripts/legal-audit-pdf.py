@@ -75,7 +75,8 @@ def safe_href(value: str) -> str | None:
     scheme = _SCHEME_RE.match(cleaned)
     if scheme and scheme.group(1).lower() not in SAFE_SCHEMES:
         return None
-    return cleaned
+    # The checks above ran on the strictest reading; spaces inside a path are encoded, not dropped.
+    return re.sub(r"[\x00-\x1f\x7f]+", "", value).strip(" ").replace(" ", "%20")
 
 
 class _Sanitizer(HTMLParser):

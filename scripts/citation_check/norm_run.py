@@ -9,7 +9,7 @@ from typing import Callable
 from .bgbl import BgblChecker
 from .http_core import FetchFn
 from .models import EXIT_UNCHECKED
-from .norm_check import changed_after_verification, check_all
+from .norm_check import ambiguous_rows, changed_after_verification, check_all
 from .norm_client import NORM_TIMEOUT, NormClient
 from .norm_extract import scan_kb_norms
 from .norm_report import build_summary, json_payload, render_text
@@ -37,6 +37,7 @@ def run_norm_mode(args: argparse.Namespace, kb_path: Path, cache_dir: Path | Non
     client = NormClient(fetch=fetch, cache_dir=cache_dir, rate=args.norm_rate, timeout=timeout,
                         offline=args.offline, cache_ttl_seconds=args.cache_ttl_days * 24 * 3600, sleep=sleep)
     norms, laws = check_all(extraction.norms, client)
+    norms = [*norms, *ambiguous_rows(extraction.ambiguous)]
     changed = changed_after_verification(extraction.norms, laws)
     checker = BgblChecker(fetch=fetch, timeout=args.timeout if args.timeout is not None else 30.0,
                           max_checks=args.max_bgbl, offline=args.offline, sleep=sleep,

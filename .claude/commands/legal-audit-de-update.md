@@ -6,7 +6,7 @@ allowed-tools: Bash, Read, Write, WebFetch, Task
 
 # /legal-audit-de-update
 
-> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geöffnet: setze dann überall die Repo-Wurzel ein.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geöffnet: setze dann überall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Kombinierter Update-Befehl, der zwei Dinge parallel erledigt:
 
@@ -71,7 +71,7 @@ reinstalliert das Plugin in die aktuelle Version (Claude Code erkennt die Versio
 
 Dispatch den `legal-researcher`-Agent (bei aktivem Pro-Mode: `legal-researcher-pro`) im "Stale-Only"-Modus:
 
-- Agent prüft jede KB-Datei mit `verifiziert-am` 90 Tage oder älter, fehlend oder ungültig gegen Tier-1-Primärquellen
+- Agent prüft jede KB-Datei mit `verifiziert-am` älter als 90 Tage, fehlend oder ungültig gegen Tier-1-Primärquellen
 - Aktualisiert Frontmatter-Felder `aktualisiert:` und `verifiziert-am:`
 - Markiert nicht verifizierbare Stellen mit `<<VERIFIKATION AUSSTEHEND>>`
 - Schreibt ein Log nach `.claude/logs/kb-update-<timestamp>.log`

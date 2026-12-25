@@ -7,9 +7,9 @@ Knowledge Base:
   Kategorien: gesetze=1, themen=5, urteile=0, behoerden=0, checklisten=0, anwaelte-tools=0, en=0, _index=0
   Aktualitaet:
     (Alter der vollstaendigen Verifikation: verifiziert-am)
-    - Aktuell (<90 Tage):     1
-    - Stale (90-180 Tage):    1
-    - Sehr Stale (>180 Tage): 2
+    - Aktuell (bis 90 Tage):  1
+    - Stale (91-179 Tage):    1
+    - Sehr Stale (ab 180):    2
     - Ohne verifiziert-am:    1
     - Ohne Frontmatter:       1
   Veraltet insgesamt:         5

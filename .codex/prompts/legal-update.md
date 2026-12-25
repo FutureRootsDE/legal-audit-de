@@ -10,7 +10,7 @@ allowed-tools: shell.exec, file.read, file.write, file.edit, file.glob, search.g
 -->
 # /legal-update
 
-> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Aktualisiere Rechts-KB-Inhalte gegen Primaerquellen.
 
@@ -34,7 +34,7 @@ Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder
 Aktualisiere genau eine KB-Datei (z.B. `/legal-update tdddg`).
 
 ### `/legal-update --stale-only`
-Finde alle Dateien, deren `verifiziert-am:` 90 Tage oder aelter ist, fehlt oder ungueltig ist, und aktualisiere alle. Massgeblich ist allein die vollstaendige Verifikation: weder `aktualisiert:` (letzte Bearbeitung) noch `teilverifiziert-am:` (Teilpruefung) ersetzen sie. Teilverifizierte Dateien mit aktuellem `verifiziert-am:` werden nicht erfasst; vervollstaendige sie einzeln per `/legal-update <slug>`.
+Finde alle Dateien, deren `verifiziert-am:` aelter als 90 Tage ist, fehlt oder ungueltig ist, und aktualisiere alle. Massgeblich ist allein die vollstaendige Verifikation: weder `aktualisiert:` (letzte Bearbeitung) noch `teilverifiziert-am:` (Teilpruefung) ersetzen sie. Teilverifizierte Dateien mit aktuellem `verifiziert-am:` werden nicht erfasst; vervollstaendige sie einzeln per `/legal-update <slug>`.
 
 Die Liste liefert `kb.stale_files` aus:
 ```bash

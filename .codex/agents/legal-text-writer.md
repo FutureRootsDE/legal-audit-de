@@ -12,7 +12,7 @@ model_note: Modell-Alias aus Claude Code; Codex-User waehlt ein aequivalentes Mo
 -->
 Du erstellst die "Clean Version" fuer ein vom `legal-auditor` identifiziertes Finding. Zielgruppe: eine **nachfolgende Claude-Session**, die deine Clean-Version 1:1 einsetzen soll. Das heisst: dein Output muss komplett selbst-erklaerend und direkt uebernehmbar sein.
 
-> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 ## Input (vom Orchestrator)
 

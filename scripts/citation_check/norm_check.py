@@ -1,11 +1,14 @@
 """Check of norm citations against the law indexes: NORM_OK, NORM_MISSING, ABSATZ_MISSING, ..."""
 from __future__ import annotations
 
+from dataclasses import replace
+
 from .norm_client import NormClient
 from .norm_extract import NormRef
 from .norm_laws import resolve
 
-NORM_STATUSES = ("NORM_OK", "NORM_MISSING", "ABSATZ_MISSING", "NORM_UNKNOWN_LAW", "NORM_OLD_VERSION", "ERROR")
+NORM_STATUSES = ("NORM_OK", "NORM_MISSING", "ABSATZ_MISSING", "NORM_UNKNOWN_LAW", "NORM_OLD_VERSION", "NORM_AMBIGUOUS",
+                 "ERROR")
 
 
 def ref_text(ref: NormRef) -> str:
@@ -103,6 +106,15 @@ def _satz_target(ref: NormRef, entry: dict) -> int | None:
     return None
 
 
+def _only_loose_marks_fail(ref: NormRef, entry: dict) -> bool:
+    """True if the problem comes only from numbers that may be paragraphs of a "§§" list."""
+    if not (ref.loose_absaetze or ref.loose_saetze):
+        return False
+    firm = replace(ref, absaetze=tuple(a for a in ref.absaetze if a not in ref.loose_absaetze),
+                   saetze=tuple(s for s in ref.saetze if s not in ref.loose_saetze))
+    return _absatz_problem(firm, entry) is None
+
+
 def _unchecked_rest(ref: NormRef, cover: Coverage) -> None:
     if ref.absaetze:
         cover.mark("absatz", False)
@@ -141,6 +153,8 @@ def check_norm(ref: NormRef, index: dict) -> tuple[str, str, dict | None, dict[s
         return "NORM_MISSING", "weggefallen", entry, cover.as_dict()
     problem = _absatz_problem(ref, entry, cover)
     _unchecked_rest(ref, cover)
+    if problem and _only_loose_marks_fail(ref, entry):
+        return "NORM_AMBIGUOUS", f"{problem}; in der §§-Liste evtl. eigener Paragraph", entry, cover.as_dict()
     return ("ABSATZ_MISSING" if problem else "NORM_OK"), problem or "", entry, cover.as_dict()
 
 
@@ -171,6 +185,20 @@ def check_all(refs: list[NormRef], client: NormClient) -> tuple[list[dict], dict
                 laws[ref.law]["state"] = "error"
         results.append(_result(ref, laws[ref.law], client))
     return results, laws
+
+
+def ambiguous_rows(refs: list[NormRef]) -> list[dict]:
+    """Rows for bare numbers in "§§" lists that may be a paragraph or a further Absatz, Satz or Nr.: never looked up."""
+    rows = []
+    for ref in refs:
+        cover = Coverage()
+        cover.mark("paragraph", False)
+        _unchecked_rest(ref, cover)
+        rows.append({"file": ref.file, "line": ref.line, "law": ref.law, "ref": ref_text(ref), "heading": None,
+                     "absaetze": None, "source": "none", "status": "NORM_AMBIGUOUS",
+                     "detail": f"Zahl {ref.number} in einer §§-Liste: eigener Paragraph oder weitere Untergliederung",
+                     **cover.as_dict()})
+    return rows
 
 
 def _result(ref: NormRef, law: dict, client: NormClient) -> dict:

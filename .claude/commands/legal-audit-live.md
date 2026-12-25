@@ -6,7 +6,7 @@ allowed-tools: Bash, Read, Grep, Glob, Write, Edit, WebFetch, Task, mcp__plugin_
 
 # /legal-audit-live
 
-> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein.
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CLAUDE_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Fuehrt einen **Live-Browser-Check** einer oeffentlichen URL durch. Ergaenzt `/legal-audit` (der nur Code liest) um die **Verhaltens-Dimension**: was laedt die Website **tatsaechlich** im Browser — bevor und nachdem der User den Cookie-Banner bedient?
 
