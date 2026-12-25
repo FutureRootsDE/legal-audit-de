@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/bdsg_2018/__37a.html
@@ -18,7 +18,7 @@ eli: http://data.europa.eu/eli/reg/2016/679/oj
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-12-25
+> **Stand:** 2026-12-26
 
 # Automatisierte Entscheidung, Profiling und Scoring (Art. 22 DSGVO)
 
@@ -73,7 +73,7 @@ Eingefügt durch Art. 3 des Gesetzes vom 12.05.2026 (BGBl. 2026 I Nr. 139, verk�
 - **Auskunft auf Antrag (Abs. 4):** Wer Werte erstellt, teilt innerhalb der Frist des Art. 12 Abs. 3 DSGVO mit: genutzte Daten und Kriterien, Gewichtung der einflussreichsten Kriterien, Aussagekraft des konkreten Werts, erstellte Werte und Empfänger. Die nötigen Informationen sind **ein Jahr** zu speichern.
 - **Rechte (Abs. 5):** Anfechtung, Darlegung des Standpunkts und Entscheidung einer natürlichen Person.
 
-**Einordnung der DSK (Beschluss vom 26.11.2026):** § 37a BDSG ist nur eine Ausnahme vom Verbot des Art. 22 Abs. 1 DSGVO und **keine Rechtsgrundlage**. Es bleibt bei Art. 6 Abs. 1 DSGVO. Die Wertungen aus § 37a Abs. 2 und 3 sollen bei Scoring außerhalb von Art. 22 in Interessenabwägung und Erforderlichkeitsprüfung einfließen. Praktische Folge: Anschrift oder Alter als Score-Merkmal sind auch bei „nur vorbereitenden" Scores ein Finding.
+**Einordnung der DSK (Beschluss vom 26.11.2026):** § 37a BDSG ist nur eine Ausnahme vom Verbot des Art. 22 Abs. 1 DSGVO und **keine Rechtsgrundlage**. Es bleibt bei Art. 6 Abs. 1 DSGVO. Die Wertungen aus § 37a Abs. 2 und 3 sollen bei Scoring außerhalb von Art. 22 in Interessenabwägung und Erforderlichkeitsprüfung einfließen. Eigene Ableitung dieses Workspace, nicht Aussage der DSK: Anschrift oder Alter als Score-Merkmal sind auch bei „nur vorbereitenden" Scores ein Finding.
 
 Daneben erlaubt **§ 37 BDSG** bestimmte automatisierte Entscheidungen bei der Leistungserbringung nach einem Versicherungsvertrag.
 
@@ -90,7 +90,7 @@ Beide Regelwerke gelten nebeneinander; Details und Geltungsbeginn in [[gesetze/a
 
 - **Hochrisiko (Anhang III):** unter anderem Einstellung und Auswahl, Sichten oder Filtern von Bewerbungen (Nr. 4 lit. a), Leistungsbewertung und Kündigung (Nr. 4 lit. b), Kreditwürdigkeitsprüfung und Bonitätsbewertung, ausgenommen Systeme zur Aufdeckung von Finanzbetrug (Nr. 5 lit. b). Die Hochrisiko-Pflichten aus Kapitel III Abschnitte 1 bis 3 gelten dafür ab **02.12.2027** (Art. 113 Abs. 3 lit. c KI-VO i. d. F. der VO (EU) 2026/1744).
 - **Menschliche Aufsicht (Art. 14, Art. 26 Abs. 2 KI-VO):** Vorgabe für Gestaltung und Betrieb des Systems. Sie ersetzt nicht das Recht der einzelnen Person auf Eingreifen nach Art. 22 Abs. 3 DSGVO.
-- **Recht auf Erläuterung (Art. 86 KI-VO):** gegenüber dem Betreiber bei Entscheidungen auf Grundlage bestimmter Anhang-III-Systeme; gilt nur, soweit das Recht nicht anderweitig im Unionsrecht festgelegt ist (Abs. 3). Art. 86 steht nicht in der Verschiebungsregel des Art. 113 Abs. 3 lit. c, knüpft aber an die Hochrisiko-Einstufung an, die erst ab 02.12.2027 greift. Den Zeitpunkt der praktischen Anwendbarkeit im Einzelfall anwaltlich klären. Art. 15 Abs. 1 lit. h DSGVO gilt bereits heute.
+- **Recht auf Erläuterung (Art. 86 KI-VO):** gegenüber dem Betreiber bei Entscheidungen auf Grundlage bestimmter Anhang-III-Systeme; gilt nur, soweit das Recht nicht anderweitig im Unionsrecht festgelegt ist (Abs. 3). Art. 86 fällt unter keine Ausnahme des Art. 113 und gilt damit nach dem Wortlaut seit **02.08.2026** (konsolidierte Fassung CELEX 02024R1689-20260727). Eigene Auslegung dieses Workspace, nicht belegt: Weil Art. 86 an die Hochrisiko-Einstufung anknüpft und diese für Anhang III erst ab 02.12.2027 gilt, ließe sich eine praktische Anwendbarkeit erst ab dann vertreten. Vorsorglich vom früheren Datum ausgehen und anwaltlich klären. Art. 15 Abs. 1 lit. h DSGVO gilt bereits heute.
 
 ## Typische Fallstricke in Codebases
 
@@ -149,3 +149,7 @@ Severity-Orientierung (Einschätzung dieses Workspace): erhebliche Entscheidung 
 - [[themen/ki-transparenz]]
 - [[themen/datenschutzerklaerung]]
 - [[themen/preisangaben]]
+
+## Aenderungsvermerk
+
+- **2026-12-26**: Geltungsbeginn von Art. 86 KI-VO am Wortlaut des Art. 113 gefasst; eigene Ableitungen als solche gekennzeichnet.

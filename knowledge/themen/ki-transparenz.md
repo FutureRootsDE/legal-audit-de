@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 quellen-sekundaer:
   - http://data.europa.eu/eli/reg/2026/1744/oj
@@ -22,7 +22,7 @@ eli-aendvo: http://data.europa.eu/eli/reg/2026/1744/oj
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 >
 > **Status-Hinweis:** Art. 50 KI-VO ist seit **02.08.2026 anwendbar**. Chatbot-
 > Hinweise, Deepfake-Kennzeichnung und maschinenlesbare Markierung synthetischer
@@ -193,3 +193,4 @@ Keine bisher. Art. 50 ist erst seit 02.08.2026 anwendbar; Rechtsprechung entsteh
 - **2026-10-24**: BNetzA-Zuständigkeit nach KI-MIG ergänzt.
 - **2026-11-15: Korrekturen aus doppelter unabhängiger Prüfung (Runde 2)**: Sanktionen zu Art. 50 (Art. 99 Abs. 4 Buchst. g KI-VO, KI-MIG, OWiG) ergänzt; Legaldefinition Deepfake (Art. 3 Nr. 60); Art. 5 Abs. 1a Buchst. a ii n. F. im Wortlaut ergänzt; Praxisleitfäden ohne Konformitätsvermutung (ErwG 41 VO (EU) 2026/1744); Übergangsfrist Art. 111 Abs. 4 auf Art. 50 Abs. 2 und Anbieter beschränkt; Emotionserkennung nach Art. 5 Abs. 1 Buchst. f; Überschrift der Chat-Elemente als Empfehlung; § 4 KI-MIG (KI-Marktüberwachungskammer) ergänzt.
 - **2026-12-25**: Rechtsstand-Delta: Übergangsfrist nach Art. 111 Abs. 4 und Geltungsbeginn der Verbote Art. 5 Abs. 1 Buchst. ba, bb (02.12.2026) als eingetreten formuliert; Beleg Cellar CELEX:32026R1744, Art. 1 Nr. 39 Buchst. b, Nr. 40 Buchst. a.
+- **2026-12-26**: Stand-Angabe im Kopf an das Aktualisierungsdatum angeglichen; Status-Hinweis geprüft, keine inhaltliche Änderung.

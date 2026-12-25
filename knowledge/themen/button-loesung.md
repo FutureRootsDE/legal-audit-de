@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bgb/__312j.html
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/bgb/__312k.html
@@ -7,7 +7,7 @@ quellen-sekundaer:
   - https://www.bmj.de/DE/themen/verbraucherrecht/faire_vertraege/
   - https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=09.10.2025&Aktenzeichen=I+ZR+159/24
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 
@@ -113,7 +113,9 @@ Analog zur Button-Loesung fuer Vertragsabschluss **muessen Anbieter von
 Dauerschuldverhaeltnissen** (Abos, SaaS, Telko, Streaming) einen **"Vertraege
 hier kuendigen"-Button** gut sichtbar einbauen. Die Pflicht besteht nur,
 wenn der Vertragsschluss ueber die Webseite ermoeglicht wird und der Vertrag
-eine entgeltliche Leistung betrifft (§ 312k Abs. 1 BGB). Der Button fuehrt
+eine entgeltliche Leistung betrifft (§ 312k Abs. 1 BGB). Sie entsteht
+grundsaetzlich erst **nach Abschluss** eines solchen Vertrags (BGH I ZR 243/25,
+Leitsatz 3). Der Button fuehrt
 zu einer Bestaetigungsseite mit allen Pflichtangaben und einer
 Bestaetigungsschaltflaeche "**jetzt kuendigen**" (oder entsprechende
 eindeutige Formulierung); nach Klick wird die Kuendigung sofort bestaetigt
@@ -198,7 +200,10 @@ ausueben ...").
   "Kostenpflichtig abonnieren" als primary Button. Kuendigungsschaltflaeche
   "Vertraege hier kuendigen" auf der Webseite staendig verfuegbar sowie
   unmittelbar und leicht zugaenglich (§ 312k Abs. 2 Satz 2 und 4 BGB), nicht
-  nur hinter dem Login in den Account-Settings.
+  nur hinter dem Login in den Account-Settings. Das ist fuer frei zugaengliche
+  Webseiten eine vorsorgliche Empfehlung, weil der Anbieter dort Bestandskunden
+  regelmaessig nicht erkennt (vgl. BGH I ZR 243/25, Rn. 43); in einer App mit
+  Registrierung genuegt die Anzeige ab Vertragsschluss.
 - **Landingpage:** Nur relevant, wenn Verkauf direkt ohne separaten Checkout
   stattfindet (One-Click-Buy).
 - **n8n-Workflows:** Wird ein n8n-Formular als Bestellschritt eingebettet,
@@ -245,7 +250,14 @@ ausueben ...").
   ECLI:DE:BGH:2026:211026UIZR243.25.0): Eine Smartphone-App ist eine Webseite
   im Sinne von § 312k Abs. 1 Satz 1, Abs. 2 Satz 1 BGB (Leitsatz 1).
   Entgeltlich ist die Leistung nur bei Geldzahlung; die Ueberlassung
-  personenbezogener Daten genuegt nicht (Leitsatz 2).
+  personenbezogener Daten genuegt nicht (Leitsatz 2). Die Pflicht zur
+  Bereitstellung entsteht grundsaetzlich erst nach Abschluss des Vertrags
+  (Leitsatz 3, Rn. 32 bis 41): Registrierten App-Nutzern ohne gebuchten Tarif
+  muss die Schaltflaeche nicht angezeigt werden; die Revision des klagenden
+  Verbraucherverbands wurde zurueckgewiesen. "Ermoeglicht" in § 312k Abs. 1
+  Satz 1 BGB bedeutet, dass die Pflicht auch bei offline geschlossenem Vertrag
+  besteht, wenn Vertraege dieser Art im Kuendigungszeitpunkt online
+  abschliessbar sind (Rn. 35).
 - **BGH I ZR 260/24** (Beschluss vom 12.02.2026,
   ECLI:DE:BGH:2026:120226BIZR260.24.0, Hinweisbeschluss ohne amtlichen
   Leitsatz; betrifft die Beschriftung "Kostenloses Probeabo starten"
@@ -308,3 +320,6 @@ ausueben ...").
   EuGH C-400/22, BGH I ZR 161/24, I ZR 200/25, I ZR 243/25 und I ZR 260/24
   aufgenommen; BGH VIII ZR 63/15 und VIII ZR 99/19 gestrichen (in den
   amtlichen Datenbanken nicht auffindbar).
+- **2026-12-26**: BGH I ZR 243/25 am Volltext gelesen; Leitsatz 3 (Entstehung der
+  Pflicht erst nach Vertragsschluss) in § 312k-Abschnitt, Codebase-Typen und
+  Urteilsliste ergaenzt.

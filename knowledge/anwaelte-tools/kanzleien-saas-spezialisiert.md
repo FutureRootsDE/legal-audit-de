@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://bravsearch.bea-brak.de/bravsearch
 quellen-sekundaer:
   - https://haerting.de/
@@ -13,7 +13,7 @@ quellen-sekundaer:
   - https://bartsch.law/
   - https://www.menoldbezler.de/
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-11-15
 geltungsbereich: [DE]
 ---
 
@@ -224,4 +224,4 @@ erwartete Inhalte:
   - Dr. Ronald Kandelhard: weiter nicht belegbar, Eintrag mit Verifikationsmarker belassen.
   - Frontmatter `aktualisiert` und `verifiziert-am` sowie Stand-Datum auf 2026-11-14 gesetzt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): AI-Act-Daten (in Kraft seit 01.08.2024, gestaffelte Geltung nach Art. 113) korrigiert; Quellenhinweis auf belegte Felder beschraenkt; SRD/ISiCO als Unternehmensverbund; Osborne-Clarke-Standorte um Frankfurt ergaenzt; Erstgespraech nach § 34 Abs. 1 Satz 3 RVG; Nutzerzahl und Podcasttitel bei Dr. Schwenke entfernt; JUVE-Angabe bei Heuking mit Quelle; Abschnitt mit lokalem Projektbezug entfernt.
-- **2026-12-25**: `quelle-primaer` ergaenzt (amtliches Rechtsanwaltsverzeichnis, URL abgerufen); Inhalte im Uebrigen nicht neu geprueft.
+- **2026-12-25**: `quelle-primaer` ergaenzt (amtliches Rechtsanwaltsverzeichnis, URL abgerufen); Inhalte nicht neu geprueft. Am 2026-12-26 `teilverifiziert-am` deshalb auf 2026-11-15 zurueckgesetzt.

@@ -1,6 +1,6 @@
 # legal-audit-de: Knowledge Base Index
 
-**Stand:** 2026-12-25 | **KB-Version:** 1.3 | **Letztes `/legal-update --all`:** 2026-05-08 | **Letztes `/legal-update --stale-only`:** 2026-11-14
+**Stand:** 2026-12-26 | **KB-Version:** 1.3 | **Letztes `/legal-update --all`:** 2026-05-08 | **Letztes `/legal-update --stale-only`:** 2026-11-14
 
 Obsidian-kompatibler Markdown-Vault zum deutschen und europaeischen Recht. Diese INDEX.md laedt der SessionStart-Hook in jede Sitzung. Bei passenden Schlagwoertern (`.claude/hooks/triggers.json`) nennt der UserPromptSubmit-Hook Pfad, Pruefstand und Auszug der Artikel; die volle Datei kommt per Read oder `/legal-kb <slug>`.
 
@@ -84,7 +84,8 @@ Unter `anwaelte-tools/`:
 
 ## Update-Historie (letzter `--all`-Run)
 
-- **2026-12-25:** Neun neue Dateien (`gesetze/cra.md`, `gesetze/produkthaftung.md`, `gesetze/p2b-vo.md`, `themen/auskunftsanspruch.md`, `themen/automatisierte-entscheidung.md`, `themen/beschaeftigtendatenschutz.md`, `checklisten/audit-mobile-app.md`, `checklisten/audit-api.md`, `en/SUMMARY.md`); Rechtsstand-Delta in 26 Bestandsdateien (u. a. KI-VO-Fristen zum 02.12.2026, BGH VI ZR 97/22, Rechtsmittel C-703/25 P, Art. 30 Abs. 5 DSGVO beschlossen und noch nicht in Kraft), Querverweise ergaenzt. Bestand: 74 Dateien plus INDEX, 53 offene Verifikationsmarker in 37 Dateien, veraltet sind `tool-katalog.md` und (ohne `verifiziert-am`) `beschaeftigtendatenschutz.md`.
+- **2026-12-26:** Korrekturen aus unabhaengiger Zweitpruefung in 29 Dateien (u. a. § 312k BGB nach BGH I ZR 243/25, Leitsatz 3; Open-Source-Ausnahme Art. 32 Abs. 5 CRA; kuenftiger Art. 30 Abs. 5 DSGVO; BGH VI ZR 97/22). Bestand unveraendert 74 Dateien plus INDEX, 55 offene Verifikationsmarker in 38 Dateien; veraltet sind `tool-katalog.md` sowie (ohne `verifiziert-am`) `beschaeftigtendatenschutz.md` und `audit-mobile-app.md`.
+- **2026-12-25:** Neun neue Dateien (`gesetze/cra.md`, `gesetze/produkthaftung.md`, `gesetze/p2b-vo.md`, `themen/auskunftsanspruch.md`, `themen/automatisierte-entscheidung.md`, `themen/beschaeftigtendatenschutz.md`, `checklisten/audit-mobile-app.md`, `checklisten/audit-api.md`, `en/SUMMARY.md`); Rechtsstand-Delta in 26 Bestandsdateien (u. a. KI-VO-Fristen zum 02.12.2026, BGH VI ZR 97/22, Rechtsmittel C-703/25 P, Art. 30 Abs. 5 DSGVO beschlossen und noch nicht in Kraft), Querverweise ergaenzt. Bestand am 2026-12-25: 74 Dateien plus INDEX, 53 offene Verifikationsmarker in 37 Dateien, veraltet sind `tool-katalog.md` und (ohne `verifiziert-am`) `beschaeftigtendatenschutz.md`.
 - **2026-05-08:** `/legal-update --all` ueber alle damals 63 KB-Dateien (historischer Wert, Stichtag 2026-05-08). Logs:
   - `.claude/logs/kb-updates.log` (62 Eintraege)
   - `.claude/logs/zitate-verifikation-2026-05-08.log` (134 Eintraege)

@@ -1,12 +1,12 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/KORE710342024.html
 ecli: ECLI:DE:BGH:2024:181124UVIZR10.24.0
 quellen-sekundaer:
   - https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2024/2024218.html
   - https://curia.europa.eu/juris/liste.jsf?num=C-182/22
 verifiziert-am: 2026-11-15
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 > **Haftungsausschluss — Keine Rechtsberatung**
@@ -140,8 +140,11 @@ Uebrigen wird die Revision zurueckgewiesen.
   Schlussentscheidung nach EuGH C-655/23): Bewerbernachricht einer Bank ueber
   ein Online-Portal versehentlich an einen Dritten versandt. Ein immaterieller
   Schaden liegt spaetestens vor, sobald der Dritte die Daten zur Kenntnis nimmt
-  und zum Anlass einer Rueckfrage beim Betroffenen macht; auch die begruendete
-  Befuerchtung der Weitergabe genuegt (Rn. 21). Ersatzanspruch dem Grunde nach
+  und zum Anlass einer Rueckfrage beim Betroffenen macht; zudem war die
+  Befuerchtung der Weitergabe hier hinreichend begruendet (Rn. 21). Eine
+  Befuerchtung kann fuer sich genommen Schaden sein, aber nur, wenn sie samt
+  ihren negativen Folgen nachgewiesen ist; die blosse Behauptung genuegt nicht
+  (Rn. 20). Ersatzanspruch dem Grunde nach
   bejaht, Hoehe an das OLG zurueckverwiesen (Rn. 32). Unterlassungsanspruch nur
   nach nationalem Recht (§ 1004 Abs. 1 Satz 2, § 823 BGB) denkbar und hier
   mangels Wiederholungsgefahr verneint: einmalige Sondersituation,
@@ -191,3 +194,5 @@ Uebrigen wird die Revision zurueckgewiesen.
 - **2026-12-25**: BGH VI ZR 97/22 (23.06.2026) unter Folgeentscheidungen
   ergaenzt; Volltext ueber die Rechtsinformations-API des Bundes gelesen
   (KORE310212026).
+- **2026-12-26**: Aussage zur begruendeten Befuerchtung in BGH VI ZR 97/22 um die
+  Nachweisanforderung (Rn. 20) berichtigt.

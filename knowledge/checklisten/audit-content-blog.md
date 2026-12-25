@@ -1,9 +1,9 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/ddg/__5.html
 gilt-fuer: Blog, Corporate-Blog, YouTube-Channel, Podcast, Social-Media-Content, Newsletter
 verifiziert-am: 2026-11-15
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 > **Haftungsausschluss — Keine Rechtsberatung**
@@ -199,7 +199,7 @@ Neben eigener Website: jedes Social-Profil ist eigenstaendiges Telemedium. Siehe
 - [ ] Absenderidentitaet in jeder Mail erkennbar (§ 6 Abs. 1 DDG, § 7 Abs. 2 Nr. 3 UWG)
 - [ ] Personalisierung nur nach Einwilligung
 - [ ] BGH "Inbox-Werbung II" I ZR 25/19 (13.01.2022) — Inbox-Werbung in E-Mail-Postfaechern bedarf Einwilligung
-- [ ] **Paid Newsletter / Abo-Modell**: Kuendigungsschaltflaeche § 312k BGB (Wortlaut "Vertraege hier kuendigen" + "jetzt kuendigen" auf Bestaetigungsseite, staendig verfuegbar; Folge bei Verstoss: fristlose Kuendigung jederzeit, § 312k Abs. 6 BGB) — Severity CRIT
+- [ ] **Paid Newsletter / Abo-Modell**: Kuendigungsschaltflaeche § 312k BGB (Wortlaut "Vertraege hier kuendigen" + "jetzt kuendigen" auf Bestaetigungsseite, staendig verfuegbar; Folge bei Verstoss: fristlose Kuendigung jederzeit, § 312k Abs. 6 BGB). Die Pflicht entsteht grundsaetzlich erst mit Abschluss eines solchen Vertrags (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 3); auf frei zugaenglichen Websites, die Bestandskunden nicht erkennen, Schaltflaeche vorsorglich dauerhaft anzeigen (Einschaetzung, vgl. Rn. 43). Severity CRIT, wenn sie Verbrauchern mit bestehendem Vertrag fehlt; sonst Einzelfall
 - [ ] [[themen/email-marketing]], [[urteile/bgh-inbox-werbung]], [[gesetze/uwg]]
 
 ### Social Media
@@ -274,3 +274,4 @@ Neben eigener Website: jedes Social-Profil ist eigenstaendiges Telemedium. Siehe
 ## Aenderungsvermerk (2026-12-25)
 
 - Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).
+- 2026-12-26: § 312k BGB: Entstehung der Pflicht grundsaetzlich erst nach Vertragsschluss (BGH I ZR 243/25, Leitsatz 3, Volltext gelesen); Severity entsprechend differenziert.

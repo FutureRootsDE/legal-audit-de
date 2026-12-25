@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32019R1150
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/ddg/__22.html
@@ -21,7 +21,7 @@ eli: http://data.europa.eu/eli/reg/2019/1150/oj
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-12-25
+> **Stand:** 2026-12-26
 
 # P2B-Verordnung (Platform-to-Business): VO (EU) 2019/1150
 
@@ -144,7 +144,7 @@ Fuer Marktplatz-, App-Store- und Vermittlungsplattform-Codebases:
 
 - [ ] **Einordnung:** Bieten Dritte (Unternehmer) ueber die Plattform Verbrauchern Waren oder Dienstleistungen an? Marker im Code: `vendor`, `seller`, `merchant`, `listing`, `provider`-Rollen, Stripe Connect, Provisionslogik, Developer-Konsole
 - [ ] **Groesse:** Schwelle 50 Beschaeftigte / 10 Mio. EUR dokumentiert? Nur fuer Art. 11 und 12 relevant
-- [ ] **AGB fuer gewerbliche Nutzer** ohne Login und vor Registrierung abrufbar (Art. 3 Abs. 1 Buchst. b)
+- [ ] **AGB fuer gewerbliche Nutzer** jederzeit leicht verfuegbar, auch vor Vertragsabschluss (Art. 3 Abs. 1 Buchst. b). Abruf ohne Login und vor Registrierung steht nicht im Wortlaut, ist aber als praktische Ableitung daraus zu empfehlen
 - [ ] **AGB-Aenderungen:** Versand auf dauerhaftem Datentraeger (z. B. E-Mail), Wirksamkeitsdatum mindestens 15 Tage spaeter, Versionierung und Versandnachweis; kein blosses Banner im Dashboard
 - [ ] **Sperr- und Delisting-Funktion:** Pflichtfeld fuer konkrete Tatsachen und AGB-Grund, automatischer Versand an den Haendler, kein stilles `status = 'suspended'`
 - [ ] **Automatische Sperren** (Fraud-Scoring, KI-Moderation) erzeugen ebenfalls eine konkrete Begruendung
@@ -200,3 +200,7 @@ Deutsche Gerichtsentscheidungen zu Art. 3 bis 12 P2B-VO sind hier nicht aufgenom
 - [[themen/agb-muster]]
 - [[checklisten/audit-ecommerce]]
 - [[checklisten/audit-mobile-app]]
+
+## Aenderungsvermerk
+
+- **2026-12-26**: Pruefpunkt zu Art. 3 Abs. 1 Buchst. b am Wortlaut gefasst; "ohne Login" als Ableitung gekennzeichnet.

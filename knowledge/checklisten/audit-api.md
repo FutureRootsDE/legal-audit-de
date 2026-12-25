@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 gilt-fuer: API-only-Dienste, Backends ohne eigene Oberflaeche, Webhook-Dienste, Entwicklerportale (REST, GraphQL, gRPC)
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
@@ -16,7 +16,7 @@ geltungsbereich: [DE, EU]
 > **keine Rechtsberatung** im Sinne des § 2 RDG. Eine Pruefung durch einen
 > zugelassenen Rechtsanwalt ist zwingend, bevor eine API produktiv angeboten wird.
 >
-> **Stand:** 2026-12-25
+> **Stand:** 2026-12-26
 
 # Audit-Checkliste: API / Backend ohne eigene Oberflaeche
 
@@ -130,7 +130,7 @@ Massstab ist ein dem Risiko angemessenes Schutzniveau (Art. 32 DSGVO, trifft auc
 - [ ] Beschraenkung auf Unternehmer klar geregelt und bei der Registrierung abgefragt; koennen Verbraucher tatsaechlich abschliessen, gelten Verbraucherpflichten (§§ 312j, 312k, 356a BGB), siehe [[themen/button-loesung]]
 - [ ] **AGB-Kontrolle auch im B2B:** § 305 Abs. 2 und 3, § 308 Nr. 1, 2 bis 9 und § 309 BGB gelten nicht unmittelbar, § 307 Abs. 1 und 2 BGB aber schon, auch soweit er zur Unwirksamkeit dort genannter Klauseln fuehrt (§ 310 Abs. 1 BGB)
 - [ ] **Haftung:** keine Klausel "Haftung ausgeschlossen" oder "as is" ohne Ausnahmen. Haftung wegen Vorsatzes kann nicht im Voraus erlassen werden (§ 276 Abs. 3 BGB); Ausschluesse bei Koerperschaeden, grobem Verschulden und wesentlichen Vertragspflichten sind an § 307 BGB zu messen
-- [ ] **Produkthaftung:** Software ist Produkt (§ 2 Abs. 1 Nr. 3 ProdHaftG, in Kraft seit 09.12.2026; Altprodukte § 23). Ein digitaler Dienst, ohne den ein Produkt Funktionen nicht ausfuehren kann, ist "verbundener Dienst" und damit Komponente (§ 4 Abs. 2). Haftung gegenueber Geschaedigten nicht zu deren Nachteil abdingbar (§ 18)
+- [ ] **Produkthaftung:** Software ist Produkt (§ 2 Abs. 1 Nr. 3 ProdHaftG, in Kraft seit 09.12.2026; Altprodukte § 23); ausgenommen ist freie und Open-Source-Software, die ausserhalb einer Geschaeftstaetigkeit entwickelt oder bereitgestellt wird. Ein digitaler Dienst, ohne den ein Produkt Funktionen nicht ausfuehren kann, ist "verbundener Dienst" und damit Komponente (§ 4 Abs. 2). Haftung gegenueber Geschaedigten nicht zu deren Nachteil abdingbar (§ 18)
 - [ ] **SLA:** Verfuegbarkeit mit Messpunkt, Zeitraum, Wartungsfenster und Rechtsfolge klar definiert (Transparenzgebot, § 307 Abs. 1 Satz 2 BGB); oeffentliche Statusangaben stimmen
 - [ ] **Aenderungen und Abkuendigung:** Versionierung, Vorlauf und Sunset-Verfahren; einseitige Aenderungsvorbehalte und fingierte Zustimmung an § 307 BGB messen
 - [ ] **Sperrung** von Schluesseln: Gruende, Verhaeltnismaessigkeit, Information des Kunden
@@ -179,13 +179,13 @@ Massstab ist ein dem Risiko angemessenes Schutzniveau (Art. 32 DSGVO, trifft auc
 - Keine Loeschung bei Vertragsende; unbegrenzte Dead-Letter-Queue mit PII
 - Pauschaler Haftungsausschluss in den Nutzungsbedingungen
 - Kein Prozess zur Meldung von Datenpannen an Kunden
+- KI-Ausgaben ohne Kennzeichnung oder Integrationshinweis (Art. 50 Abs. 1, 2 KI-VO; Geldbusse nach Art. 99 Abs. 4 Buchst. g)
 
 ### MED
 
 - Verzeichnis nach Art. 30 Abs. 2 DSGVO fehlt
 - Kein Export- oder Loesch-Endpunkt, Unterstuetzung nur per Support-Ticket
 - Impressum fehlt auf Subdomain der Dokumentation (bei vollstaendigem Fehlen im Angebot CRIT)
-- KI-Ausgaben ohne Kennzeichnung oder Integrationshinweis; bei Bild, Audio, Video HIGH
 
 ### LOW
 
@@ -212,3 +212,7 @@ Massstab ist ein dem Risiko angemessenes Schutzniveau (Art. 32 DSGVO, trifft auc
 - [[checklisten/audit-saas]]
 - [[checklisten/audit-n8n]]
 - [[checklisten/audit-mobile-app]]
+
+## Aenderungsvermerk
+
+- **2026-12-26**: Open-Source-Ausnahme (§ 2 Abs. 1 Nr. 3 ProdHaftG) ergaenzt; fehlende KI-Kennzeichnung auf HIGH angehoben.

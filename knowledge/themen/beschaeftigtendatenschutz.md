@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bdsg_2018/__26.html
 quellen-sekundaer:
   - https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02016R0679-20160504
@@ -7,7 +7,7 @@ quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_14.pdf
   - https://www.bfdi.bund.de/DE/Buerger/Inhalte/Arbeit-Besch%C3%A4ftigung/Besch%C3%A4ftigtendatenschutz/FAQ_Besch%C3%A4ftigtendatenschutz.html
   - https://dserver.bundestag.de/btd/21/081/2108145.pdf
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 
@@ -18,7 +18,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-12-25
+> **Stand:** 2026-12-26
 
 # Beschäftigtendatenschutz (Art. 88 DSGVO, § 26 BDSG)
 
@@ -79,7 +79,7 @@ Eine feste gesetzliche Löschfrist gibt es nicht. Maßgeblich sind Art. 5 Abs. 1
 
 Art. 88 Abs. 2 DSGVO nennt Überwachungssysteme am Arbeitsplatz ausdrücklich als Schutzthema.
 
-- **Straftaten:** § 26 Abs. 1 Satz 2 BDSG verlangt zu dokumentierende tatsächliche Anhaltspunkte gegen die betroffene Person, Erforderlichkeit und Verhältnismäßigkeit. Überwachung „auf Vorrat" lässt sich darauf nicht stützen.
+- **Straftaten:** Ob § 26 Abs. 1 Satz 2 BDSG noch anwendbar ist, ist hier nicht geklärt <<VERIFIKATION AUSSTEHEND>>: BAG 8 AZR 209/21 lässt § 26 Abs. 1 BDSG ohne Beschränkung auf einen Satz unangewendet (Rn. 16), begründet das aber mit Satz 1 (Rn. 17). Daher nicht allein darauf stützen, sondern eine Rechtsgrundlage nach Art. 6 Abs. 1 DSGVO prüfen. Nach seinem Wortlaut verlangt Satz 2 zu dokumentierende tatsächliche Anhaltspunkte gegen die betroffene Person, Erforderlichkeit und Verhältnismäßigkeit. Überwachung „auf Vorrat" lässt sich darauf nicht stützen.
 - **Keylogger:** ohne konkreten Verdacht einer Straftat oder anderen schwerwiegenden Pflichtverletzung unzulässig (BAG 2 AZR 681/16, noch zu § 32 BDSG a. F.).
 - **Beweisverwertung ist keine Erlaubnis:** Das BAG lehnt bei offener Videoüberwachung, die vorsätzliches Fehlverhalten belegt, ein Verwertungsverbot grundsätzlich ab, auch wenn die Überwachung nicht voll datenschutzkonform war (2 AZR 296/22). Bußgeld und Schadensersatz bleiben möglich.
 - **Admin- und Sicherheitslogs** sind oft erforderlich, brauchen aber Zweckbindung, Rollen, kurze Fristen und den Ausschluss von Leistungsauswertung.
@@ -91,7 +91,7 @@ Art. 88 Abs. 2 DSGVO nennt Überwachungssysteme am Arbeitsplatz ausdrücklich al
 - **Art. 22 DSGVO:** Absage, Ranking mit Ausschlusswirkung oder Kündigungsvorschlag ohne echte menschliche Prüfung, siehe [[themen/automatisierte-entscheidung]].
 - **KI-VO:** Emotionserkennung am Arbeitsplatz ist außer aus medizinischen oder Sicherheitsgründen verboten (Art. 5 Abs. 1 lit. f, seit 02.02.2025). Systeme für Auswahl, Beförderung, Kündigung, Aufgabenzuweisung nach Verhalten oder Leistungsbewertung stehen in Anhang III Nr. 4. Die Betreiberpflicht, Arbeitnehmervertreter und betroffene Arbeitnehmer vorab zu informieren (Art. 26 Abs. 7), gilt wie die übrigen Hochrisiko-Pflichten für Anhang III ab 02.12.2027, siehe [[gesetze/ai-act]].
 - **Eingaben in KI-Assistenten:** Bewerbungen, Beurteilungen und Krankmeldungen nur mit Rechtsgrundlage, AVV und geregelter Trainingsnutzung.
-- **Digitale Arbeitsplattformen:** Die Richtlinie (EU) 2024/2831 (Art. 7 bis 11) beschränkt automatisierte Beobachtung und Entscheidung bei Plattformarbeit zusätzlich. Den Stand der deutschen Umsetzung vor Verwendung gesondert prüfen.
+- **Digitale Arbeitsplattformen:** Die Richtlinie (EU) 2024/2831 (Art. 7 bis 11) beschränkt automatisierte Beobachtung und Entscheidung bei Plattformarbeit zusätzlich. Die Umsetzungsfrist lief am **02.12.2026** ab (Art. 29 Abs. 1). Den Stand der deutschen Umsetzung vor Verwendung gesondert prüfen.
 
 ### Stand der Gesetzgebung (2026-12-25)
 
@@ -162,3 +162,7 @@ Severity-Orientierung (Einschätzung dieses Workspace): verdeckte oder dauerhaft
 - [[themen/avv-muster]]
 - [[themen/fotos-dritter-kug]]
 - [[behoerden/dsk-beschluesse]]
+
+## Aenderungsvermerk
+
+- **2026-12-26**: § 26 Abs. 1 Satz 2 BDSG nach BAG 8 AZR 209/21 (Rn. 16 f.) vorsichtiger gefasst und mit Verifikationsmarker versehen; Umsetzungsfrist der RL (EU) 2024/2831 ergänzt.

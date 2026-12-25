@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bgb/
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/bgb/__305.html
@@ -12,6 +12,7 @@ quellen-sekundaer:
   - https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BGH&Datum=09.10.2025&Aktenzeichen=I+ZR+159/24
   - https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2021/2021088.html
 verifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 
@@ -236,7 +237,9 @@ Bestehen und die Platzierung der Widerrufsfunktion nach § 356a".
    verfuegbar sowie unmittelbar und leicht zugaenglich. Ausgenommen sind
    Vertraege, deren Kuendigung gesetzlich eine strengere Form als Textform
    verlangt, sowie Webseiten und Vertraege ueber Finanzdienstleistungen (§ 312k
-   Abs. 1 Satz 2 BGB). Verstoss: fristlose Kuendigung jederzeit moeglich.
+   Abs. 1 Satz 2 BGB). Die Pflicht entsteht grundsaetzlich erst
+   nach Vertragsschluss (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 3).
+   Verstoss: fristlose Kuendigung jederzeit moeglich.
 7. **Widerrufsfunktion fehlt:** Seit 19.06.2026 muss bei online geschlossenen
    Fernabsatzvertraegen die Widerrufsfunktion "Vertrag widerrufen" nach § 356a
    BGB bereitstehen.
@@ -318,3 +321,7 @@ Bestehen und die Platzierung der Widerrufsfunktion nach § 356a".
 - [[themen/widerrufsbelehrung]]
 - [[themen/button-loesung]]
 - [[gesetze/produkthaftung]]
+
+## Aenderungsvermerk
+
+- **2026-12-26**: § 312k BGB um BGH I ZR 243/25, Leitsatz 3 (Volltext gelesen) ergaenzt.
