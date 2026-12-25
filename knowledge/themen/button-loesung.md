@@ -187,10 +187,10 @@ ausueben ...").
    Korrektur von Eingabefehlern, § 312i Abs. 1 Satz 1 Nr. 1 BGB).
 9. **Kuendigungs-Button nach Login versteckt** (§ 312k): Schaltflaechen und
    Bestaetigungsseite muessen staendig verfuegbar sowie unmittelbar und leicht
-   zugaenglich sein (§ 312k Abs. 2 Satz 4 BGB); die Identifizierung erfolgt
-   ueber die Angaben auf der Bestaetigungsseite. Ein vorgeschalteter Login ist
-   vom Gesetz nicht vorgesehen und hoechstrichterlich nicht gebilligt; im
-   Zweifel ohne Login-Pflicht umsetzen.
+   zugaenglich sein (§ 312k Abs. 2 Satz 4 BGB). Nach der Gesetzesbegruendung
+   muessen Verbraucher "jederzeit und ohne sich hierfuer zunaechst auf der
+   Webseite anmelden zu muessen" darauf zugreifen koennen (BT-Drs. 19/30840,
+   S. 18). Identifizierung ueber die Angaben auf der Bestaetigungsseite.
 10. **SaaS-Upgrades innerhalb App:** Jeder kostenpflichtige Upgrade-Button
     braucht seine eigene Button-Loesung.
 
@@ -200,10 +200,15 @@ ausueben ...").
   "Kostenpflichtig abonnieren" als primary Button. Kuendigungsschaltflaeche
   "Vertraege hier kuendigen" auf der Webseite staendig verfuegbar sowie
   unmittelbar und leicht zugaenglich (§ 312k Abs. 2 Satz 2 und 4 BGB), nicht
-  nur hinter dem Login in den Account-Settings. Das ist fuer frei zugaengliche
-  Webseiten eine vorsorgliche Empfehlung, weil der Anbieter dort Bestandskunden
-  regelmaessig nicht erkennt (vgl. BGH I ZR 243/25, Rn. 43); in einer App mit
-  Registrierung genuegt die Anzeige ab Vertragsschluss.
+  nur hinter dem Login in den Account-Settings (BT-Drs. 19/30840, S. 18). Die
+  Pflicht entsteht zwar grundsaetzlich erst nach Vertragsschluss (BGH I ZR
+  243/25, Leitsatz 3); auf einer frei zugaenglichen Website kann der Anbieter
+  aber nicht erkennen, ob der Besucher schon einen Vertrag hat, und muss damit
+  rechnen. In einer App mit Registrierung kann er das feststellen und die
+  Anzeige darauf abstimmen; vor der Buchung muss die Schaltflaeche dort
+  grundsaetzlich nicht erscheinen (vom BGH in Rn. 43 als rechtsfehlerfrei
+  gebilligte Unterscheidung des Berufungsgerichts; sie betrifft den Zeitpunkt
+  der Anzeige, ueber eine Login-Huerde nach Vertragsschluss sagt sie nichts).
 - **Landingpage:** Nur relevant, wenn Verkauf direkt ohne separaten Checkout
   stattfindet (One-Click-Buy).
 - **n8n-Workflows:** Wird ein n8n-Formular als Bestellschritt eingebettet,
@@ -322,4 +327,5 @@ ausueben ...").
   amtlichen Datenbanken nicht auffindbar).
 - **2026-12-26**: BGH I ZR 243/25 am Volltext gelesen; Leitsatz 3 (Entstehung der
   Pflicht erst nach Vertragsschluss) in § 312k-Abschnitt, Codebase-Typen und
-  Urteilsliste ergaenzt.
+  Urteilsliste ergaenzt. Zugang ohne Anmeldung auf der Website mit
+  BT-Drs. 19/30840, S. 18, belegt (zuvor nur als Empfehlung dargestellt).

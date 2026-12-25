@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-12-25
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bsig_2025/
 quellen-sekundaer:
   - https://www.bundestag.de/dokumente/textarchiv/2025/kw46-de-nis-2-1123138
@@ -7,10 +7,11 @@ quellen-sekundaer:
   - https://www.bsi.bund.de/DE/Themen/Regulierte-Wirtschaft/NIS-2-regulierte-Unternehmen/NIS-2-Pflichten/nis-2-pflichten.html
   - https://eur-lex.europa.eu/eli/dir/2022/2555/oj
   - https://www.recht.bund.de/bgbl/1/2025/301/VO.html
+  - https://www.recht.bund.de/bgbl/1/2026/364/VO.html
   - https://www.gesetze-im-internet.de/bsig_2025/__33.html
   - https://www.gesetze-im-internet.de/bsig_2025/__65.html
 verifiziert-am: 2026-10-24
-teilverifiziert-am: 2026-12-25
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 
@@ -21,7 +22,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-12-25
+> **Stand:** 2026-12-26
 
 # BSIG / NIS-2-Umsetzungsgesetz (NIS2UmsuCG)
 
@@ -38,7 +39,13 @@ Quellen: Bundesregierung, Bundestag-Pressearchiv (2025-11), BGBl. 2025 I Nr. 301
 
 Art. 1 des Gesetzes erlaesst ein neues BSI-Gesetz (BSIG); das BSI-Gesetz vom 14.08.2009 ist nach Art. 29 am Tag nach der Verkuendung ausser Kraft getreten.
 
-Fassung: BSIG vom 02.12.2025, zuletzt geaendert durch das Gesetz zur Durchfuehrung der Verordnung (EU) 2024/2847 vom 20.11.2026 (BGBl. 2026 I Nr. 355), das gestaffelt in Kraft tritt; Einzelheiten und die spaetere Umnummerierung der Bussgeldvorschriften in [[cra]]. Davor: Art. 8 G v. 22.10.2026 (BGBl. 2026 I Nr. 318).
+Fassung: BSIG vom 02.12.2025, zuletzt geaendert durch Art. 2 des Gesetzes zur Staerkung der Cybersicherheit vom 30.11.2026 (BGBl. 2026 I Nr. 364, verkuendet 02.12.2026, in Kraft seit 03.12.2026). Davor: Gesetz zur Durchfuehrung der Verordnung (EU) 2024/2847 vom 20.11.2026 (BGBl. 2026 I Nr. 355), das gestaffelt in Kraft tritt; Einzelheiten und die spaetere Umnummerierung der Bussgeldvorschriften in [[cra]]. Davor: Art. 8 G v. 22.10.2026 (BGBl. 2026 I Nr. 318).
+
+Wesentliche Aenderungen durch BGBl. 2026 I Nr. 364 (Art. 2), soweit fuer Unternehmen relevant:
+- **§ 31 Abs. 2 bis 6 BSIG (nur Betreiber kritischer Anlagen):** Systeme zur Angriffserkennung bleiben Pflicht (Abs. 2). Neu ist die automatisierte Uebermittlung von Verfuegbarkeits- und Angriffsindikatoren sowie Informationen zu Schwachstellen an das BSI, innerhalb von zwoelf Monaten nach der Einstufung als Betreiber, jedoch nicht frueher als zwoelf Monate nach Veroeffentlichung der BSI-Anforderungen (Abs. 3 und 6). `<<VERIFIKATION AUSSTEHEND>>`: Pruefauftrag, ob und wann das BSI die Anforderungen nach § 31 Abs. 6 BSIG veroeffentlicht hat (Fristbeginn).
+- **§ 39 Abs. 1 Satz 1 BSIG:** Die turnusmaessige Nachweispflicht nimmt nur noch auf § 31 Abs. 1 BSIG Bezug, nicht mehr auf die Angriffserkennung nach § 31 Abs. 2.
+- **§§ 16, 16a, 17 und 50 BSIG:** Anordnungsbefugnisse des BSI (§§ 16 bis 17) und Zugang zu Domain-Registrierungsdaten (§ 50) neu gefasst oder geaendert.
+- **Bussgeld:** Das Gesetz ergaenzt Tatbestaende zu §§ 16, 16a, 17 und § 31 Abs. 2 und 3, richtet den Aenderungsbefehl aber an "§ 68" BSIG. So heissen die Bussgeldvorschriften erst ab 11.12.2027; § 65 BSIG in der Fassung auf gesetze-im-internet.de (Abruf 2026-12-26) enthaelt die neuen Tatbestaende nicht. `<<VERIFIKATION AUSSTEHEND>>`: Pruefauftrag, ab wann die neuen Tatbestaende anwendbar sind.
 
 ## Schluesselparagraphen / Kernaussagen
 
@@ -156,4 +163,5 @@ Indirekt relevant aus NIS-1-Ära / IT-Sicherheitsgesetz:
 
 ## Aenderungsvermerk
 
+- **2026-12-26**: Fassungsangabe auf BGBl. 2026 I Nr. 364 berichtigt. Aenderungsgesetz (Art. 2) im BGBl. gelesen; §§ 28, 31, 32, 33, 38, 39, 61 und 65 BSIG, soweit hier zitiert, mit der Fassung auf gesetze-im-internet.de abgeglichen. Zwei Pruefauftraege gesetzt (Anforderungen nach § 31 Abs. 6, Geltung der neuen Bussgeldtatbestaende).
 - **2026-12-25**: BSI-Registrierungspraxis ergaenzt (bsi.bund.de: NIS-2-regulierte Unternehmen, NIS-2-Pflichten, NIS-2 in Zahlen; § 33 BSIG im Volltext geprueft). Bussgeldpraxis nicht neu geprueft, Marker bleibt.

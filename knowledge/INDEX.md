@@ -19,7 +19,7 @@ Obsidian-kompatibler Markdown-Vault zum deutschen und europaeischen Recht. Diese
 | KI / Barrierefreiheit (AI Act / BFSG) | `gesetze/`, `themen/` | `ai-act.md` (VO (EU) 2024/1689 i. d. F. VO (EU) 2026/1744 "Digital Omnibus on AI" seit 27.07.2026), `bfsg.md`, `ki-transparenz.md`, `barrierefreiheit.md`, `ki-content.md` |
 | Urheber/Marken (UrhG/MarkenG) | `gesetze/`, `themen/` | `urhg.md`, `markeng.md`, `urheber-stockfoto.md`, `fotos-dritter-kug.md`, `zitatrecht.md` |
 | IT-Sicherheit (NIS2) | `gesetze/` | `nis2-bsig.md` |
-| Produkt-Cybersicherheit (CRA) | `gesetze/` | `cra.md` (VO (EU) 2024/2847; Art. 14 seit 11.09.2026, Rest ab 11.12.2027) |
+| Produkt-Cybersicherheit (CRA) | `gesetze/` | `cra.md` (VO (EU) 2024/2847; Kapitel IV (Art. 35 bis 51) seit 11.06.2026, Art. 14 seit 11.09.2026, Rest ab 11.12.2027) |
 | Produkthaftung | `gesetze/` | `produkthaftung.md` (ProdHaftG 2026, BGBl. 2026 I Nr. 321, seit 09.12.2026) |
 | Social Media / Plattform-Pflege | `themen/` | `social-media-datenschutz.md` |
 | Werbung mit Siegeln/Auszeichnungen | `themen/` | `siegel-werbung.md` |
@@ -84,7 +84,7 @@ Unter `anwaelte-tools/`:
 
 ## Update-Historie (letzter `--all`-Run)
 
-- **2026-12-26:** Korrekturen aus unabhaengiger Zweitpruefung in 29 Dateien (u. a. § 312k BGB nach BGH I ZR 243/25, Leitsatz 3; Open-Source-Ausnahme Art. 32 Abs. 5 CRA; kuenftiger Art. 30 Abs. 5 DSGVO; BGH VI ZR 97/22). Bestand unveraendert 74 Dateien plus INDEX, 55 offene Verifikationsmarker in 38 Dateien; veraltet sind `tool-katalog.md` sowie (ohne `verifiziert-am`) `beschaeftigtendatenschutz.md` und `audit-mobile-app.md`.
+- **2026-12-26:** Korrekturen aus unabhaengiger Zweitpruefung in 29 Dateien (u. a. § 312k BGB nach BGH I ZR 243/25, Leitsatz 3, und BT-Drs. 19/30840, S. 18; BSIG-Fassung nach BGBl. 2026 I Nr. 364; Open-Source-Ausnahme Art. 32 Abs. 5 CRA; kuenftiger Art. 30 Abs. 5 DSGVO; BGH VI ZR 97/22). Bestand unveraendert 74 Dateien plus INDEX, 57 offene Verifikationsmarker in 38 Dateien; veraltet sind `tool-katalog.md` sowie (ohne `verifiziert-am`) `beschaeftigtendatenschutz.md` und `audit-mobile-app.md`.
 - **2026-12-25:** Neun neue Dateien (`gesetze/cra.md`, `gesetze/produkthaftung.md`, `gesetze/p2b-vo.md`, `themen/auskunftsanspruch.md`, `themen/automatisierte-entscheidung.md`, `themen/beschaeftigtendatenschutz.md`, `checklisten/audit-mobile-app.md`, `checklisten/audit-api.md`, `en/SUMMARY.md`); Rechtsstand-Delta in 26 Bestandsdateien (u. a. KI-VO-Fristen zum 02.12.2026, BGH VI ZR 97/22, Rechtsmittel C-703/25 P, Art. 30 Abs. 5 DSGVO beschlossen und noch nicht in Kraft), Querverweise ergaenzt. Bestand am 2026-12-25: 74 Dateien plus INDEX, 53 offene Verifikationsmarker in 37 Dateien, veraltet sind `tool-katalog.md` und (ohne `verifiziert-am`) `beschaeftigtendatenschutz.md`.
 - **2026-05-08:** `/legal-update --all` ueber alle damals 63 KB-Dateien (historischer Wert, Stichtag 2026-05-08). Logs:
   - `.claude/logs/kb-updates.log` (62 Eintraege)
