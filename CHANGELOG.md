@@ -55,7 +55,7 @@ Minor-Release: Hooks arbeiten im installierten Plugin zuverlässig, neun neue KB
 ### Bekannte Grenzen
 
 - In einer echten Sitzung getestet: Claude Code 2.1.358 unter Windows, Plugin per `--plugin-dir` in einem leeren Projekt geladen; SessionStart und UserPromptSubmit liefern Kontext.
-- Nicht getestet: die Installation über den Marketplace, echte Sitzungen unter macOS und Linux (die Hook-Tests liefen in einem Linux-Container), die geänderten GitHub-Workflows und die Zitatprüfung gegen die echten Rechtsprechungs-APIs.
+- Nicht getestet: die Installation über den Marketplace, echte Sitzungen unter macOS und Linux (die Hook-Tests liefen in einem Linux-Container), die Workflows `release.yml` und `kb-freshness.yml` (`validate.yml` lief im Pull Request auf Ubuntu und Windows grün) und die Zitatprüfung gegen die echten Rechtsprechungs-APIs.
 - `/legal-update` schreibt im installierten Plugin in den Plugin-Cache; diese Änderungen gehen beim Update verloren. KB-Pflege gehört in einen Klon des Repos.
 - Der Status `NORM_AMBIGUOUS` erfasst auch Listen, in denen eine Zahl bis 99 in keiner Lesart eine gültige Norm ergibt (Beispiel: `§§ 8 Abs. 1, 95 UWG`). Solche Fälle werden gemeldet, aber nicht als Fehler gewertet; v1.5.1 prüfte diese Stellen ebenfalls nicht. Geplant ist, beide Lesarten nachzuschlagen.
 - Der Pro-Mode nutzt dasselbe Modell wie der Default und ändert dessen Kontextfenster nicht.
