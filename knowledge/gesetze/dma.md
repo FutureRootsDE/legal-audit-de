@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R1925
 quellen-sekundaer:
   - https://digital-markets-act.ec.europa.eu/gatekeepers-portal_en
@@ -18,7 +18,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-10-24
+> **Stand:** 2026-12-25
 
 # Digital Markets Act (DMA) — VO (EU) 2022/1925
 
@@ -114,3 +114,4 @@ Typische SaaS- und E-Commerce-Codebases sind **nicht direkt DMA-verpflichtet**. 
 - [[dsa]] — Digital Services Act (Schwester-VO)
 - [[ai-act]] — KI-Verordnung
 - [[../themen/ki-transparenz]]
+- [[p2b-vo]]

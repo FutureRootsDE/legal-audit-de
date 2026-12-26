@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.datenschutzkonferenz-online.de/
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/kurzpapiere.html
@@ -17,7 +17,7 @@ geltungsbereich: [DE]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # Datenschutzkonferenz (DSK) — Beschlüsse & Kurzpapiere
 
@@ -161,6 +161,7 @@ Siehe [[themen/dsfa]]. Version 1.1 vom 17.10.2018, 17 Fallgruppen.
 - [[gesetze/dsgvo]]
 - [[themen/dsfa]]
 - [[themen/verarbeitungsverzeichnis]]
+- [[themen/beschaeftigtendatenschutz]]
 
 ## Aenderungsvermerk
 

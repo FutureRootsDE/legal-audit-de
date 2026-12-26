@@ -1,7 +1,5 @@
 # Lokale Audits (projekt-spezifische Schatten-Archive — nie committen)
 audits/
-!audits/.gitkeep
-!audits/README.md
 
 # Hook-/Audit-Logs (Zitat-Verifikation, etc.)
 .claude/logs/

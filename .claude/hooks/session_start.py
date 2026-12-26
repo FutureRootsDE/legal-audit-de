@@ -2,18 +2,29 @@
 """
 SessionStart-Hook fuer legal-audit-de (Python-Implementierung fuer UTF-8-Korrektheit).
 
-1. Liest knowledge/INDEX.md und gibt es als additionalContext zurueck.
-2. Prueft Pro-Mode-Marker (Standard-Kontext statt 1M) und ergaenzt
+1. Liest knowledge/INDEX.md aus dem Plugin (nie aus dem Nutzerprojekt) und gibt
+   es als additionalContext zurueck.
+2. Prueft Pro-Mode-Marker (kontextsparende Agents) und ergaenzt
    einen Reminder im additionalContext, damit der Orchestrator bei
    Subagent-Dispatches die `-pro`-Varianten waehlt.
 """
+from __future__ import annotations
+
 import json
 import os
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # keep the plugin directory clean
+
+import _hook_common as common  # noqa: E402
+import _kb_text as kb_text  # noqa: E402
+
 PRO_MODE_FILENAME = "pro-mode.json"
 FALLBACK_FILENAME = "legal-audit-de-pro-mode.json"
+MAX_CONTEXT_CHARS = 9_500  # whole output, below the 10,000 character cap of Claude Code
+# Sections of INDEX.md without value for finding a KB file, least useful first.
+DISPENSABLE_SECTIONS = ("Update-Historie", "Bearbeitungs-Hinweise", "Cross-Ref-Konventionen")
 
 
 def load_pro_mode_marker() -> dict | None:
@@ -22,7 +33,10 @@ def load_pro_mode_marker() -> dict | None:
     plugin_data = os.environ.get("CLAUDE_PLUGIN_DATA")
     if plugin_data:
         candidates.append(Path(plugin_data) / PRO_MODE_FILENAME)
-    candidates.append(Path.home() / ".claude" / FALLBACK_FILENAME)
+    try:
+        candidates.append(Path.home() / ".claude" / FALLBACK_FILENAME)
+    except RuntimeError:  # no home directory: the index must load anyway
+        pass
     for path in candidates:
         if not path.is_file():
             continue
@@ -42,7 +56,7 @@ def pro_mode_reminder(marker: dict) -> str:
     return (
         "\n\n"
         "================================================================\n"
-        "PRO-MODE AKTIV (Standard-Kontext, kein 1M)\n"
+        "PRO-MODE AKTIV (kontextsparende Agents)\n"
         "================================================================\n"
         "Beim Dispatch von Subagents IMMER die `-pro`-Variante waehlen:\n"
         "  - `legal-auditor-pro`     (statt `legal-auditor`)\n"
@@ -50,51 +64,52 @@ def pro_mode_reminder(marker: dict) -> str:
         "  - `legal-text-writer-pro` (statt `legal-text-writer`)\n"
         "\n"
         "Grund: Marker {path} (gesetzt {set_at}).\n"
-        "Deaktivieren: `python3 scripts/legal-audit-pro-mode.py disable`\n"
+        "Deaktivieren: `/legal-pro-mode disable`\n"
         "================================================================\n"
     ).format(path=marker_path, set_at=set_at)
 
 
+def fit_index(content: str, limit: int, index_path: Path) -> str:
+    """INDEX.md within the limit: drop dispensable sections first, then cut the end."""
+    if len(content) <= limit:
+        return content
+    note = f"\n\nIndex gekürzt. Vollständig: `{index_path.as_posix()}`"
+    for title in DISPENSABLE_SECTIONS:
+        content = kb_text.drop_section(content, title).rstrip()
+        if len(content) + len(note) <= limit:
+            return content + note
+    return kb_text.shorten(content, limit - len(note)) + note
+
+
+def index_context(limit: int) -> str | None:
+    index_path = common.plugin_root() / "knowledge" / "INDEX.md"
+    try:
+        content = index_path.read_text(encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        common.warn(f"INDEX.md nicht lesbar: {exc}")
+        return None
+    header = (
+        "# legal-audit-de: Knowledge Base Index (SessionStart-Hook)\n\n"
+        "Der UserPromptSubmit-Hook zeigt bei passenden Schlagwörtern Auszüge der KB-Dateien. "
+        "Volle Datei laden: `/legal-kb <thema>` oder Read. "
+        f"KB-Ordner: `{index_path.parent.as_posix()}`\n\n---\n\n"
+    )
+    return header + fit_index(content, limit - len(header), index_path)
+
+
 def main() -> int:
-    # Force UTF-8 for stdout on Windows
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    common.use_utf8_streams()
+    event = common.read_event()
 
-    project_dir = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-    index_path = os.path.join(project_dir, "knowledge", "INDEX.md")
-
-    pieces: list[str] = []
-
-    if os.path.isfile(index_path):
-        try:
-            with open(index_path, "r", encoding="utf-8") as f:
-                content = f.read()
-        except Exception:
-            content = None
-        if content is not None:
-            header = (
-                "# legal-audit-de — Knowledge Base Index (via SessionStart-Hook geladen)\n\n"
-                "Die vollstaendigen Inhalte der unten gelisteten KB-Dateien werden "
-                "**on demand** per UserPromptSubmit-Hook geladen, wenn der Prompt "
-                "relevante Schlagwoerter enthaelt (siehe `.claude/hooks/triggers.json`). "
-                "Zum expliziten Laden: `/legal-kb <thema>`.\n\n---\n\n"
-            )
-            pieces.append(header + content)
-
+    # Reminder first: it must survive if Claude Code truncates long context.
     marker = load_pro_mode_marker()
-    if marker is not None:
-        pieces.append(pro_mode_reminder(marker))
-
+    reminder = pro_mode_reminder(marker).strip() + "\n\n" if marker is not None else ""
+    pieces = [piece for piece in (reminder, index_context(MAX_CONTEXT_CHARS - len(reminder))) if piece]
     if not pieces:
         return 0
 
-    out = {
-        "hookSpecificOutput": {
-            "hookEventName": "SessionStart",
-            "additionalContext": "".join(pieces),
-        }
-    }
-    print(json.dumps(out, ensure_ascii=False))
+    if common.claim_event(event.get("session_id"), "SessionStart", str(event.get("source", ""))):
+        common.emit_context("SessionStart", "".join(pieces))
     return 0
 
 

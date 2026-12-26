@@ -6,17 +6,27 @@ allowed-tools: shell.exec, file.read, file.write, file.edit, file.glob, search.g
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/commands/legal-update.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # /legal-update
 
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
+
 Aktualisiere Rechts-KB-Inhalte gegen Primaerquellen.
+
+## Schreibziel pruefen (vor der ersten Aenderung)
+
+Enthaelt der Plugin-Ordner `${CODEX_PLUGIN_ROOT}` den Pfadteil `plugins/cache` (unter Windows `plugins\cache`), laeuft das installierte Plugin. Gib dann vor der ersten Aenderung diesen Hinweis aus und frage, ob du trotzdem fortfahren sollst:
+
+> Aenderungen an der Knowledge Base landen im Plugin-Cache und gehen beim naechsten Plugin-Update verloren. Fuer dauerhafte KB-Pflege klone das Repo `FutureRootsDE/legal-audit-de`, fuehre `/legal-update` dort aus und reiche die Aenderung als Pull Request ein.
+
+In einem Klon des Repos entfaellt der Hinweis.
 
 ## Pro-Mode-Awareness (vor jedem Subagent-Dispatch beachten)
 
 Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder
-`scripts/legal-audit-pro-mode.py status --json` `any_enabled: true` zeigt, dann
-**dispatche `legal-researcher-pro` statt `legal-researcher`**. Default bleibt 1M.
+`python "${CODEX_PLUGIN_ROOT}/scripts/legal-audit-pro-mode.py" status --json` `any_enabled: true` zeigt, dann
+**dispatche `legal-researcher-pro` statt `legal-researcher`**.
 
 ## Modi
 
@@ -24,7 +34,12 @@ Wenn der SessionStart-Hook einen "PRO-MODE AKTIV"-Block eingespielt hat oder
 Aktualisiere genau eine KB-Datei (z.B. `/legal-update tdddg`).
 
 ### `/legal-update --stale-only`
-Finde alle Dateien, deren `verifiziert-am:` 90 Tage oder aelter ist (fehlt das Feld, zaehlt `aktualisiert:`), und aktualisiere alle. Massgeblich ist die Verifikation, nicht die letzte Bearbeitung. Dateien mit `teilverifiziert-am:` sind ein eigener Zustand ("teilverifiziert"), gelten nie als frisch und werden nicht von `--stale-only` erfasst, sondern einzeln per `/legal-update <slug>` vervollstaendigt.
+Finde alle Dateien, deren `verifiziert-am:` aelter als 90 Tage ist, fehlt oder ungueltig ist, und aktualisiere alle. Massgeblich ist allein die vollstaendige Verifikation: weder `aktualisiert:` (letzte Bearbeitung) noch `teilverifiziert-am:` (Teilpruefung) ersetzen sie. Teilverifizierte Dateien mit aktuellem `verifiziert-am:` werden nicht erfasst; vervollstaendige sie einzeln per `/legal-update <slug>`.
+
+Die Liste liefert `kb.stale_files` aus:
+```bash
+python "${CODEX_PLUGIN_ROOT}/scripts/legal-status.py" --json --verbose
+```
 
 ### `/legal-update --all`
 Aktualisiere alle KB-Dateien (nur bewusst nutzen — toolintensiv).
@@ -35,19 +50,19 @@ Scant die KB nach `<<VERIFIKATION AUSSTEHEND>>`- und `<<UNVERIFIZIERT>>`-Platzha
 **Ablauf:**
 1. Liste aller Platzhalter ermitteln:
    ```bash
-   python "${CODEX_PROJECT_DIR}/scripts/find-placeholders.py" --json
+   python "${CODEX_PLUGIN_ROOT}/scripts/find-placeholders.py" --json
    ```
-2. Dispatch `legal-researcher`-Agent (Opus 4.7 [1M] — bei aktivem Pro-Mode: `legal-researcher-pro`) mit der Platzhalter-Liste als Input.
+2. Dispatch `legal-researcher`-Agent (bei aktivem Pro-Mode: `legal-researcher-pro`) mit der Platzhalter-Liste als Input.
 3. Agent recherchiert jeden Platzhalter gegen Tier-1-Primaerquelle und ersetzt ihn durch das verifizierte Zitat (oder bestaetigt Ausstehend-Status mit Begruendung).
 4. Frontmatter-Updates pro Datei, Log-Eintrag in `.claude/logs/kb-updates.log`.
 
 **User-Bestaetigung:** Vor jedem Edit zeigt der Agent den konkreten Diff und bittet um OK. Das schuetzt vor versehentlichen Massenaenderungen.
 
-**Optionaler Vorab-Schritt:** `python "${CODEX_PROJECT_DIR}/scripts/verify-citations.py" --only-pending` prueft die Bundesgerichts-Aktenzeichen mit Marker vorab gegen die Rechtsinformations-API des Bundes (optional, Testphase, nur sieben Bundesgerichte). Treffer liefern ECLI und Datum als Primaerbeleg; "kein Treffer" ist kein Gegenbeweis, und ein API-Ausfall ersetzt nie die Tier-1-Kaskade.
+**Optionaler Vorab-Schritt:** `python "${CODEX_PLUGIN_ROOT}/scripts/verify-citations.py" --only-pending` prueft die Bundesgerichts-Aktenzeichen mit Marker vorab gegen die Rechtsinformations-API des Bundes (optional, Testphase, nur sieben Bundesgerichte). Treffer liefern ECLI und Datum als Primaerbeleg; "kein Treffer" ist kein Gegenbeweis, und ein API-Ausfall ersetzt nie die Tier-1-Kaskade.
 
 ## Ablauf pro Datei
 
-1. **Dispatch `legal-researcher`-Agent** (Opus 4.7 [1M] — bei aktivem Pro-Mode: `legal-researcher-pro`) mit:
+1. **Dispatch `legal-researcher`-Agent** (bei aktivem Pro-Mode: `legal-researcher-pro`) mit:
    - Zielthema / Gesetzestext / Urteil
    - Aktuelle YAML-Frontmatter-Felder (quelle-primaer, verifiziert-am)
    - Auftrag: "Pruefe die unten stehende Datei gegen die Primaerquelle. Liste alle Abweichungen (Paragraphen-Aenderungen, neue Urteile, Aufhebungen, Behoerden-Beschluesse)."
@@ -87,9 +102,9 @@ Alle in der geupdateten Datei zitierten Paragraphen / Aktenzeichen muessen vom `
 
 ## Agent-Marker (Default-Modus vs. Pro-Mode)
 
-| Default (1M-Kontext) | Pro-Mode (Standard-Kontext) |
+| Default | Pro-Mode (kontextsparend) |
 |---|---|
 | `legal-researcher`  | `legal-researcher-pro`  |
 
-Pro-Mode aktivieren: `python3 scripts/legal-audit-pro-mode.py enable`. Bei sehr
+Pro-Mode aktivieren: `python "${CODEX_PLUGIN_ROOT}/scripts/legal-audit-pro-mode.py" enable`. Bei sehr
 grosser Platzhalter-Liste arbeite sie in mehreren Dispatches je Datei ab.

@@ -268,8 +268,12 @@ def _review_question(r: DerivedResult) -> str:
     return _e(_get(r.data, "review_question") or "")
 
 
+def _lawyer_paragraph() -> str:
+    return f'<p class="lawyer">{_e(T.LAWYER_SENTENCE)}</p>'
+
+
 def _lawyer(r: DerivedResult) -> str:
-    return f'<p class="lawyer">{_e(T.LAWYER_SENTENCE)}</p>' if r.status == "defect" else ""
+    return _lawyer_paragraph() if r.status == "defect" else ""
 
 
 def _observed(r: DerivedResult) -> str:
@@ -476,7 +480,8 @@ def _post_checks(document: str, model: ReportModel) -> None:
     if refs:
         raise RuntimeError(f"report.html enthält externe Referenzen: {', '.join(refs[:5])}")
     expected = 2 * model.counts.get("defect", 0)
-    found = document.count(T.LAWYER_SENTENCE)
+    # Count the generated element: escaped input text may quote the same sentence (e.g. from the checked website).
+    found = document.count(_lawyer_paragraph())
     if found != expected:
         raise RuntimeError(f"Anwaltsempfehlung {found}-mal statt {expected}-mal (zweimal je Auffällig)")
     issues = check_texts(template_text_items(), load_forbidden_phrases())

@@ -2,15 +2,15 @@
 """
 legal-audit-de Pro-Mode Toggle.
 
-Schaltet die Plugin-Agents zwischen 1M-Kontext-Default (Max/Team/Enterprise)
-und Standard-Kontext-Pro-Mode (Pro-Abo) um, ohne dabei Agent-Files zu
-mutieren. Toggle setzt ausschliesslich einen Marker im user-scope
+Schaltet die Plugin-Agents zwischen Default und kontextsparendem Pro-Mode
+(`-pro`-Varianten) um, ohne dabei Agent-Files zu mutieren. Toggle setzt ausschliesslich einen Marker im user-scope
 Persistenz-Verzeichnis der jeweiligen Plattform:
 
-  Claude Code: ${CLAUDE_PLUGIN_DATA}/pro-mode.json
-               (= ~/.claude/plugins/data/<plugin-id>/pro-mode.json)
-               Fallback wenn CLAUDE_PLUGIN_DATA unset:
-               ~/.claude/legal-audit-de-pro-mode.json
+  Claude Code: ~/.claude/legal-audit-de-pro-mode.json
+               Nur wenn CLAUDE_PLUGIN_DATA in der Umgebung steht, stattdessen
+               ${CLAUDE_PLUGIN_DATA}/pro-mode.json. Claude Code exportiert die
+               Variable an Hooks, nicht an Bash-Aufrufe aus Befehlen; der
+               SessionStart-Hook liest deshalb beide Pfade.
   Codex CLI:   ~/.codex/legal-audit-de-pro-mode.json
   Copilot CLI: ~/.copilot/legal-audit-de-pro-mode.json
 
@@ -28,7 +28,7 @@ Flags (status):
 Exit codes:
   0  Erfolg, oder Status konsistent
   2  Status inkonsistent (Marker existiert auf einer Plattform, nicht auf anderer)
-  1  Fehler (I/O, JSON-Parsing)
+  1  Fehler (I/O, JSON-Parsing, kein Home-Verzeichnis)
 """
 import argparse
 import json
@@ -43,20 +43,34 @@ MARKER_FILENAME = "pro-mode.json"
 FALLBACK_FILENAME = "legal-audit-de-pro-mode.json"
 
 
+class NoHomeDirectoryError(RuntimeError):
+    """Neither the environment nor the system names a home directory."""
+
+
+def home_dir() -> Path:
+    try:
+        return Path.home()
+    except RuntimeError as exc:
+        raise NoHomeDirectoryError(
+            "Kein Home-Verzeichnis gefunden. Setze HOME (unter Windows USERPROFILE) "
+            "und starte den Befehl erneut."
+        ) from exc
+
+
 def claude_marker_path() -> Path:
     plugin_data = os.environ.get("CLAUDE_PLUGIN_DATA")
     if plugin_data:
         return Path(plugin_data) / MARKER_FILENAME
-    return Path.home() / ".claude" / FALLBACK_FILENAME
+    return home_dir() / ".claude" / FALLBACK_FILENAME
 
 
 def codex_marker_path() -> Path:
-    codex_home = os.environ.get("CODEX_HOME") or (Path.home() / ".codex")
+    codex_home = os.environ.get("CODEX_HOME") or (home_dir() / ".codex")
     return Path(codex_home) / FALLBACK_FILENAME
 
 
 def copilot_marker_path() -> Path:
-    copilot_home = os.environ.get("COPILOT_HOME") or (Path.home() / ".copilot")
+    copilot_home = os.environ.get("COPILOT_HOME") or (home_dir() / ".copilot")
     return Path(copilot_home) / FALLBACK_FILENAME
 
 
@@ -107,11 +121,11 @@ def detect_platforms() -> list[str]:
         parent_root = path.parent
         # Climb to the platform root (~/.claude, ~/.codex, ~/.copilot or the CLAUDE_PLUGIN_DATA root)
         if name == "claude":
-            root = Path(os.environ.get("CLAUDE_PLUGIN_DATA")) if os.environ.get("CLAUDE_PLUGIN_DATA") else Path.home() / ".claude"
+            root = Path(os.environ.get("CLAUDE_PLUGIN_DATA")) if os.environ.get("CLAUDE_PLUGIN_DATA") else home_dir() / ".claude"
         elif name == "codex":
-            root = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+            root = Path(os.environ.get("CODEX_HOME") or home_dir() / ".codex")
         else:
-            root = Path(os.environ.get("COPILOT_HOME") or Path.home() / ".copilot")
+            root = Path(os.environ.get("COPILOT_HOME") or home_dir() / ".copilot")
         if root.exists() or parent_root.exists():
             available.append(name)
     return available
@@ -256,10 +270,18 @@ def cmd_status(args) -> int:
     return exit_code
 
 
+def run_command(args) -> int:
+    if args.cmd == "enable":
+        return cmd_enable(args)
+    if args.cmd == "disable":
+        return cmd_disable(args)
+    return cmd_status(args)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="legal-audit-pro-mode",
-        description="Toggle Pro-Mode (Standard-Kontext statt 1M) fuer legal-audit-de.",
+        description="Toggle Pro-Mode (kontextsparende Agent-Varianten) fuer legal-audit-de.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("enable", help="Pro-Mode aktivieren (Marker setzen)")
@@ -272,14 +294,11 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
-    if args.cmd == "enable":
-        return cmd_enable(args)
-    if args.cmd == "disable":
-        return cmd_disable(args)
-    if args.cmd == "status":
-        return cmd_status(args)
-    parser.print_help(sys.stderr)
-    return 2
+    try:
+        return run_command(args)
+    except NoHomeDirectoryError as exc:
+        print(f"FEHLER: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

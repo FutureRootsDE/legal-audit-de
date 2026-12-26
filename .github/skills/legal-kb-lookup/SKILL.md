@@ -5,9 +5,11 @@ description: Laedt gezielt Knowledge-Base-Chunks zu einem rechtlichen Thema. Nut
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/skills/legal-kb-lookup/SKILL.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # Knowledge-Base Lookup
+
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 On-Demand-Zugriff auf die Rechts-Knowledge-Base.
 
@@ -35,7 +37,7 @@ knowledge/
 ## Suchlogik
 
 1. **Exakter Slug-Match** (Prio-Reihenfolge: themen → gesetze → urteile → checklisten → behoerden → anwaelte-tools)
-2. **Fuzzy-Match** via `Glob("knowledge/**/*<slug>*.md")` wenn kein exakter Treffer
+2. **Fuzzy-Match** via `Glob("${GITHUB_WORKSPACE}/knowledge/**/*<slug>*.md")` wenn kein exakter Treffer
 3. **Fallback:** Liste aus `INDEX.md` zeigen + User nach exakter Auswahl fragen
 
 ## Kontext-Budget
@@ -79,6 +81,6 @@ muss das Skill den Marker vor dem Dispatch eines `legal-*`-Subagents selbst prue
    - `legal-auditor-pro`     statt `legal-auditor`
    - `legal-researcher-pro`  statt `legal-researcher`
    - `legal-text-writer-pro` statt `legal-text-writer`
-3. **Sonst** dispatche die Default-1M-Variante.
+3. **Sonst** dispatche die Default-Variante. Beide Varianten nutzen dasselbe Modell, `-pro` ergaenzt nur das Sparprotokoll.
 
-Aktivieren via: `python3 scripts/legal-audit-pro-mode.py enable`.
+Aktivieren via: `python scripts/legal-audit-pro-mode.py enable`.

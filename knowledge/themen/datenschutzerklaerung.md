@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/
@@ -17,7 +17,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # Datenschutzerklärung — Art. 13 / 14 DSGVO
 
@@ -96,6 +96,7 @@ Zusätzlich: Datenkategorien (Art. 14 Abs. 1 lit. d) und Quelle (Art. 14 Abs. 2 
 - [[themen/drittland-transfer]]
 - [[urteile/bgh-vi-zr-10-24-kontrollverlust]]
 - [[urteile/eug-latombe-dpf]]
+- [[themen/auskunftsanspruch]]
 
 ## Aenderungsvermerk 2026-11-14
 

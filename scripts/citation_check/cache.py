@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import stat
 import tempfile
@@ -27,6 +28,20 @@ def os_error_category(exc: OSError) -> str:
     if isinstance(exc, (FileExistsError, NotADirectoryError, IsADirectoryError)):
         return "Pfad belegt oder falscher Typ"
     return "Ein-/Ausgabefehler"
+
+
+def is_fresh(fetched: object, now: float, ttl_seconds: float, offline: bool) -> bool:
+    """True if `fetched` is a usable timestamp within the time to live (offline: of any age).
+
+    Entries are untrusted: NaN, infinity and integers beyond the float range count as stale.
+    """
+    if isinstance(fetched, bool) or not isinstance(fetched, (int, float)):
+        return False
+    try:
+        age = now - fetched
+    except OverflowError:
+        return False
+    return math.isfinite(age) and age >= -60 and (offline or age <= ttl_seconds)
 
 
 class HitCache:
@@ -80,11 +95,7 @@ class HitCache:
             return None
         if entry["court"] != court or entry["az"] != az:
             return None
-        fetched = entry["fetched_at"]
-        if isinstance(fetched, bool) or not isinstance(fetched, (int, float)):
-            return None
-        age = self.now_epoch() - fetched
-        if age < -60 or (not self.offline and age > self.ttl_seconds):
+        if not is_fresh(entry["fetched_at"], self.now_epoch(), self.ttl_seconds, self.offline):
             return None
         hits = entry["hits"]
         if not isinstance(hits, list):
@@ -154,11 +165,7 @@ class DocCache:
             return None
         if not isinstance(entry, dict) or set(entry) != {"name", "fetched_at", "payload"} or entry["name"] != name:
             return None
-        fetched = entry["fetched_at"]
-        if isinstance(fetched, bool) or not isinstance(fetched, (int, float)):
-            return None
-        age = self._now() - fetched
-        if age < -60 or (not self.offline and age > self.ttl_seconds):
+        if not is_fresh(entry["fetched_at"], self._now(), self.ttl_seconds, self.offline):
             return None
         return entry["payload"]
 

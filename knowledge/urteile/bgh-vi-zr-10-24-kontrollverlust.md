@@ -1,14 +1,14 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
 quelle-primaer: https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/KORE710342024.html
 ecli: ECLI:DE:BGH:2024:181124UVIZR10.24.0
 quellen-sekundaer:
   - https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2024/2024218.html
   - https://curia.europa.eu/juris/liste.jsf?num=C-182/22
 verifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) auf Basis oeffentlicher
@@ -16,7 +16,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # BGH VI ZR 10/24 — Kontrollverlust als immaterieller Schaden (Facebook-Scraping)
 
@@ -136,6 +136,19 @@ Uebrigen wird die Revision zurueckgewiesen.
   rechtsbehelf aus der DSGVO, Mitgliedstaaten duerfen ihn vorsehen; Tenor 2
   bis 4: negative Gefuehle, Verschuldensgrad unbeachtlich, Unterlassungstitel
   mindert den Ersatz nicht.
+- **BGH VI ZR 97/22, Urteil vom 23.06.2026** (ECLI:DE:BGH:2026:230626UVIZR97.22.0;
+  Schlussentscheidung nach EuGH C-655/23): Bewerbernachricht einer Bank ueber
+  ein Online-Portal versehentlich an einen Dritten versandt. Ein immaterieller
+  Schaden liegt spaetestens vor, sobald der Dritte die Daten zur Kenntnis nimmt
+  und zum Anlass einer Rueckfrage beim Betroffenen macht; zudem war die
+  Befuerchtung der Weitergabe hier hinreichend begruendet (Rn. 21). Eine
+  Befuerchtung kann fuer sich genommen Schaden sein, aber nur, wenn sie samt
+  ihren negativen Folgen nachgewiesen ist; die blosse Behauptung genuegt nicht
+  (Rn. 20). Ersatzanspruch dem Grunde nach
+  bejaht, Hoehe an das OLG zurueckverwiesen (Rn. 32). Unterlassungsanspruch nur
+  nach nationalem Recht (§ 1004 Abs. 1 Satz 2, § 823 BGB) denkbar und hier
+  mangels Wiederholungsgefahr verneint: einmalige Sondersituation,
+  Bewerbungsverfahren abgeschlossen (Rn. 26, 28, 29).
 - **EuGH C-526/24, 19.03.2026** (ECLI:EU:C:2026:216); Einzelheiten siehe
   [[urteile/bgh-google-fonts]].
 
@@ -178,3 +191,8 @@ Uebrigen wird die Revision zurueckgewiesen.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2):
   Abschnitt Folgeentscheidungen (BGH VI ZR 109/23, EuGH C-655/23 und
   C-526/24) ergaenzt; Unterlassungsfrage durch EuGH C-655/23 geklaert.
+- **2026-12-25**: BGH VI ZR 97/22 (23.06.2026) unter Folgeentscheidungen
+  ergaenzt; Volltext ueber die Rechtsinformations-API des Bundes gelesen
+  (KORE310212026).
+- **2026-12-26**: Aussage zur begruendeten Befuerchtung in BGH VI ZR 97/22 um die
+  Nachweisanforderung (Rn. 20) berichtigt.

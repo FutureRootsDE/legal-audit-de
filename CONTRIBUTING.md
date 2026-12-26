@@ -68,14 +68,14 @@ Nach jeder Änderung an einem Standard-Agenten (`legal-auditor`, `legal-research
 
 ```bash
 # Pro-Mode-Varianten neu generieren (-pro-Dateien sind deterministisch abgeleitet)
-python3 scripts/sync-pro-variants.py --apply
+python scripts/sync-pro-variants.py --apply
 
 # Alle Plattform-Adapter (Codex, Copilot) synchronisieren
-python3 scripts/sync-platforms.py --apply
+python scripts/sync-platforms.py --apply
 
 # Im CI geprüft via:
-python3 scripts/sync-pro-variants.py --check
-python3 scripts/sync-platforms.py --check
+python scripts/sync-pro-variants.py --check
+python scripts/sync-platforms.py --check
 ```
 
 Wenn du nur den Pro-Mode-Protokoll-Block ändern möchtest: dieser steht in `scripts/sync-pro-variants.py` (`PRO_PROTOCOL_BLOCK`), nicht in den Agent-Dateien.
@@ -99,11 +99,11 @@ pip install -r requirements.txt  # falls vorhanden
 
 # Hooks testbar?
 python .claude/hooks/session_start.py
-python .claude/hooks/prompt_submit.py <<< "test prompt about cookies"
+python .claude/hooks/prompt_submit.py <<< '{"prompt": "test prompt about cookies"}'
 
 # Scripts ausprobieren
-python3 scripts/legal-status.py
-python3 scripts/find-placeholders.py
+python scripts/legal-status.py
+python scripts/find-placeholders.py
 ```
 
 ## Commit-Message-Konvention

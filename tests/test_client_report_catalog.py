@@ -11,6 +11,7 @@ from pathlib import Path
 
 import support  # noqa: F401  (puts scripts/ on sys.path)
 from client_report.catalog import (
+    PLUGIN_ROOT,
     APPLICABILITY_KEYS,
     AREA_ORDER,
     DEFAULT_CATALOG_PATH,
@@ -69,7 +70,7 @@ class CatalogFile(unittest.TestCase):
 
     def test_types(self):
         self.assertIsInstance(self.cat, Catalog)
-        self.assertEqual(self.cat.version, "2026.11-1")
+        self.assertEqual(self.cat.version, "2026.12-1")
         for e in self.cat.entries:
             self.assertIsInstance(e, CatalogEntry)
             self.assertTrue(e.legal_basis)
@@ -141,10 +142,22 @@ class CatalogFile(unittest.TestCase):
     def test_max_status_notice_entries(self):
         # SHOP-07: outdated OS platform link; FRM-02 and SEC-02 to SEC-06 and SEC-08: Art. 32 DSGVO only
         # asks for appropriate measures, so a missing header, cookie attribute or form notice is a fact,
-        # never a ✕ on its own.
-        expected = {"SHOP-07", "FRM-02", "SEC-02", "SEC-03", "SEC-04", "SEC-05", "SEC-06", "SEC-08"}
+        # never a ✕ on its own. SHOP-05: the duty normally arises with the contract (BGH I ZR 243/25), and a
+        # passive check never sees the area behind a login.
+        expected = {"SHOP-05", "SHOP-07", "FRM-02", "SEC-02", "SEC-03", "SEC-04", "SEC-05", "SEC-06", "SEC-08"}
         self.assertEqual({e.id for e in self.cat.entries if e.max_status}, expected)
         self.assertTrue(all(self.cat.by_id[i].max_status == "notice" for i in expected))
+
+    def test_shop05_records_public_visibility_only(self):
+        entry = self.cat.by_id["SHOP-05"]
+        for text in ("öffentlich zugänglichen Seiten", "höchstens als Hinweis mit Prüffrage", "mit bestehendem Vertrag"):
+            self.assertIn(text, entry.description)
+        # The reference must lead to the section on § 312k BGB and to the sentence on when the duty arises.
+        rel, _, lines = entry.legal_basis[0].kb_ref.partition(":")
+        kb_lines = (PLUGIN_ROOT / "knowledge" / rel).read_text(encoding="utf-8").splitlines()
+        heading, sentence = (kb_lines[int(n) - 1] for n in lines.split(","))
+        self.assertTrue(heading.startswith("### § 312k BGB"), heading)
+        self.assertIn("I ZR 243/25", sentence)
 
     def test_review_findings_2026_11_17(self):
         by = self.cat.by_id

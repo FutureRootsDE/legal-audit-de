@@ -6,9 +6,11 @@ allowed-tools: bash, view, glob
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/commands/legal-kb.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # /legal-kb
+
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Laedt explizit eine oder mehrere KB-Dateien zum Thema `$ARGUMENTS` und zeigt sie an.
 
@@ -17,14 +19,14 @@ Laedt explizit eine oder mehrere KB-Dateien zum Thema `$ARGUMENTS` und zeigt sie
 1. **Slug-Normalisierung:** `$ARGUMENTS` → lowercase, Bindestriche statt Spaces.
 
 2. **Suche in dieser Prioritaet:**
-   1. `knowledge/themen/<slug>.md`
-   2. `knowledge/gesetze/<slug>.md`
-   3. `knowledge/urteile/<slug>.md`
-   4. `knowledge/checklisten/<slug>.md`
-   5. `knowledge/behoerden/<slug>.md`
-   6. `knowledge/anwaelte-tools/<slug>.md`
+   1. `${GITHUB_WORKSPACE}/knowledge/themen/<slug>.md`
+   2. `${GITHUB_WORKSPACE}/knowledge/gesetze/<slug>.md`
+   3. `${GITHUB_WORKSPACE}/knowledge/urteile/<slug>.md`
+   4. `${GITHUB_WORKSPACE}/knowledge/checklisten/<slug>.md`
+   5. `${GITHUB_WORKSPACE}/knowledge/behoerden/<slug>.md`
+   6. `${GITHUB_WORKSPACE}/knowledge/anwaelte-tools/<slug>.md`
 
-3. **Fuzzy-Match** (wenn exakter Treffer fehlt): `Glob("knowledge/**/*<slug>*.md")` mit `-i`, zeige Treffer + bitte User um Auswahl.
+3. **Fuzzy-Match** (wenn exakter Treffer fehlt): `Glob("${GITHUB_WORKSPACE}/knowledge/**/*<slug>*.md")`, zeige Treffer + bitte User um Auswahl.
 
 4. **Ausgabe:**
    - Dateipfad
@@ -33,7 +35,7 @@ Laedt explizit eine oder mehrere KB-Dateien zum Thema `$ARGUMENTS` und zeigt sie
    - Cross-Refs (Siehe-auch-Links) als anklickbare Liste
 
 5. **Wenn kein Treffer:** Schlage vor:
-   - Aehnliche verfuegbare Slugs (aus INDEX.md)
+   - Aehnliche verfuegbare Slugs (aus `${GITHUB_WORKSPACE}/knowledge/INDEX.md`)
    - `/legal-update <slug>` zur Erstellung des fehlenden Artikels
 
 ## Output-Limit

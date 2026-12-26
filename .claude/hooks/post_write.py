@@ -2,105 +2,110 @@
 """
 PostToolUse-Hook fuer legal-audit-de.
 
-Prueft nach Write/Edit auf Dateien unterhalb docs/legal-audit/, knowledge/, audits/, templates/:
+Prueft nach Write/Edit .md-Dateien unter docs/legal-audit/ (in jedem Projekt) sowie
+unter knowledge/, audits/ und templates/ eines legal-audit-de-Workspace:
   1. Disclaimer-Block ist am Dateianfang vorhanden (Haftungsausschluss + Keine Rechtsberatung)
   2. Finding-IDs (F-NNN) sind eindeutig (nur fuer LegalAudit.md-Dateien)
 
 Output:
-  - Warnung via stderr wenn Disclaimer fehlt (non-blocking).
-  - Exit 2 (blocking) bei doppelten Finding-IDs.
+  - Hinweis an Claude per JSON (additionalContext, Exit 0), wenn der Disclaimer fehlt.
+    stderr mit Exit 0 wuerde Claude laut Hook-Doku nie sehen.
+  - Exit 2 mit Meldung auf stderr bei doppelten Finding-IDs.
 """
-import json
+from __future__ import annotations
+
 import os
 import re
 import sys
+from collections import Counter
+from pathlib import Path
 
+sys.dont_write_bytecode = True  # keep the plugin directory clean
 
-RELEVANT_PATH_PATTERNS = [
-    re.compile(r"docs[\\/]legal-audit[\\/].+\.md$"),
-    re.compile(r"knowledge[\\/].+\.md$"),
-    re.compile(r"templates[\\/].+\.md$"),
-    re.compile(r"audits[\\/].+\.md$"),
-]
+import _hook_common as common  # noqa: E402
+
+AUDIT_OUTPUT = re.compile(r"(?:^|/)docs/legal-audit/.+\.md$")
+WORKSPACE_DIRS = frozenset({"knowledge", "templates", "audits"})
 
 # Meta-Dateien (READMEs, INDEX, Tool-Kataloge) sind keine juristisch
 # substantiellen KB-Inhalte. Spiegelt die Ausschluss-Liste aus
 # .github/workflows/validate.yml (disclaimer-check Job).
-DISCLAIMER_EXEMPT_PATTERNS = [
-    re.compile(r"(?:^|/)README(?:\.[^./]+)?\.md$", re.IGNORECASE),
-    re.compile(r"(?:^|/)INDEX\.md$", re.IGNORECASE),
-    re.compile(r"tool-katalog\.md$", re.IGNORECASE),
-]
+DISCLAIMER_EXEMPT = re.compile(r"(?:^|/)(?:README(?:\.[^./]+)?|INDEX|tool-katalog)\.md$", re.IGNORECASE)
 
 DISCLAIMER_HEAD = re.compile(r"Haftungsausschluss", re.IGNORECASE)
 DISCLAIMER_BODY = re.compile(r"Keine\s+Rechtsberatung", re.IGNORECASE)
+DISCLAIMER_MAX_LINES = 40
+FINDING_ID = re.compile(r"^## Finding (F-\d{3,}\w*)", re.MULTILINE)  # whole token: F-100 is not F-1000
+
+
+def target_path(event: dict) -> Path | None:
+    """The written file; relative paths belong to the cwd of the event."""
+    tool_input = event.get("tool_input")
+    file_path = tool_input.get("file_path") if isinstance(tool_input, dict) else None
+    if not isinstance(file_path, str) or not file_path or "\0" in file_path:
+        return None
+    base = event.get("cwd")
+    path = Path(os.path.abspath(os.path.join(base if isinstance(base, str) else "", file_path)))
+    return path if path.is_file() else None
+
+
+def is_workspace(directory: Path) -> bool:
+    """A legal-audit-de checkout; other projects have their own templates/ or knowledge/."""
+    return (directory / "knowledge" / "INDEX.md").is_file() and (
+        directory / ".claude" / "hooks" / "triggers.json"
+    ).is_file()
+
+
+def is_relevant(path: Path) -> bool:
+    normalized = path.as_posix()
+    if not normalized.endswith(".md") or DISCLAIMER_EXEMPT.search(normalized):
+        return False
+    if AUDIT_OUTPUT.search(normalized):
+        return True
+    return any(
+        parent.name in WORKSPACE_DIRS and is_workspace(parent.parent) for parent in path.parents
+    )
+
+
+def disclaimer_warning(path: Path, text: str) -> str | None:
+    head = "\n".join(text.splitlines()[:DISCLAIMER_MAX_LINES])
+    if DISCLAIMER_HEAD.search(head) and DISCLAIMER_BODY.search(head):
+        return None
+    template = common.plugin_root() / "templates" / "disclaimer-block.md"
+    return (
+        f"[legal-audit-de] WARNUNG: In {path} fehlt der verpflichtende Disclaimer-Block "
+        f"(Haftungsausschluss + Keine Rechtsberatung) in den ersten {DISCLAIMER_MAX_LINES} Zeilen. "
+        f"Vorlage: {template.as_posix()}"
+    )
+
+
+def duplicate_ids(path: Path, text: str) -> list[str]:
+    if path.name != "LegalAudit.md":
+        return []
+    return sorted(fid for fid, count in Counter(FINDING_ID.findall(text)).items() if count > 1)
 
 
 def main() -> int:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
-    if hasattr(sys.stderr, "reconfigure"):
-        sys.stderr.reconfigure(encoding="utf-8")
-
+    common.use_utf8_streams()
+    path = target_path(common.read_event())
+    if path is None or not is_relevant(path):
+        return 0
     try:
-        data = json.loads(sys.stdin.read() or "{}")
-    except Exception:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        common.warn(f"{path} nicht lesbar: {exc}")
         return 0
 
-    file_path = (data.get("tool_input") or {}).get("file_path") or ""
-    if not file_path or not os.path.isfile(file_path):
-        return 0
-
-    normalized = file_path.replace("\\", "/")
-    if not any(p.search(normalized) for p in RELEVANT_PATH_PATTERNS):
-        return 0
-    if any(p.search(normalized) for p in DISCLAIMER_EXEMPT_PATTERNS):
-        return 0
-
-    try:
-        with open(file_path, "r", encoding="utf-8") as f:
-            first_lines = "".join(f.readlines()[:40])
-    except Exception:
-        return 0
-
-    # Check 1: Disclaimer-Block
-    if not DISCLAIMER_HEAD.search(first_lines) or not DISCLAIMER_BODY.search(first_lines):
-        print(
-            f"[legal-audit-de] WARNUNG: {file_path} fehlt der verpflichtende "
-            f"Disclaimer-Block (Haftungsausschluss + Keine Rechtsberatung) "
-            f"in den ersten 40 Zeilen.",
-            file=sys.stderr,
-        )
-        print(
-            "[legal-audit-de] Template: templates/disclaimer-block.md",
-            file=sys.stderr,
-        )
-        # Non-blocking warning.
-
-    # Check 2: Finding-ID-Uniqueness (nur LegalAudit.md)
-    if file_path.endswith("LegalAudit.md"):
-        try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                text = f.read()
-        except Exception:
-            return 0
-
-        ids = re.findall(r"^## Finding (F-\d{3})", text, flags=re.MULTILINE)
-        seen = set()
-        dupes = set()
-        for fid in ids:
-            if fid in seen:
-                dupes.add(fid)
-            seen.add(fid)
-
-        if dupes:
-            print(
-                f"[legal-audit-de] FEHLER: {file_path} enthaelt doppelte "
-                f"Finding-IDs: {sorted(dupes)}",
-                file=sys.stderr,
-            )
-            return 2
-
+    warning = disclaimer_warning(path, text)
+    duplicates = duplicate_ids(path, text)
+    if duplicates:
+        # Exit 2 discards stdout, so both messages go to stderr.
+        if warning:
+            print(warning, file=sys.stderr)
+        common.warn(f"FEHLER: {path} enthaelt doppelte Finding-IDs: {', '.join(duplicates)}")
+        return 2
+    if warning:
+        common.emit_context("PostToolUse", warning)
     return 0
 
 

@@ -65,7 +65,7 @@ class FindPlaceholdersScript(unittest.TestCase):
             kb = Path(tmp) / "knowledge" / "themen"
             kb.mkdir(parents=True)
             (kb / "t.md").write_text(text, encoding="utf-8")
-            env = {**os.environ, "CLAUDE_PROJECT_DIR": tmp}
+            env = {**os.environ, "LEGAL_AUDIT_PLUGIN_ROOT": tmp}
             return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True,
                                   encoding="utf-8", env=env)
 

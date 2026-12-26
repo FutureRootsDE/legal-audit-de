@@ -1,11 +1,11 @@
 ---
-aktualisiert: 2026-11-17
+aktualisiert: 2026-12-26
+quelle-primaer: https://www.gesetze-im-internet.de/bgb/__312j.html
 gilt-fuer: WooCommerce, Shopware 6, Shopify, Magento, PrestaShop, JTL
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-17
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) erstellt. Es ist
@@ -13,7 +13,7 @@ geltungsbereich: [DE, EU]
 > vor Launch zwingend Pruefung durch einen Fachanwalt fuer IT-/E-Commerce-Recht
 > oder ein Schutzpaket (z.B. IT-Recht Kanzlei Muenchen).
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Audit-Checkliste: E-Commerce-Shop
 
@@ -98,10 +98,10 @@ Besonderheit Shop: **Warenkorb-Cookie ist technisch notwendig** (kein Consent). 
 - [ ] Ausnahmen vom Widerrufsrecht konkret aufgelistet (§ 312g Abs. 2 BGB, z. B. Nr. 1, Nr. 3, Nr. 6); Erloeschen bei digitalen Inhalten nach § 356 Abs. 6 BGB und bei Dienstleistungen nach § 356 Abs. 5 BGB
 - [ ] Bestaetigungs-Mail nach Kauf enthaelt Widerrufsbelehrung in **Textform** (nicht nur Link!)
 - [ ] **Elektronische Widerrufsfunktion nach § 356a BGB** (gesetze-im-internet.de/bgb/__356a.html) bei allen Fernabsatzvertraegen, die ueber eine Online-Benutzeroberflaeche geschlossen werden (nicht nur Finanzdienstleistungen): Pflichtschaltflaeche "Vertrag widerrufen" (oder eine andere gleichbedeutende eindeutige Formulierung) waehrend der gesamten Widerrufsfrist erreichbar + Bestaetigungsschaltflaeche "Widerruf bestaetigen" (oder eine andere gleichbedeutende eindeutige Formulierung) + Eingangsbestaetigung auf dauerhaftem Datentraeger inkl. Datum und Uhrzeit (§ 356a Abs. 1-4 BGB); anzuwenden seit **19.06.2026** (Umsetzung RL (EU) 2023/2673, CELEX:32023L2673; Fundstelle BGBl. 2026 I Nr. 28, Inkrafttreten nach Art. 10 Abs. 1); gilt fuer alle Online-Fernabsatzvertraege einschliesslich Finanzdienstleistungen — Severity CRIT bei B2C-Shop ohne Widerrufsbutton
-- [ ] **Harmonisierte Mitteilung und Garantie-Label nach DVO (EU) 2025/1960** (ABl. L 2025/1960 vom 02.10.2025), gilt ab **27.09.2026** (Art. 3 DVO); deutsche Umsetzung in Art. 246a § 1 Abs. 1 Satz 1 Nr. 11 und 11a EGBGB sowie § 312j Abs. 2 BGB, Fundstelle BGBl. 2026 I Nr. 28, in Kraft seit 27.09.2026 (Art. 10 Abs. 3 des Gesetzes, BGBl. 2026 I Nr. 28):
+- [ ] **Harmonisierte Mitteilung und Garantie-Label nach DVO (EU) 2025/1960** (ABl. L 2025/1960 vom 02.10.2025), gilt seit **27.09.2026** (Art. 3 DVO); deutsche Umsetzung in Art. 246a § 1 Abs. 1 Satz 1 Nr. 11 und 11a EGBGB sowie § 312j Abs. 2 BGB, Fundstelle BGBl. 2026 I Nr. 28, in Kraft seit 27.09.2026 (Art. 10 Abs. 3 des Gesetzes, BGBl. 2026 I Nr. 28):
   - **Harmonisierte Mitteilung zum gesetzlichen Gewaehrleistungsrecht** nach Art. 1 mit Anhang I DVO in den vorvertraglichen Informationen, "in hervorgehobener Weise" (Art. 246a § 1 Abs. 1 Satz 1 Nr. 11 EGBGB); online farbig darzustellen
   - **Garantie-Label (GARAN-Label)** nach Art. 2 mit Anhang II DVO (Art. 246a § 1 Abs. 1 Satz 1 Nr. 11a EGBGB), zusaetzlich unmittelbar vor der Bestellung (§ 312j Abs. 2 BGB); nur anzugeben, wenn der Hersteller eine gewerbliche Haltbarkeitsgarantie ohne zusaetzliche Kosten fuer die gesamte Ware mit einer Dauer von mehr als 2 Jahren gewaehrt und diese Informationen dem Unternehmer zur Verfuegung stellt (Art. 246a § 1 Abs. 1 Satz 1 Nr. 11a EGBGB); online farbig darzustellen; das Label darf eingeklappt (geschachtelt) erscheinen, muss sich aber beim ersten Klick, Hover oder Tippen vollstaendig oeffnen (Anhang II DVO)
-  - Ausblick, kein Pruefpunkt: Die PPWR VO (EU) 2025/40 gilt ab 12.08.2026; die Online-Kennzeichnungsinformation nach Art. 12 Abs. 5 greift erst ab 12.08.2028 oder spaeter und ist auf der Website derzeit nicht pruefbar
+  - Ausblick, kein Pruefpunkt: Die PPWR VO (EU) 2025/40 gilt seit 12.08.2026; die Online-Kennzeichnungsinformation nach Art. 12 Abs. 5 greift erst ab 12.08.2028 oder spaeter und ist auf der Website derzeit nicht pruefbar
 - [ ] [[themen/widerrufsbelehrung]]
 
 ### Button-Loesung (§ 312j Abs. 3 BGB)
@@ -111,7 +111,7 @@ Besonderheit Shop: **Warenkorb-Cookie ist technisch notwendig** (kein Consent). 
 - [ ] **BGH, Urt. v. 09.10.2025, I ZR 159/24** (ECLI:DE:BGH:2025:091025UIZR159.24.0): Bei Verstoss gegen § 312j Abs. 3 BGB ist der Vertrag nach § 312j Abs. 4 BGB nicht schwebend, sondern endgueltig unwirksam; ein Neuabschluss ist durch Bestaetigung nach § 141 BGB moeglich. Den Pflichtwortlaut der Schaltflaeche regelt § 312j Abs. 3 Satz 2 BGB, nicht dieses Urteil.
 - [ ] Checkout-Seite: Wesentliche Produktmerkmale, Gesamtpreis, Versand, Laufzeit unmittelbar vor dem Button (§ 312j Abs. 2 BGB)
 - [ ] **Abo-Fallen** (Art. 246a § 1 Abs. 1 Satz 1 Nr. 8, 14, 15 EGBGB i. V. m. § 312j Abs. 2 BGB): bei wiederkehrenden Leistungen Mindestlaufzeit + Gesamtkosten transparent
-- [ ] **Kuendigungsbutton § 312k BGB** bei Abo-/Dauerschuldverhaeltnissen mit Verbrauchern: Schaltflaeche "Vertraege hier kuendigen" (oder gleichwertig) auf der Website + Bestaetigungsseite mit Button "jetzt kuendigen", staendig verfuegbar und leicht zugaenglich (§ 312k Abs. 2 BGB); Bestaetigung der Kuendigung sofort auf elektronischem Wege in Textform (§ 312k Abs. 4 BGB); Folge bei Verstoss: jederzeitige fristlose Kuendigung durch Verbraucher moeglich (§ 312k Abs. 6 BGB); anzuwenden seit 01.07.2022 (Gesetz fuer faire Verbrauchervertraege); nicht fuer Webseiten, die Finanzdienstleistungen betreffen, und nicht fuer Vertraege ueber Finanzdienstleistungen (§ 312k Abs. 1 Satz 2 Nr. 2 BGB) — Severity CRIT
+- [ ] **Kuendigungsbutton § 312k BGB** bei Abo-/Dauerschuldverhaeltnissen mit Verbrauchern: Schaltflaeche "Vertraege hier kuendigen" (oder gleichwertig) auf der Website + Bestaetigungsseite mit Button "jetzt kuendigen", staendig verfuegbar und leicht zugaenglich (§ 312k Abs. 2 BGB); Bestaetigung der Kuendigung sofort auf elektronischem Wege in Textform (§ 312k Abs. 4 BGB); Folge bei Verstoss: jederzeitige fristlose Kuendigung durch Verbraucher moeglich (§ 312k Abs. 6 BGB); anzuwenden seit 01.07.2022 (Gesetz fuer faire Verbrauchervertraege); nicht fuer Webseiten, die Finanzdienstleistungen betreffen, und nicht fuer Vertraege ueber Finanzdienstleistungen (§ 312k Abs. 1 Satz 2 Nr. 2 BGB). Die Pflicht entsteht grundsaetzlich erst mit Abschluss eines solchen Vertrags (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 3); auf der Website muessen beide Schaltflaechen und die Bestaetigungsseite nach der Gesetzesbegruendung jederzeit ohne vorherige Anmeldung erreichbar sein (BT-Drs. 19/30840, S. 18, zu § 312k Abs. 2 Satz 4 BGB); zur App siehe [[themen/button-loesung]]. Severity CRIT (eigene Einstufung), wenn sie für Verbraucher mit bestehendem Vertrag fehlt oder für sie auf der Website erst nach einem Login erreichbar ist; sonst Einzelfall
 - [ ] [[themen/button-loesung]]
 
 ### AGB
@@ -140,7 +140,7 @@ Besonderheit Shop: **Warenkorb-Cookie ist technisch notwendig** (kein Consent). 
 
 ## Pass 5: KI-Spezifisch (AI Act-Stufung)
 
-Anwendbarkeit (Stand 2026-11-14, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote ab 02.12.2026), KI-Kompetenz (Art. 4) seit **02.02.2025** (seit 27.07.2026 Verhaltenspflicht), GPAI-Pflichten seit **02.08.2025**, **Art. 50 Transparenz seit 02.08.2026 anwendbar** (Altbestand-Markierung bis 02.12.2026, Art. 111 Abs. 4).
+Anwendbarkeit (Stand 2026-12-25, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote seit 02.12.2026), KI-Kompetenz (Art. 4) seit **02.02.2025** (seit 27.07.2026 Verhaltenspflicht), GPAI-Pflichten seit **02.08.2025**, **Art. 50 Transparenz seit 02.08.2026 anwendbar** (auch fuer Altbestand: Uebergangsfrist fuer die Markierung nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen).
 
 - [ ] **KI-Kompetenz** Art. 4 KI-VO n. F. (seit 27.07.2026 i. d. F. VO (EU) 2026/1744): "Massnahmen ergreifen" zur Unterstuetzung der KI-Kompetenz; **keine Pflicht** zur **Garantie** eines bestimmten Niveaus (Art. 4 Abs. 1 Satz 2 n. F.) — Nachweis geeigneter Foerdermassnahmen fuer Mitarbeiter mit KI-Beruehrung dennoch dokumentieren
 - [ ] KI-Produktempfehlungs-Engine → Einwilligung + ggf. DSFA
@@ -236,7 +236,7 @@ E-Commerce lebt von Trust-Signalen — Abmahn-HOT-Zone. Siehe [[themen/siegel-we
 ### CRIT
 
 - Elektronische Widerrufsfunktion fehlt oder unvollstaendig (§ 356a BGB)
-- Kuendigungsbutton fehlt bei Abo-/Dauerschuldvertraegen (§ 312k Abs. 2 BGB; Folge § 312k Abs. 6 BGB)
+- Kuendigungsbutton fehlt Verbrauchern mit bestehendem Abo-/Dauerschuldvertrag (§ 312k Abs. 2 BGB; Folge § 312k Abs. 6 BGB)
 - 30-Tage-Tiefstpreis-Anzeige fehlt bei reduzierten Artikeln (§ 11 PAngV; EuGH C-330/23; BGH I ZR 183/24)
 - Button-Text "Weiter" oder "Bestaetigen" statt "zahlungspflichtig bestellen" (§ 312j Abs. 3 Satz 2 BGB; Folge: Vertrag endgueltig unwirksam, § 312j Abs. 4 BGB, BGH I ZR 159/24)
 - Widerrufsbelehrung nicht in Bestaetigungs-Mail als Textform mitgeschickt
@@ -295,6 +295,10 @@ E-Commerce lebt von Trust-Signalen — Abmahn-HOT-Zone. Siehe [[themen/siegel-we
 - [[urteile/bgh-cookie-einwilligung]]
 - [[urteile/bgh-inbox-werbung]]
 - [[anwaelte-tools/tools-generatoren]]
+- [[gesetze/cra]]
+- [[gesetze/produkthaftung]]
+- [[gesetze/p2b-vo]]
+- [[themen/automatisierte-entscheidung]]
 
 ---
 
@@ -329,3 +333,8 @@ E-Commerce lebt von Trust-Signalen — Abmahn-HOT-Zone. Siehe [[themen/siegel-we
 - Derselbe Pruefpunkt: Bedingung fuer das GARAN-Label nach dem Wortlaut von Art. 246a § 1 Abs. 1 Satz 1 Nr. 11a EGBGB vervollstaendigt (gewerbliche Haltbarkeitsgarantie des Herstellers ohne zusaetzliche Kosten, fuer die gesamte Ware, Dauer mehr als 2 Jahre, Hersteller stellt die Informationen dem Unternehmer zur Verfuegung); ebenso im Vermerk 2026-11-17 oben. Beleg: gesetze-im-internet.de/bgbeg/art_246a__1.html und Regelungstext BGBl. 2026 I Nr. 28, Art. 3 Nr. 2 Buchst. a, beide am 2026-11-17 abgerufen.
 - Derselbe Pruefpunkt: Herkunft der Regel zur eingeklappten Anzeige ergaenzt: Anhang II DVO (EU) 2025/1960, Erlaeuterung (7) und Erlaeuterung (2) zur Abbildung des geschachtelten Formats ("muss die harmonisierte Kennzeichnung beim ersten Mausklick, beim ersten Maus-Rollover bzw. beim ersten Beruehren oder Aufziehen auf einem Touchscreen vollstaendig erscheinen"). Beleg: EUR-Lex CELEX:32025R1960, deutsche Fassung, am 2026-11-17 abgerufen.
 - Frontmatter `aktualisiert` 2026-11-17 (unveraendert); Disclaimer-Block unveraendert.
+
+## Aenderungsvermerk (2026-12-25)
+
+- Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. Ferner zwei verstrichene Geltungsdaten (DVO (EU) 2025/1960, VO (EU) 2025/40) sprachlich auf "seit" umgestellt. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).
+- 2026-12-26: § 312k BGB: Entstehung der Pflicht grundsaetzlich erst nach Vertragsschluss (BGH I ZR 243/25, Leitsatz 3, Volltext gelesen); Severity entsprechend differenziert; Erreichbarkeit auf der Website ohne Anmeldung nach BT-Drs. 19/30840, S. 18, richtiggestellt.

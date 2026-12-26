@@ -1,5 +1,6 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
+quelle-primaer: https://bravsearch.bea-brak.de/bravsearch
 quellen-sekundaer:
   - https://haerting.de/
   - https://www.srd-rechtsanwaelte.de/
@@ -24,7 +25,7 @@ geltungsbereich: [DE]
 > anker fuer eigene Recherche. Konkrete Mandate schliesst der Nutzer selbst.
 > Budget-Ranges sind Marktindikationen; individuelle Angebote koennen variieren.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Kanzleien fuer SaaS / Digital / Tech / Datenschutz
 
@@ -223,3 +224,4 @@ erwartete Inhalte:
   - Dr. Ronald Kandelhard: weiter nicht belegbar, Eintrag mit Verifikationsmarker belassen.
   - Frontmatter `aktualisiert` und `verifiziert-am` sowie Stand-Datum auf 2026-11-14 gesetzt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): AI-Act-Daten (in Kraft seit 01.08.2024, gestaffelte Geltung nach Art. 113) korrigiert; Quellenhinweis auf belegte Felder beschraenkt; SRD/ISiCO als Unternehmensverbund; Osborne-Clarke-Standorte um Frankfurt ergaenzt; Erstgespraech nach § 34 Abs. 1 Satz 3 RVG; Nutzerzahl und Podcasttitel bei Dr. Schwenke entfernt; JUVE-Angabe bei Heuking mit Quelle; Abschnitt mit lokalem Projektbezug entfernt.
+- **2026-12-25**: `quelle-primaer` ergaenzt (amtliches Rechtsanwaltsverzeichnis, URL abgerufen); Inhalte nicht neu geprueft. Am 2026-12-26 `teilverifiziert-am` deshalb auf 2026-11-15 zurueckgesetzt.

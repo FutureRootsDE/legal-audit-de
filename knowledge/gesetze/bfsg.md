@@ -1,12 +1,12 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bfsg/
 quellen-sekundaer:
   - https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Produkte-und-Dienstleistungen/Barrierefreiheitsstaerkungsgesetz/FAQ/faq_node.html
   - https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/barrierefreiheitsstaerkungsgesetz.html
   - https://www.bundesregierung.de/breg-de/aktuelles/barrierefreiheitsstaerkungsgesetz-2353790
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE]
 ---
 
@@ -17,7 +17,7 @@ geltungsbereich: [DE]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Barrierefreiheitsstaerkungsgesetz (BFSG)
 
@@ -48,7 +48,7 @@ Das BFSG setzt die **EU-Richtlinie 2019/882** (European Accessibility Act, EAA) 
 
 Definition Barrierefreiheit: "**Auffindbarkeit, Zugaenglichkeit und Nutzbarkeit** fuer Menschen mit Behinderungen in der allgemein ueblichen Weise, ohne besondere Erschwernis und grundsaetzlich ohne fremde Hilfe."
 
-Konkrete Anforderungen: Die **BFSGV (Durchfuehrungsverordnung)** nennt weder EN 301 549 noch WCAG. Konformitaet wird vermutet, wenn harmonisierte Normen eingehalten werden, deren Fundstellen im ABl. EU veroeffentlicht sind (§ 4 BFSG); in der Praxis dient **EN 301 549** (mit **WCAG 2.1 AA**) als Massstab (ab WCAG 2.2 empfohlen).
+Konkrete Anforderungen: Die **BFSGV (Durchfuehrungsverordnung)** nennt weder EN 301 549 noch WCAG; zuletzt geaendert durch VO vom 10.07.2026 (BGBl. 2026 I Nr. 205, in Kraft seit 16.07.2026: § 7 Abs. 2 Selbstbedienungsterminals, § 14 Telekommunikationsdienste). Konformitaet wird vermutet, wenn harmonisierte Normen eingehalten werden, deren Fundstellen im ABl. EU veroeffentlicht sind (§ 4 BFSG); in der Praxis dient **EN 301 549** (mit **WCAG 2.1 AA**) als Massstab (ab WCAG 2.2 empfohlen).
 
 ### Kleinstunternehmen-Ausnahme (§ 3 Abs. 3 BFSG)
 
@@ -123,7 +123,7 @@ Weiterbetrieb mit vor dem 28.06.2025 eingesetzten Produkten und Fortbestand von 
 
 ## Zitierbare Urteile
 
-**Stand 2026-11-14: weiterhin keine hoechstrichterliche BFSG-Rechtsprechung** zur UWG-Abmahnfaehigkeit dokumentiert. Erste Abmahnwellen sind seit Sommer 2025 aktenkundig (u. a. CLAIM Rechtsanwalts GmbH; zweite Welle Herbst 2025). Marktueberwachungsbehoerden der Laender pruefen seit Januar 2026 aktiv; Bussgelder bis 100.000 EUR (§ 37 Abs. 2 BFSG; in den uebrigen Faellen bis 10.000 EUR) moeglich.
+**Stand 2026-11-14: weiterhin keine hoechstrichterliche BFSG-Rechtsprechung** zur UWG-Abmahnfaehigkeit dokumentiert. Erste Abmahnwellen sind seit Sommer 2025 aktenkundig (u. a. CLAIM Rechtsanwalts GmbH; zweite Welle Herbst 2025). Marktueberwachung (Stand 2026-12-25): Die MLBF hat am 29.01.2026 ihre Strategien beschlossen, die neben anlassbezogenen auch anlassunabhaengige Kontrollen und bei webbasierten Diensten automatisierte Vorpruefungen vorsehen; am 01.06.2026 nannte sie den Aufbau und die Bearbeitung von fast 700 Meldungen als Schwerpunkt. Kontrollergebnisse oder Bussgeldbescheide sind auf mlbf-barrierefrei.de, soweit ersichtlich, nicht veroeffentlicht (Stand 2026-12-26). Bussgelder bis 100.000 EUR (§ 37 Abs. 2 BFSG; in den uebrigen Faellen bis 10.000 EUR) moeglich.
 
 Bisher keine BGH/OLG-Leitentscheidung zur UWG-Abmahnfaehigkeit von BFSG-Verstoessen (§ 3a UWG als Marktverhaltensregelung?) gegen Tier-1-Quellen belegbar; Volltextsuche in der Rechtsprechungsdatenbank des Bundes am 2026-11-14 ohne Treffer (kein Treffer ist kein Gegenbeweis). <<VERIFIKATION AUSSTEHEND>>
 
@@ -131,6 +131,7 @@ Bisher keine BGH/OLG-Leitentscheidung zur UWG-Abmahnfaehigkeit von BFSG-Verstoes
 
 - [[../themen/barrierefreiheit]] — WCAG 2.1/2.2 AA-Checkliste, BFSGV-Details
 - [[dsa]] — auch Art. 14 DSA verlangt verstaendliche AGB (Schnittmenge)
+- [[../checklisten/audit-mobile-app]]
 
 ## Aenderungsvermerk
 
@@ -152,3 +153,8 @@ Bisher keine BGH/OLG-Leitentscheidung zur UWG-Abmahnfaehigkeit von BFSG-Verstoes
   Kernaussage auf Produkte nach § 1 Abs. 2 und Dienstleistungen nach § 1 Abs. 3
   mit Bezug zu § 2 Nr. 26 gefasst, BFSGV statt "WCAG-konform"; SaaS und
   Content/Blog nur soweit Verbrauchervertraege angebahnt oder geschlossen werden.
+- **2026-12-25**: Aussage "pruefen seit Januar 2026 aktiv" durch die auf
+  mlbf-barrierefrei.de belegte Lage ersetzt (Strategie Dienstleistungen, Stand
+  08.01.2026; Mitteilungen vom 19.02. und 01.06.2026); BFSGV-Aenderung vom
+  10.07.2026 (BGBl. 2026 I Nr. 205) ergaenzt.
+- **2026-12-26**: Aussage zu veroeffentlichten Kontrollergebnissen der MLBF eingeschraenkt.

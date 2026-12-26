@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_en
@@ -17,7 +17,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # AVV — Auftragsverarbeitungsvertrag (Art. 28 DSGVO)
 
@@ -148,3 +148,5 @@ Wenn beide Parteien Zwecke und Mittel gemeinsam festlegen (z. B. Fashion ID / Fa
 - [[themen/drittland-transfer]]
 - [[themen/tom]]
 - [[themen/verarbeitungsverzeichnis]]
+- [[themen/auskunftsanspruch]]
+- [[checklisten/audit-api]]

@@ -1,5 +1,6 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
+quelle-primaer: https://www.gesetze-im-internet.de/brao/__43c.html
 quellen-sekundaer:
   - https://www.brak.de/
   - https://bravsearch.bea-brak.de/bravsearch
@@ -17,7 +18,7 @@ geltungsbereich: [DE]
 > selbst. Pruefe Zulassung und Fachanwaltstitel stets auf der Website der
 > zustaendigen Rechtsanwaltskammer.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Fachanwaelte fuer IT-Recht — Qualifikationen, Zertifikate, Suchportale
 
@@ -155,3 +156,4 @@ Wenn kein klassisches Mandat gewuenscht ist:
   - Frontmatter `aktualisiert` und `verifiziert-am` sowie Stand-Datum auf 2026-11-14 gesetzt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): Zulassungs- und Fallvoraussetzungen nach §§ 3, 5 Abs. 1 lit. r FAO korrigiert; Werbeverbot auf § 7 Abs. 2 BORA, § 43c Abs. 1 BRAO gestuetzt; Pruefschritt 1 auf das amtliche Verzeichnis BRAV umgestellt; Haftpflicht-Mindestsumme nach § 51 Abs. 4 BRAO (250.000 EUR); Spezialisierungsabschnitt auf Kriterien ohne Kanzleinamen umgestellt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Kuerzel "FAIT" gestrichen, Schwerpunktangabe an § 14k FAO angeglichen; Verguetungshinweis auf §§ 3a, 34 Abs. 1 RVG gestuetzt; Syndikusrechtsanwalt nach § 46 BRAO beschrieben; externer DSB mit Art. 37 Abs. 6 DSGVO statt "nach BDSG".
+- **2026-12-25**: `quelle-primaer` ergaenzt (Leitnorm, URL abgerufen); Inhalte nicht neu geprueft. Am 2026-12-26 `teilverifiziert-am` deshalb wieder entfernt.

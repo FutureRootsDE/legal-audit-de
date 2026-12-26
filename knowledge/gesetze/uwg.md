@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.gesetze-im-internet.de/uwg_2004/
 quellen-sekundaer:
   - https://www.gesetze-im-internet.de/uwg_2004/__7.html
@@ -15,7 +15,7 @@ geltungsbereich: [DE]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # UWG — Gesetz gegen den unlauteren Wettbewerb
 
@@ -293,6 +293,7 @@ Einwilligung ist kein Anhang-Tatbestand, sondern § 7 Abs. 2 Nr. 1 UWG.
 - [[themen/email-marketing]]
 - [[themen/werbekennzeichnung]]
 - [[urteile/bgh-inbox-werbung]]
+- [[gesetze/p2b-vo]]
 
 ## Aenderungsvermerk
 

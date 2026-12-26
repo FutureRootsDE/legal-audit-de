@@ -18,7 +18,7 @@
 | **Codebase-Pfad** | `<absoluter pfad>` |
 | **Git-Commit** | `<sha>` |
 | **Codebase-Typ** | Next.js SaaS / Landingpage / n8n / E-Commerce / Content |
-| **Geprueft auf** | DSGVO · BDSG · TDDDG · UWG · PAngV · BGB/AGB · DDG · DSA · DMA · AI Act · BFSG · UrhG · MarkenG · NIS2 |
+| **Geprueft auf** | DSGVO · BDSG · TDDDG · UWG · PAngV · BGB/AGB · DDG · DSA · DMA · AI Act · BFSG · UrhG · MarkenG · NIS2 · CRA · ProdHaftG · P2B-VO |
 | **NICHT geprueft** | Strafrecht, Arbeitsrecht, Steuerrecht (ausser Aufbewahrungsfristen § 257 HGB, § 147 AO, § 14b UStG), Gesellschaftsrecht, Nicht-EU-Rechtsordnungen |
 | **Gesamt-Severity** | CRIT: N · HIGH: N · MED: N · LOW: N |
 | **Audit-Engine** | legal-audit-de v<Version aus .claude-plugin/plugin.json> / legal-auditor + legal-researcher + legal-text-writer (Modell: <tatsaechlich verwendetes Modell>) |

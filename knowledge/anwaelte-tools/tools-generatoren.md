@@ -1,5 +1,6 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
+quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.e-recht24.de/
   - https://www.it-recht-kanzlei.de/
@@ -18,7 +19,7 @@ geltungsbereich: [DE]
 > erklaerungen und AGB brauchen Individualisierung fuer den konkreten Stack und
 > Geschaeftsmodell. Generator-Ausgaben sind Startpunkte, keine Endergebnisse.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Rechtstext-Generatoren und -Tools
 
@@ -162,3 +163,4 @@ haengt von den Update-Zusagen des jeweiligen Anbieters ab; diese pruefen.
 - **2026-11-14** (Batch E3, Live-Pruefung): Jeden Generator-Eintrag live abgerufen. eRecht24 (e-recht24.de/mitglieder): Preisstaffel Basic 15 EUR / Business 40 EUR / Enterprise 90 EUR / Ultimate 800 EUR pro Monat bei Jahres-Zahlung (regulaer 30 / 80 / 180 / 1.600 EUR) bestaetigt — 50 % Rabatt bei Jahreszahlung. IT-Recht Kanzlei (it-recht-kanzlei.de): Datenschutz 5,90 / Starter 9,90 / Premium 24,90 / Unlimited 54,90 EUR/Monat bestaetigt; Muenchener Vorwahl erneut festgestellt. datenschutz-generator.de: Premium einmalig 99,90 EUR netto, Free-Grenze 5.000 EUR Jahresumsatz, Anbieter Dr. Thomas Schwenke LL.M. bestaetigt. Trusted Shops (trustedshops.de): Impressum verweist auf Trusted Shops SE; Pricing weiterhin nicht oeffentlich — Marker bleibt. **Haendlerbund (haendlerbund.de/de/leistungen)**: Paketstruktur komplett geaendert — alte Bezeichnungen Basic / Premium / Unlimited / Professional durch Website & Content Creator (ab 4,90 EUR) / Starter (ab 9,90 EUR) / Business (ab 57,90 EUR) / Enterprise / Enterprise Plus ersetzt; Eintrag korrigiert. Sitz Leipzig (Kohlgartenstrasse 11-13) bestaetigt und ergaenzt. `aktualisiert` und `verifiziert-am` auf 2026-11-14 gesetzt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): Generatoren als hilfreich statt unverzichtbar, Update-Zusagen je Anbieter pruefen; eRecht24-Sitz Berlin ohne Potsdam; Haendlerbund-Checkout-Hinweis entfernt; Nutzerzahl bei datenschutz-generator.de entfernt; activeMind-Generator-URL eingetragen, Marker entfernt; agb.de-Eintrag gestrichen (Impressum ohne Anbieter), Marker entfernt; KI-Rechtssuche ohne Qualitaetsurteil.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Hinweis auf die elektronische Widerrufsfunktion (§ 356a BGB, seit 19.06.2026) beim Widerrufs-Generator ergaenzt; Barrierefreiheit der DSE auf den Anwendungsbereich des BFSG (§ 1 Abs. 3 Nr. 5, § 3 Abs. 3) eingegrenzt.
+- **2026-12-25**: `quelle-primaer` ergaenzt (Leitnorm, URL abgerufen); Inhalte nicht neu geprueft. Am 2026-12-26 `teilverifiziert-am` deshalb auf 2026-11-15 zurueckgesetzt.

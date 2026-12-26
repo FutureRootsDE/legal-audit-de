@@ -8,7 +8,7 @@ Dieses Dokument gibt Claude Code (claude.ai/code) Orientierung, wenn das Plugin 
 
 **legal-audit-de** ist ein Claude-Code-Plugin, das eine spezialisierte Audit-Umgebung für **deutsches und EU-Recht** bereitstellt. Es agiert wie ein IT-/Datenschutz-Fachaudit-Prozess: scannt fremde Codebases systematisch auf rechtliche Probleme, dokumentiert Findings in `LegalAudit.md` im Zielprojekt und liefert „lupenreine" Korrektur-Versionen, die 1:1 übernommen werden können.
 
-**Scope** (aktiviert): DSGVO · BDSG · TDDDG · UWG · PAngV · BGB/AGB · DDG · DSA · DMA · AI Act · BFSG · UrhG · MarkenG · NIS2-BSIG.
+**Scope** (aktiviert): DSGVO · BDSG · TDDDG · UWG · PAngV · BGB/AGB · DDG · DSA · DMA · AI Act · BFSG · UrhG · MarkenG · NIS2-BSIG · CRA · ProdHaftG · P2B-VO.
 
 **Nicht im Scope:** Strafrecht, Arbeitsrecht, Steuerrecht (außer HGB § 257 Retention), Gesellschaftsrecht, nicht-EU-Rechtsordnungen.
 
@@ -27,7 +27,7 @@ Jede vom Plugin erzeugte Output-Datei trägt diesen Disclaimer am Kopf. Der `Pos
 | Command | Zweck |
 |---------|-------|
 | `/legal-audit <pfad>` | Vollständiger Rechts-Audit einer Codebase → `<pfad>/docs/legal-audit/` |
-| `/legal-audit <pfad> --compare` | Audit + Diff-Report gegen letztes Audit aus `audits/`-Archiv |
+| `/legal-audit <pfad> --compare` | Audit + Diff-Report gegen letztes Audit aus dem Schatten-Archiv |
 | `/legal-audit <pfad> --pdf` | Audit + generiert `anwalts-briefing.html` (+ PDF wenn pandoc vorhanden) |
 | `/legal-audit-live <url>` | Live-Browser-Check via chrome-devtools-mcp: Cookie-Banner-Blocking, Google-Fonts-Leak, Pre-/Post-Consent-Verhalten |
 | `/legal-client-test <url>` | Website-CheckUp für Agenturen: passive Prüfung (Consent, Drittanbieter, Sicherheit, Barrierefreiheit, Pflichtangaben) und Report als HTML plus getaggtes PDF mit eigenem Briefkopf; Prüfkatalog v1 mit 56 Tests, Skript `scripts/client-test.py`, ohne Rechtsberatung |
@@ -37,18 +37,20 @@ Jede vom Plugin erzeugte Output-Datei trägt diesen Disclaimer am Kopf. Der `Pos
 | `/legal-update [slug\|--stale-only\|--all\|--fix-pending]` | KB gegen Primärquellen aktualisieren |
 | `/legal-audit-de-update [--plugin-only\|--kb-only\|--dry-run]` | Plugin + KB gemeinsam aktualisieren (Marketplace-Refresh + Primärquellen) |
 | `/legal-status [--verbose\|--json]` | Plugin-Gesundheit: KB-Alter, Platzhalter, Hook-Status, Audit-Historie, Pro-Mode-Status |
-| `/legal-pro-mode enable\|disable\|status` | Pro-Mode-Toggle (Standard-Kontext statt 1M) für Claude-Pro-Abonnenten |
+| `/legal-pro-mode enable\|disable\|status` | Pro-Mode-Toggle (kontextsparende Agent-Varianten, gleiches Modell) |
 
 Details in `.claude/commands/*.md`. Hilfs-Skripte unter `scripts/` (u. a. `client-test.py` mit den Unterbefehlen check, profile, tempfile, init, plan, render, pdf für `/legal-client-test`, nur Standardbibliothek; Bibliothek `scripts/client_report/`). Bekannte Einschränkung: Copilot bildet `${CLAUDE_PLUGIN_ROOT}` auf `${GITHUB_WORKSPACE}` ab, `/legal-client-test` läuft dort nur, wenn das Plugin-Repo selbst der Workspace ist:
-- `legal-status.py` (`--verbose`, `--json`): Status-Report; Frische nach `verifiziert-am` (ersatzweise `aktualisiert`, auch bei ungueltigem `verifiziert-am`), ungueltiges oder zukuenftiges Datum als eigener Zustand "ungueltiges Datum", `teilverifiziert-am` als eigener Zustand "teilverifiziert" (nie frisch), Warnung bei abweichenden Platzhalter-Formen
-- `audit-compare.py` — Diff zwischen zwei Audits (`--auto <pfad>` findet vorheriges)
-- `find-placeholders.py` (`--json`, `--group-by-file`): listet alle `<<VERIFIKATION AUSSTEHEND>>`/`<<UNVERIFIZIERT>>`-Stellen; abweichende oder defekte Marker (Zusatztext, einfaches `>`, ueber zwei Zeilen, nicht geschlossen) erscheinen als WARNUNG auf stderr, Marker in Backticks werden ignoriert
+- `legal-status.py` (`--verbose`, `--json`): Status-Report; veraltet ist eine Datei, deren `verifiziert-am` älter als 90 Tage ist, fehlt oder unbrauchbar ist (ungültig, in der Zukunft). `aktualisiert` ersetzt es nicht, `teilverifiziert-am` wird zusätzlich ausgewiesen. `INDEX.md` und `en/SUMMARY.md` sind Navigation und nie veraltet. Warnung bei abweichenden Platzhalter-Formen; Hook-Check prüft Skript und Registrierung
+- `kb-freshness.py` (`--format markdown|json`, `--max-age-days`, `--fail-on-stale`): meldet fällige KB-Dateien, Quelle für den Workflow `kb-freshness.yml`
+- `legal_paths.py`: gemeinsames Modul für Plugin-Ordner (`plugin_root()`) und Audit-Archiv (`audits_dir()`)
+- `audit-compare.py`: Diff zwischen zwei Audits (`--auto <pfad>` findet vorheriges desselben Projekts, `--exclude <archivordner>` lässt dabei die Schatten-Kopie des laufenden Audits aus, `--print-archive-dir` gibt den Archivordner aus)
+- `find-placeholders.py` (`--json`, `--group-by-file`): listet alle `<<VERIFIKATION AUSSTEHEND>>`/`<<UNVERIFIZIERT>>`-Stellen; abweichende oder defekte Marker (Zusatztext, einfaches `>`, ueber zwei Zeilen, nicht geschlossen) erscheinen als WARNUNG auf stderr, Marker in Backticks werden ignoriert. Exit 1, wenn eine KB-Datei nicht lesbar ist, Exit 2, wenn die KB fehlt oder leer ist
 - `legal-audit-pdf.py` — bundled HTML/PDF-Briefing aus Audit-Ordner
 - `legal-audit-pro-mode.py`: Pro-Mode-Marker setzen, löschen, abfragen (Quelle für `/legal-pro-mode`)
-- `sync-pro-variants.py`: `-pro`-Agentenvarianten aus den 1M-Varianten erzeugen (`--apply`, `--check`)
+- `sync-pro-variants.py`: `-pro`-Agentenvarianten aus den Default-Agents erzeugen (`--apply`, `--check`)
 - `sync-platforms.py`: Codex- und Copilot-Adapter aus `.claude/` erzeugen (`--apply`, `--check`)
 - `placeholder_check.py`: gemeinsames Modul für die Platzhalter-Erkennung (von `find-placeholders.py` und `legal-status.py` genutzt)
-- `verify-citations.py`: prueft Bundesgerichts-Aktenzeichen der KB gegen die Rechtsinformations-API des Bundes (optional; `--path`, `--only-pending`, `--json`, `--offline`, `--today`, `--strict` (Exit 1 bei DATE_MISMATCH), `--timeout`, `--rate`, `--eu-rate`, `--norm-rate`, `--no-cache`, `--cache-dir`, `--cache-ttl-days` (Standard 7), `--write-ecli --dry-run`); duenner Einstiegspunkt, Logik im Paket `citation_check/` daneben (nur Standardbibliothek); Cache-Treffer sind im Bericht und JSON gekennzeichnet (`source: cache`) und gelten als ungeprueft; Exit 3 bei Schreibfehlern von `--write-ecli`; bekannte Grenzen: Datumsbindung nur bei klarem Bezug (Daten nach Vermerkwoertern wie Stand/geprueft/eingelegt und Daten ab dem Lauftag (`--today`, Standard heute) sind keine Entscheidungsdaten, ein Datum in einer Klammer hinter einem Aktenzeichen gehoert nie zum nachfolgenden, im Zweifel kein Datum), Kurzform-Aufzaehlungen wie `I ZR 90/20, 125/20 und 126/20` werden aufgeloest (Folgeglieder `NNN/JJ` direkt per Komma, und oder sowie angeschlossen; ein Datum vor oder nach der Liste gilt fuer alle Glieder), BVerwG-Aktenzeichen ohne Gerichtsnamen in der Zeile werden nur in `knowledge/urteile/` erkannt, wenn Gericht-Zeile, Frontmatter, Dateiname oder Ueberschrift das BVerwG nennen, die Zeile kein Vorinstanz-Signal (Vorinstanz, vorgehend, LG, OLG, VG, EuGH usw.) enthaelt und das Registerzeichen zum BVerwG passt (sonst NOT_COVERED); Netzwerkfehler erscheinen nur als feste Kategorie ohne Text aus der Ausnahme. EU-Rechtsprechung (EuGH/EuG) wird standardmaessig gegen den Cellar des Amts fuer Veroeffentlichungen der EU geprueft (SPARQL, hoechstens 1 Anfrage pro Sekunde, eine Zeitueberschreitung wird nicht wiederholt, `--no-eu` schaltet ab; zusaetzlicher Status `PENDING` fuer anhaengige Verfahren oder nur Schlussantraege; Beschluesse im vorlaeufigen Rechtsschutz zaehlen nur fuer Aktenzeichen mit Suffix R, `name_hint` als reiner Hinweis); `--check-norms` ist ein eigener Modus und prueft Normzitate gegen gesetze-im-internet.de (Paragraph, Ueberschrift, Absatz, Stand) sowie BGBl.-Fundstellen gegen recht.bund.de (`--max-bgbl N`, Standard 0, 30 Sekunden Abstand laut robots.txt); je Zitat weisen `checked`/`unchecked` (JSON) bzw. `[nicht geprueft: ...]` (Text) aus, welche Teile verglichen wurden: Grenzen sind, dass Nr. und lit. (sowie Halbsatz, Alternative) nie geprueft werden, Saetze nur bei eindeutiger Zuordnung zur Absatzmarke (auch eingeschobene Absaetze wie (1a)) und Absaetze mit Buchstaben nur gegen vorhandene Absatzmarken; Gesetzesdaten aus dem Cache stehen im Bericht als "Quelle: Cache (ungeprueft)"; `--strict` liefert hier Exit 1 bei NORM_MISSING, ABSATZ_MISSING oder BGBL_MISSING, `--timeout` gilt fuer beide Backends; beide Backends schreiben nie in die KB (ausser `--write-ecli`, das jetzt auch EU-ECLI eintraegt).
+- `verify-citations.py`: prueft Bundesgerichts-Aktenzeichen der KB gegen die Rechtsinformations-API des Bundes (optional; `--path`, `--only-pending`, `--json`, `--offline`, `--today`, `--strict` (Exit 1 bei DATE_MISMATCH, Exit 4, wenn sonst kein Fehler vorliegt, aber Zitate mit ERROR oder UNCHECKED offen blieben), `--timeout`, `--rate`, `--eu-rate`, `--norm-rate`, `--no-cache`, `--cache-dir`, `--cache-ttl-days` (Standard 7), `--write-ecli --dry-run`); duenner Einstiegspunkt, Logik im Paket `citation_check/` daneben (nur Standardbibliothek); Cache-Treffer sind im Bericht und JSON gekennzeichnet (`source: cache`) und gelten als ungeprueft; Exit 3 bei Schreibfehlern von `--write-ecli`; bekannte Grenzen: Datumsbindung nur bei klarem Bezug (Daten nach Vermerkwoertern wie Stand/geprueft/eingelegt und Daten ab dem Lauftag (`--today`, Standard heute) sind keine Entscheidungsdaten, ein Datum in einer Klammer hinter einem Aktenzeichen gehoert nie zum nachfolgenden, im Zweifel kein Datum), Kurzform-Aufzaehlungen wie `I ZR 90/20, 125/20 und 126/20` werden aufgeloest (Folgeglieder `NNN/JJ` direkt per Komma, und oder sowie angeschlossen; ein Datum vor oder nach der Liste gilt fuer alle Glieder), BVerwG-Aktenzeichen ohne Gerichtsnamen in der Zeile werden nur in `knowledge/urteile/` erkannt, wenn Gericht-Zeile, Frontmatter, Dateiname oder Ueberschrift das BVerwG nennen, die Zeile kein Vorinstanz-Signal (Vorinstanz, vorgehend, LG, OLG, VG, EuGH usw.) enthaelt und das Registerzeichen zum BVerwG passt (sonst NOT_COVERED); Netzwerkfehler erscheinen nur als feste Kategorie ohne Text aus der Ausnahme. EU-Rechtsprechung (EuGH/EuG) wird standardmaessig gegen den Cellar des Amts fuer Veroeffentlichungen der EU geprueft (SPARQL, hoechstens 1 Anfrage pro Sekunde, eine Zeitueberschreitung wird nicht wiederholt, `--no-eu` schaltet ab; zusaetzlicher Status `PENDING` fuer anhaengige Verfahren oder nur Schlussantraege; Beschluesse im vorlaeufigen Rechtsschutz zaehlen nur fuer Aktenzeichen mit Suffix R, `name_hint` als reiner Hinweis); `--check-norms` ist ein eigener Modus und prueft Normzitate gegen gesetze-im-internet.de (Paragraph, Ueberschrift, Absatz, Stand) sowie BGBl.-Fundstellen gegen recht.bund.de (`--max-bgbl N`, Standard 0, 30 Sekunden Abstand laut robots.txt); je Zitat weisen `checked`/`unchecked` (JSON) bzw. `[nicht geprueft: ...]` (Text) aus, welche Teile verglichen wurden: Grenzen sind, dass Nr. und lit. (sowie Halbsatz, Alternative) nie geprueft werden, Saetze nur bei eindeutiger Zuordnung zur Absatzmarke (auch eingeschobene Absaetze wie (1a)) und Absaetze mit Buchstaben nur gegen vorhandene Absatzmarken; Gesetzesdaten aus dem Cache stehen im Bericht als "Quelle: Cache (ungeprueft)"; `--strict` liefert hier Exit 1 bei NORM_MISSING, ABSATZ_MISSING oder BGBL_MISSING (NORM_AMBIGUOUS, eine mehrdeutige Zahl in einer `§§`-Liste, ist nur ein Hinweis), `--timeout` gilt fuer beide Backends; beide Backends schreiben nie in die KB (ausser `--write-ecli`, das jetzt auch EU-ECLI eintraegt).
 
 ## Integration in Zielprojekte
 
@@ -71,7 +73,7 @@ legal-audit-de/
 │   ├── plugin.json                     # Plugin-Manifest inkl. Hook-Registrierung
 │   └── marketplace.json                # Marketplace-Metadaten
 ├── .claude/
-│   ├── settings.json                   # Permissions
+│   ├── settings.json                   # Permissions, Hook-Registrierung für den Clone-Modus
 │   ├── commands/{legal-audit,legal-audit-live,legal-client-test,legal-doc-check,legal-kb,legal-verify,legal-update,legal-audit-de-update,legal-status,legal-pro-mode}.md
 │   ├── agents/{legal-auditor,legal-researcher,legal-text-writer}.md   # plus je eine -pro-Variante
 │   ├── skills/{legal-audit-codebase,legal-kb-lookup,legal-verify-experts,legal-update-sources}/SKILL.md
@@ -79,15 +81,15 @@ legal-audit-de/
 │       ├── session_start.py
 │       ├── prompt_submit.py
 │       ├── post_write.py
-│       ├── *.sh                        # Shell-Wrapper je Hook
-│       └── triggers.json               # Schlagwort-zu-KB-Mapping (35 Muster)
+│       ├── _hook_common.py, _kb_text.py   # gemeinsame Module der Hooks
+│       └── triggers.json               # Schlagwort-zu-KB-Mapping (65 Muster)
 ├── .codex/, .codex-plugin/, .agents/   # generiert von scripts/sync-platforms.py (Codex)
-├── .github/                            # Copilot-Adapter (generiert), workflows/ (validate.yml, release.yml), Issue-Templates
-├── knowledge/                          # KB-Vault, on-demand geladen: 65 Dateien plus INDEX.md (gesetze 14, themen 25, urteile 9, behoerden 4, checklisten 6, anwaelte-tools 7)
+├── .github/                            # Copilot-Adapter (generiert), workflows/ (validate.yml, release.yml, kb-freshness.yml), Issue-Templates
+├── knowledge/                          # KB-Vault, on-demand geladen: 74 Dateien plus INDEX.md (gesetze 17, themen 28, urteile 9, behoerden 4, checklisten 8, anwaelte-tools 7, en 1)
 │   ├── INDEX.md                        # einzige immer-geladene Datei
 │   ├── gesetze/                        # DSGVO, BDSG, TDDDG, UWG, BGB-AGB, DDG,
 │   │                                   # DSA, DMA, AI-Act, BFSG, UrhG, MarkenG,
-│   │                                   # NIS2-BSIG, PAngV
+│   │                                   # NIS2-BSIG, PAngV, CRA, Produkthaftung, P2B-VO
 │   ├── themen/                         # Cookie-Consent, Tracking, DSE, Impressum,
 │   │                                   # AGB, Widerruf, Button-Lösung, Newsletter,
 │   │                                   # Drittland, AVV, VVT, TOM, DSFA,
@@ -95,12 +97,14 @@ legal-audit-de/
 │   │                                   # Preisangaben, Stockfoto, KI-Content,
 │   │                                   # Datenpanne-Meldepflicht, Social-Media,
 │   │                                   # Fotos-Dritter-KUG, Siegel-Werbung,
-│   │                                   # Zitatrecht, Tool-Katalog
+│   │                                   # Zitatrecht, Tool-Katalog, Auskunftsanspruch,
+│   │                                   # automatisierte Entscheidung, Beschäftigtendaten
 │   ├── urteile/                        # EuGH, EuG, BGH und LG Schlüsselurteile
 │   ├── behoerden/                      # DSK, EDSA, BfDI, Landesbeauftragte
 │   ├── checklisten/                    # Audit-Checklisten pro Codebase-Typ
-│   └── anwaelte-tools/                 # Verifikations-Empfehlungen
-├── audits/                             # Schatten-Archiv aller Audits (lokal, .gitignored)
+│   ├── anwaelte-tools/                 # Verifikations-Empfehlungen
+│   └── en/                             # englische Kurzübersicht (SUMMARY.md)
+├── audits/                             # Schatten-Archiv im Clone, nur wenn der Ordner existiert (lokal, .gitignored)
 ├── templates/                          # LegalAudit-, Clean-, Disclaimer-Templates, git-hooks/, mcp/, client-test/ (Katalog, HTML-Vorlage, CSS, IBM Plex OFL-1.1)
 ├── docs/                               # Doku-Site (GitHub Pages)
 ├── tests/                              # Offline-Unit-Tests (`python -m unittest discover -s tests`)
@@ -111,9 +115,10 @@ legal-audit-de/
 
 Ziel: **Kontextfenster schlank halten, Rechtswissen trotzdem parat.**
 
-- **SessionStart-Hook** (`session_start.py`) lädt nur `knowledge/INDEX.md` (Inhaltsverzeichnis, ~1.000 Tokens).
-- **UserPromptSubmit-Hook** (`prompt_submit.py`) liest den User-Prompt, matcht gegen Regex-Patterns in `.claude/hooks/triggers.json` und lädt bis zu 3 passende KB-Chunks als `additionalContext`.
-- **PostToolUse-Hook** (`post_write.py`, nach `Write`/`Edit`) prüft `.md`-Dateien unter `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/`: fehlt der Disclaimer-Block in den ersten 40 Zeilen, gibt er eine nicht blockierende Warnung auf stderr aus; doppelte Finding-IDs in `LegalAudit.md` blockieren (Exit 2). Andere Output-Pfade (`legal-audit-live/`, `legal-doc-check/`) prüft er nicht.
+- **SessionStart-Hook** (`session_start.py`) lädt nur `knowledge/INDEX.md` (Inhaltsverzeichnis) und bleibt unter 9.500 Zeichen: ist die Datei länger, entfallen zuerst Update-Historie, Bearbeitungshinweise und Cross-Ref-Konventionen.
+- **UserPromptSubmit-Hook** (`prompt_submit.py`) matcht den User-Prompt gegen Regex-Patterns in `.claude/hooks/triggers.json` und gibt höchstens 9.000 Zeichen `additionalContext` aus: für bis zu 4 Dateien Pfad, Prüfstand und Auszug aus dem Kurz-Überblick, weitere Treffer als Pfadliste. Die Auszüge sind Wegweiser: vor jeder rechtlichen Aussage die volle Datei per Read oder `/legal-kb` laden.
+- **PostToolUse-Hook** (`post_write.py`, nach `Write`/`Edit`) prüft `.md`-Dateien unter `docs/legal-audit/` in jedem Projekt, `knowledge/`, `templates/` und `audits/` nur in legal-audit-de-Arbeitsumgebungen: fehlt der Disclaimer-Block in den ersten 40 Zeilen, warnt er per `additionalContext` (nicht blockierend); doppelte Finding-IDs in `LegalAudit.md` blockieren (Exit 2). Andere Output-Pfade (`legal-audit-live/`, `legal-doc-check/`) prüft er nicht.
+- **Herkunft und Registrierung:** Knowledge Base und Trigger kommen immer aus dem Plugin-Ordner, nie aus dem Nutzerprojekt. Registriert sind die Hooks in `.claude-plugin/plugin.json` (installiertes Plugin) und `.claude/settings.json` (Clone); ein Doppellauf-Schutz (10 Sekunden, je Sitzung und Prompt) verhindert doppelte Ausgaben. Die Umgebungsvariable `LEGAL_AUDIT_PLUGIN_ROOT` gilt nur für die Skripte unter `scripts/` (Tests und Entwicklung); die Hooks ignorieren sie.
 
 Schlagwort-Beispiele: `cookie|consent` → `themen/cookie-consent.md`, `drittland|schrems` → `themen/drittland-transfer.md` + `urteile/eugh-schrems-ii.md`, `ai.act|ki.vo` → `themen/ki-transparenz.md` + `gesetze/ai-act.md`.
 
@@ -132,7 +137,7 @@ Der volle Trigger-Katalog steht in `.claude/hooks/triggers.json`.
 └── evidence/               # Screenshots, Code-Zitate, Quellen-Refs
 ```
 
-Parallel wird eine Schatten-Kopie nach `${CLAUDE_PROJECT_DIR}/audits/<projekt>-<timestamp>/` abgelegt (Nachweis-Kette für DSGVO-Rechenschaftspflicht Art. 5 Abs. 2).
+Parallel wird eine Schatten-Kopie nach `<archiv>/<projekt>-<JJJJMMTT-HHMMSS>/` abgelegt (Nachweis-Kette für DSGVO-Rechenschaftspflicht Art. 5 Abs. 2). Den Archivordner gibt `python scripts/audit-compare.py --print-archive-dir` aus; Reihenfolge: `LEGAL_AUDIT_HOME` (nur als absoluter Pfad, ein relativer wird mit Warnung ignoriert), ein vorhandener Ordner `audits/` im Plugin-Ordner, `CLAUDE_PLUGIN_DATA`, sonst `~/.legal-audit-de/audits`.
 
 ### Severity-Matrix
 
@@ -149,33 +154,33 @@ Grundsatz: **Im Zweifel eine Stufe höher** klassifizieren — Abmahnkosten sind
 
 ## Agenten
 
-Im Default laufen alle drei Custom-Agents auf **Claude Opus 4.7 [1M]** (`claude-opus-4-7[1m]`). Begründung: Rechtsarbeit erfordert maximale Genauigkeit bei Zitaten, Paragraphen-Zuordnung und Formulierungen — ein falsches Aktenzeichen oder eine unsaubere AGB-Klausel kann abmahnbar werden. Das 1M-Kontextfenster erlaubt zudem, komplette Gesetzestexte + große Codebases gleichzeitig zu verarbeiten.
+Alle drei Custom-Agents und ihre `-pro`-Varianten nutzen den Modell-Alias `opus`; Claude Code löst ihn auf das aktuelle Opus-Modell auf. Begründung: Rechtsarbeit erfordert maximale Genauigkeit bei Zitaten, Paragraphen-Zuordnung und Formulierungen; ein falsches Aktenzeichen oder eine unsaubere AGB-Klausel kann abmahnbar werden.
 
-| Agent | Default-Modell | Pro-Mode-Variante | Aufgabe |
-|-------|----------------|-------------------|---------|
-| `legal-auditor` | Opus 4.7 [1M] | `legal-auditor-pro` (Opus 4.7, Standard-Kontext) | Scannt Codebase, klassifiziert Findings nach Severity-Matrix |
-| `legal-researcher` | Opus 4.7 [1M] | `legal-researcher-pro` | Recherchiert Primärquellen, verifiziert JEDES Zitat doppelt (Tier-1-Kaskade) |
-| `legal-text-writer` | Opus 4.7 [1M] | `legal-text-writer-pro` | Erstellt lupenreine Clean-Versionen inkl. Disclaimer-Injection |
+| Agent | Pro-Mode-Variante | Aufgabe |
+|-------|-------------------|---------|
+| `legal-auditor` | `legal-auditor-pro` | Scannt Codebase, klassifiziert Findings nach Severity-Matrix |
+| `legal-researcher` | `legal-researcher-pro` | Recherchiert Primärquellen, verifiziert JEDES Zitat doppelt (Tier-1-Kaskade) |
+| `legal-text-writer` | `legal-text-writer-pro` | Erstellt lupenreine Clean-Versionen inkl. Disclaimer-Injection |
 
-### Pro-Mode (Standard-Kontext statt 1M)
+### Pro-Mode (kontextsparende Varianten)
 
-Claude-Pro-Abonnenten (20 USD/mo) haben **keinen Zugriff** auf 1M-Kontext — der erste 1M-Agent-Dispatch endet mit `1M context requires usage credits or Max plan`. Das Plugin liefert deshalb drei `-pro`-Varianten der Agents mit `model: claude-opus-4-7` (200 K Standard-Kontext); die Commands dispatchen sie automatisch, wenn der Pro-Mode-Marker aktiv ist.
+Für kleine Kontextfenster oder knappes Nutzungskontingent, etwa im Claude-Pro-Abo. Die `-pro`-Varianten haben dasselbe Modell und denselben Prompt, ergänzt um ein Sparprotokoll (nur passende KB-Chunks, kurze Zitate, Teilläufe bei großen Codebases). Das Kontextfenster des Modells ändert der Pro-Mode nicht; Details in `.claude/commands/legal-pro-mode.md`.
 
 **Aktivieren:**
 ```bash
-python3 scripts/legal-audit-pro-mode.py enable
+python scripts/legal-audit-pro-mode.py enable
 # oder im Plugin:
 /legal-pro-mode enable
 ```
 
-**Marker-Ort:** `${CLAUDE_PLUGIN_DATA}/pro-mode.json` — per [Anthropic-Doku](https://code.claude.com/docs/en/plugins-reference) explizit als "persistent directory for plugin state that survives updates" dokumentiert. Der Marker überlebt `/plugin install` und Marketplace-Refresh.
+**Marker-Ort:** `~/.claude/legal-audit-de-pro-mode.json` (steht `CLAUDE_PLUGIN_DATA` in der Umgebung, stattdessen `${CLAUDE_PLUGIN_DATA}/pro-mode.json`; der SessionStart-Hook liest beide Pfade). Der Marker liegt außerhalb des Plugins und überlebt Updates.
 
 **Wie es funktioniert:**
 1. Der `SessionStart`-Hook liest den Marker und injiziert bei aktivem Pro-Mode einen System-Reminder, der den Orchestrator anweist, die `-pro`-Varianten zu dispatchen.
 2. Jedes Command-Markdown (`/legal-audit`, `/legal-doc-check`, `/legal-update`, `/legal-audit-de-update`) enthält eine "Pro-Mode-Awareness"-Sektion und eine Agent-Marker-Tabelle.
 3. Auf Codex/Copilot (kein SessionStart-Hook) prüft das Skill den Marker selbst via Auto-Routing-Block.
 
-**Wartung:** Die `-pro`-Varianten werden via `python3 scripts/sync-pro-variants.py --apply` deterministisch aus den 1M-Varianten generiert. CI prüft Drift im `validate.yml`.
+**Wartung:** Die `-pro`-Varianten werden via `python scripts/sync-pro-variants.py --apply` deterministisch aus den Default-Agents generiert. CI prüft Drift im `validate.yml`.
 
 ---
 
@@ -210,7 +215,7 @@ Fuer Aktenzeichen des EuGH und des EuG (`C-311/18`, `T-553/23`, auch mit Suffix 
 
 ### Optional: Normen und BGBl.-Fundstellen (`--check-norms`)
 
-`python scripts/verify-citations.py --check-norms` extrahiert Normzitate (`§ 356a BGB`, `§ 5a Abs. 4 Satz 2 UWG`, `Art. 246a § 1 EGBGB`) und prueft je eindeutiger Norm gegen die XML-Gesamtausgabe von `https://www.gesetze-im-internet.de` (ein Abruf je Gesetz, gecacht): Paragraph vorhanden, amtliche Ueberschrift, Zahl der Absaetze, Satzzahl nur wenn zuverlaessig bestimmbar. Klassen `NORM_OK`, `NORM_MISSING`, `ABSATZ_MISSING`, `NORM_UNKNOWN_LAW`, `NORM_OLD_VERSION` (a. F.), `ERROR`; je Gesetz der Stand (Datum und BGBl.-Fundstelle der letzten Aenderung) und eine Hinweisliste "Gesetz nach `verifiziert-am` der zitierenden Datei geaendert". EU-Verordnungen (DSGVO, KI-VO usw.) werden nur gezaehlt. Grenzen: Der Inhalt einer Aussage zum Paragraphen bleibt Sache der Fachpruefung; MStV, Landesrecht und aufgehobene Gesetze (TMG) sind `NORM_UNKNOWN_LAW`; `Art. N § M` prueft Artikel und Paragraph nur bei Gesetzen, die so gegliedert sind (EGBGB). BGBl.-Fundstellen (`BGBl. 2026 I Nr. 322`) werden nur mit `--max-bgbl N` gegen `https://www.recht.bund.de/bgbl/1/<jahr>/<nr>/VO.html` geprueft: robots.txt wird bei jedem Lauf gelesen und eingehalten (Crawl-delay 30 Sekunden, laenger dauernde Laeufe zeigen den Fortschritt); nur Teil I ab 2023. Gelesene Bedingungen (Stand 2026-11-14): robots.txt von gesetze-im-internet.de (`Disallow:` leer, alles erlaubt) und die Hinweise der Seite (Abschnitt 6 bietet das XML und `gii-toc.xml` ausdruecklich fuer automatisierte Weiterverarbeitung an); robots.txt von recht.bund.de (`Disallow: /SiteGlobals/` und `/de/serviceseiten/`, `Crawl-delay: 30`, `/bgbl/` offen); die Nutzungsbedingungen von recht.bund.de liegen im fuer Bots gesperrten Pfad `/de/serviceseiten/` und wurden deshalb nicht abgerufen, darum ist die BGBl.-Pruefung standardmaessig aus.
+`python scripts/verify-citations.py --check-norms` extrahiert Normzitate (`§ 356a BGB`, `§ 5a Abs. 4 Satz 2 UWG`, `Art. 246a § 1 EGBGB`) und prueft je eindeutiger Norm gegen die XML-Gesamtausgabe von `https://www.gesetze-im-internet.de` (ein Abruf je Gesetz, gecacht): Paragraph vorhanden, amtliche Ueberschrift, Zahl der Absaetze, Satzzahl nur wenn zuverlaessig bestimmbar. Klassen `NORM_OK`, `NORM_MISSING`, `ABSATZ_MISSING`, `NORM_UNKNOWN_LAW`, `NORM_OLD_VERSION` (a. F.), `NORM_AMBIGUOUS` (Zahl in einer `§§`-Liste, die ein eigener Paragraph oder eine weitere Untergliederung sein kann: gemeldet, nicht nachgeschlagen, auch unter `--strict` kein Fehler), `ERROR`; je Gesetz der Stand (Datum und BGBl.-Fundstelle der letzten Aenderung) und eine Hinweisliste "Gesetz nach `verifiziert-am` der zitierenden Datei geaendert". EU-Verordnungen (DSGVO, KI-VO usw.) werden nur gezaehlt. Grenzen: Der Inhalt einer Aussage zum Paragraphen bleibt Sache der Fachpruefung; MStV, Landesrecht und aufgehobene Gesetze (TMG) sind `NORM_UNKNOWN_LAW`; `Art. N § M` prueft Artikel und Paragraph nur bei Gesetzen, die so gegliedert sind (EGBGB). BGBl.-Fundstellen (`BGBl. 2026 I Nr. 322`) werden nur mit `--max-bgbl N` gegen `https://www.recht.bund.de/bgbl/1/<jahr>/<nr>/VO.html` geprueft: robots.txt wird bei jedem Lauf gelesen und eingehalten (Crawl-delay 30 Sekunden, laenger dauernde Laeufe zeigen den Fortschritt); nur Teil I ab 2023. Gelesene Bedingungen (Stand 2026-11-14): robots.txt von gesetze-im-internet.de (`Disallow:` leer, alles erlaubt) und die Hinweise der Seite (Abschnitt 6 bietet das XML und `gii-toc.xml` ausdruecklich fuer automatisierte Weiterverarbeitung an); robots.txt von recht.bund.de (`Disallow: /SiteGlobals/` und `/de/serviceseiten/`, `Crawl-delay: 30`, `/bgbl/` offen); die Nutzungsbedingungen von recht.bund.de liegen im fuer Bots gesperrten Pfad `/de/serviceseiten/` und wurden deshalb nicht abgerufen, darum ist die BGBl.-Pruefung standardmaessig aus.
 
 KB-Frontmatter unterstuetzt seit dieser Integration die optionalen Felder `eli:` (ELI-URI fuer Gesetze) und `ecli:` (ECLI fuer Urteile). Beide sind nicht verpflichtend, aber bei Verfuegbarkeit stabiler als URLs allein.
 
@@ -220,11 +225,13 @@ KB-Frontmatter unterstuetzt seit dieser Integration die optionalen Felder `eli:`
 
 | Marker | Typ | Checkliste |
 |--------|-----|------------|
+| `package.json` mit `react-native`/`expo`, `pubspec.yaml`, `AndroidManifest.xml`, `*.xcodeproj` (vor Next.js prüfen) | Mobile App | `checklisten/audit-mobile-app.md` |
 | `package.json` mit `next` | Next.js SaaS | `checklisten/audit-saas.md` |
 | `package.json` mit `astro` / nur HTML | Landingpage | `checklisten/audit-landingpage.md` |
 | `*.workflow.json` / n8n-Export | n8n | `checklisten/audit-n8n.md` |
 | `woocommerce` / `shopify` / Stripe + Checkout | E-Commerce | `checklisten/audit-ecommerce.md` |
 | vorwiegend `.md` + `content/` | Content/Blog | `checklisten/audit-content-blog.md` |
+| `openapi.yaml`/`swagger.json` oder Express/Fastify/NestJS/FastAPI ohne Frontend | API/Backend | `checklisten/audit-api.md` |
 | unklar | generisch | `checklisten/general-pre-launch.md` |
 
 ---
@@ -241,10 +248,10 @@ KB-Frontmatter unterstuetzt seit dieser Integration die optionalen Felder `eli:`
 
 ## Wartung
 
-- **KB-Aktualität:** alle 90 Tage `/legal-update --stale-only` ausführen (stale = `verifiziert-am` 90 Tage oder älter, ersatzweise `aktualisiert`).
+- **KB-Aktualität:** alle 90 Tage `/legal-update --stale-only` ausführen (stale = `verifiziert-am` älter als 90 Tage, fehlend oder ungültig), und zwar in einem Klon des Repos: im installierten Plugin landen Änderungen im Plugin-Cache und gehen beim Update verloren.
 - **Trigger-Katalog:** `.claude/hooks/triggers.json` erweitern, wenn häufige Prompts keine passenden KB-Chunks laden.
 - **Checklisten-Evolution:** Nach jedem Audit prüfen, ob neue Muster in die Checklisten aufgenommen werden müssen.
 - **Anwalts-/Tool-Liste:** Halbjährlich per `/legal-update anwaelte-tools` prüfen.
-- **Release:** Nach dem Merge eines Release-PR läuft der Workflow `release.yml` (Auslöser: Tag `vX.Y.Z`) und baut Bundles sowie GitHub-Release selbst; Tag, GitHub-Release und Bundles nicht von Hand anlegen.
-- **Verifikationsstand (Stand 2026-11-15):** `python scripts/legal-status.py --json` meldet 66 KB-Dateien (65 plus `INDEX.md`): 28 frisch, 37 teilverifiziert (`teilverifiziert-am`, nie frisch), 0 stale, 1 ohne Frontmatter; `python scripts/find-placeholders.py` zählt 52 offene Marker `<<VERIFIKATION AUSSTEHEND>>` in 37 Dateien, keinen `<<UNVERIFIZIERT>>`.
-- **CI:** `validate.yml` mit den Jobs Platform-Adapter Sync-Check, Zitatprüfung Unit-Tests (`python -m unittest discover -s tests`, zuletzt 797 Tests, 11 übersprungen), Pro-Mode Agent-Variant Drift-Check, Pro-Mode Toggle Smoke-Test, Disclaimer-Validation, Platzhalter-Scan (informativ) und Markdown-Lint (relaxed).
+- **Release:** Nach dem Merge eines Release-PR läuft der Workflow `release.yml` (Auslöser: Tag `vX.Y.Z`) und baut nach bestandenem Release-Gate (Tests, Sync-Checks, Tag gleich Version in `plugin.json` und `marketplace.json`) Bundles sowie GitHub-Release selbst; Tag, GitHub-Release und Bundles nicht von Hand anlegen.
+- **Verifikationsstand (Stand 2026-12-26):** `python scripts/legal-status.py --json` meldet 75 KB-Dateien (74 plus `INDEX.md`): 70 aktuell (Verifikation höchstens 90 Tage alt), 3 veraltet (`themen/tool-katalog.md` sowie ohne `verifiziert-am` `themen/beschaeftigtendatenschutz.md` und `checklisten/audit-mobile-app.md`), dazu die Navigationsdateien `INDEX.md` und `en/SUMMARY.md`; 48 zusätzlich teilverifiziert. `python scripts/find-placeholders.py` zählt 57 offene Marker `<<VERIFIKATION AUSSTEHEND>>` in 38 Dateien, keinen `<<UNVERIFIZIERT>>`.
+- **CI:** `validate.yml` mit den Jobs Platform-Adapter Sync-Check, Zitatprüfung Unit-Tests (`python -m unittest discover -s tests`, 987 Tests), Pro-Mode Agent-Variant Drift-Check, Pro-Mode Toggle Smoke-Test und Plugin im Fremdprojekt (alle fünf auf Ubuntu und Windows), Disclaimer-Validation, Platzhalter-Scan (Marker informativ, unlesbare oder fehlende KB ist ein Fehler) und Markdown-Lint (relaxed); `kb-freshness.yml` meldet wöchentlich fällige KB-Dateien als Issue. Actions sind per SHA gepinnt.

@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/
@@ -7,7 +7,7 @@ quellen-sekundaer:
   - https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-012021-examples-regarding-personal-data-breach_en
   - https://www.bfdi.bund.de/
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
 
@@ -18,7 +18,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # Meldepflicht bei Datenpannen — Art. 33 / 34 DSGVO
 
@@ -144,7 +144,8 @@ Besonders wichtige und wichtige Einrichtungen (§ 28 BSIG) melden erhebliche Sic
 - **EuGH C-340/21 (Natsionalna agentsia), 14.12.2023** — Cyberangriff führt nicht automatisch zu TOM-Verstoß; Beweislast liegt aber beim Verantwortlichen; keine Haftungsbefreiung allein wegen Handelns Dritter, Entlastung nur bei Nachweis, dass der Verantwortliche in keinerlei Hinsicht verantwortlich ist (Tenor 5)
 - **EuGH C-687/21, 25.01.2024**: Irrtümliche Weitergabe an Dritte belegt für sich keine ungeeigneten TOM; hat der Dritte die Daten nachweislich nicht zur Kenntnis genommen, ist die bloße Befürchtung künftigen Missbrauchs kein immaterieller Schaden (Tenor 5). Befürchtung als möglicher Schaden: EuGH C-340/21, Tenor 6.
 - **BGH VI ZR 10/24 (Facebook-Scraping), 18.11.2024** — Urteil im nach § 552b ZPO bestimmten Leitentscheidungsverfahren: bereits der kurzzeitige Verlust der Kontrolle ueber personenbezogene Daten kann einen immateriellen Schaden nach Art. 82 DSGVO begruenden; Groessenordnung im Ausgangsverfahren ca. 100 EUR
-- **EuGH C-655/23 (IP/Quirin Privatbank), 04.09.2025** — Auch negative Gefuehle nach unbefugter Weitergabe von Daten koennen immateriellen Schaden begruenden <<VERIFIKATION AUSSTEHEND>>
+- **EuGH C-655/23 (Quirin Privatbank), 04.09.2025**: Auch negative Gefuehle wie Sorge oder Aerger nach unbefugter Uebermittlung von Daten an einen Dritten koennen immaterieller Schaden sein, sofern die betroffene Person sie samt ihrer negativen Folgen nachweist (Tenor 2)
+- **BGH VI ZR 97/22, 23.06.2026** (ECLI:DE:BGH:2026:230626UVIZR97.22.0): Fehlversand einer Bewerbernachricht an einen Dritten; Schadensersatzanspruch nach Art. 82 DSGVO dem Grunde nach bejaht, Unterlassungsanspruch mangels Wiederholungsgefahr verneint; siehe [[urteile/bgh-vi-zr-10-24-kontrollverlust]]
 - **OLG Düsseldorf 16 U 275/20, 28.10.2021**: 2.000 EUR immaterieller Schadensersatz für unverschlüsselten Versand von Gesundheitsdaten an eine falsche E-Mail-Adresse
 - **LG Köln 28 O 328/21, 18.05.2022**: 1.200 EUR Schadensersatz nach Art. 82 DSGVO
 
@@ -155,6 +156,7 @@ Besonders wichtige und wichtige Einrichtungen (§ 28 BSIG) melden erhebliche Sic
 - [[themen/dsfa]]
 - [[themen/verarbeitungsverzeichnis]]
 - [[urteile/bgh-vi-zr-10-24-kontrollverlust]]
+- [[gesetze/cra]]
 
 ## Aenderungsvermerk 2026-11-14
 
@@ -183,3 +185,7 @@ Besonders wichtige und wichtige Einrichtungen (§ 28 BSIG) melden erhebliche Sic
   EuGH C-340/21 um Tenor 5 ergaenzt; Zahlungsdaten-Leaks nicht mehr
   "immer" hohes Risiko; Finanzaufsicht-Meldung nur fuer Zahlungsdienstleister
   und Finanzunternehmen (DORA, § 54 Abs. 7 ZAG).
+- 2026-12-25: EuGH C-655/23 am Volltext geprueft (Cellar CELEX:62023CJ0655,
+  Tenor 2), Marker aufgeloest; BGH VI ZR 97/22 ergaenzt. 72-Stunden-Frist gilt
+  fort: COM(2025) 837 ist weiterhin nicht verabschiedet (Verhandlungsmandat des
+  Rates vom 21.10.2026, Dok. 14756/26; im Parlament Ausschussphase).

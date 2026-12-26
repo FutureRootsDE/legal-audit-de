@@ -1,11 +1,11 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.datenschutzkonferenz-online.de/kurzpapiere.html
   - https://www.datenschutz-hamburg.de/fileadmin/user_upload/HmbBfDI/Datenschutz/Informationen/DSFA_Muss-Liste_fuer_den_nicht-oeffentlicher_Bereich_-_Stand_17.10.2018.pdf
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
 
@@ -16,7 +16,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # DSFA — Datenschutz-Folgenabschätzung (Art. 35 DSGVO)
 
@@ -76,7 +76,7 @@ Kurztitel; maßgeblich ist der Wortlaut der DSK-Muss-Liste V1.1.
 
 ## Typische Fallstricke in Codebases
 
-- **SaaS mit KI-gestütztem Scoring / Automation:** AI-Features oft DSFA-pflichtig (Art. 35 Abs. 3 lit. a). Zusatzpflichten aus der KI-VO greifen stufenweise: Art. 50 KI-VO (Transparenz von Chatbots, synthetischen Medien, Deepfakes) ist seit **02.08.2026** anwendbar; für vor dem 02.08.2026 in Verkehr gebrachte generative Systeme gilt Art. 50 Abs. 2 erst ab **02.12.2026** (Art. 111 Abs. 4 KI-VO n. F.); die Hochrisiko-Pflichten nach **Anhang III ab 02.12.2027** und nach **Anhang I ab 02.08.2028** (Art. 113 Abs. 3 Buchst. c KI-VO i. d. F. des Art. 1 Nr. 40 Buchst. b VO (EU) 2026/1744). Die **Grundrechte-Folgenabschätzung nach Art. 27 KI-VO** betrifft nur Hochrisiko-KI-Systeme nach Art. 6 Abs. 2 (Anhang III), ausgenommen den Bereich Anhang III Nr. 2; verpflichtet sind Betreiber, die Einrichtungen des öffentlichen Rechts sind oder private Einrichtungen, die öffentliche Dienste erbringen, sowie Betreiber von Systemen nach Anhang III Nr. 5 Buchst. b und c (Kreditwürdigkeitsprüfung sowie Risikobewertung und Preisbildung bei Lebens- und Krankenversicherung); für Anhang-I-Systeme gilt Art. 27 nicht. Zeitlich greift die Pflicht mit der Anwendbarkeit der Anhang-III-Hochrisiko-Pflichten (02.12.2027 nach Art. 113 Abs. 3 n. F.). Abgrenzung zur DSFA nach Art. 35 DSGVO beachten.
+- **SaaS mit KI-gestütztem Scoring / Automation:** AI-Features oft DSFA-pflichtig (Art. 35 Abs. 3 lit. a). Zusatzpflichten aus der KI-VO greifen stufenweise: Art. 50 KI-VO (Transparenz von Chatbots, synthetischen Medien, Deepfakes) ist seit **02.08.2026** anwendbar; für vor dem 02.08.2026 in Verkehr gebrachte generative Systeme ist die Übergangsfrist zu Art. 50 Abs. 2 am **02.12.2026** abgelaufen (Art. 111 Abs. 4 KI-VO n. F.); die Hochrisiko-Pflichten nach **Anhang III ab 02.12.2027** und nach **Anhang I ab 02.08.2028** (Art. 113 Abs. 3 Buchst. c KI-VO i. d. F. des Art. 1 Nr. 40 Buchst. b VO (EU) 2026/1744). Die **Grundrechte-Folgenabschätzung nach Art. 27 KI-VO** betrifft nur Hochrisiko-KI-Systeme nach Art. 6 Abs. 2 (Anhang III), ausgenommen den Bereich Anhang III Nr. 2; verpflichtet sind Betreiber, die Einrichtungen des öffentlichen Rechts sind oder private Einrichtungen, die öffentliche Dienste erbringen, sowie Betreiber von Systemen nach Anhang III Nr. 5 Buchst. b und c (Kreditwürdigkeitsprüfung sowie Risikobewertung und Preisbildung bei Lebens- und Krankenversicherung); für Anhang-I-Systeme gilt Art. 27 nicht. Zeitlich greift die Pflicht mit der Anwendbarkeit der Anhang-III-Hochrisiko-Pflichten (02.12.2027 nach Art. 113 Abs. 3 n. F.). Abgrenzung zur DSFA nach Art. 35 DSGVO beachten.
 - **Tracking-heavy Landingpage:** bei breitem Drittland-Transfer + umfassendem Profiling (TCF-String-Fall, EuGH C-604/22): DSFA empfohlen.
 - **HR-Tool mit Analytics / People-Analytics:** Mustertyp für DSFA-Pflicht (Nr. 8 DSK-Muss-Liste).
 - **Fitness-Tracker / Health-Apps:** Art. 9 + Nr. 16 und 17 der Muss-Liste.
@@ -128,6 +128,8 @@ Tools: BSI PIA-Tool (kostenlos), CNIL PIA-Tool (kostenlos), OneTrust, Activemind
 - [[themen/verarbeitungsverzeichnis]]
 - [[themen/tom]]
 - [[themen/meldepflicht-datenpanne]]
+- [[themen/automatisierte-entscheidung]]
+- [[themen/beschaeftigtendatenschutz]]
 
 ## Aenderungsvermerk 2026-11-14
 
@@ -171,3 +173,6 @@ Tools: BSI PIA-Tool (kostenlos), CNIL PIA-Tool (kostenlos), OneTrust, Activemind
 - 2026-11-15: Korrekturen aus doppelter unabhängiger Prüfung (Runde 2):
   Verbote nach VO (EU) 2026/1744 (Art. 5 Abs. 1 UAbs. 1 lit. ba, bb,
   Abs. 1a, 1b) erst ab 02.12.2026; CNIL PIA-Software ohne Sprachangabe.
+- 2026-12-25: Rechtsstand-Delta: Übergangsfrist Art. 111 Abs. 4 KI-VO als
+  abgelaufen formuliert (Cellar CELEX:32026R1744). Digital-Omnibus-Vorschlag
+  COM(2025) 837 weiterhin nicht verabschiedet, siehe [[gesetze/dsgvo]].

@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/eli/reg/2022/2065/oj
 quellen-sekundaer:
   - https://www.bundesnetzagentur.de/DE/Fachthemen/Digitales/DSA/start.html
@@ -18,7 +18,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-10-24
+> **Stand:** 2026-12-25
 
 # Digital Services Act (DSA) — VO (EU) 2022/2065
 
@@ -119,3 +119,5 @@ Noch begrenzt — DSA ist erst seit Februar 2024 voll anwendbar. Bisher vor alle
 - [[ai-act]] — KI-Verordnung (Transparenzpflichten Art. 50)
 - [[bfsg]] — Barrierefreiheit von Online-Diensten
 - [[../themen/ki-transparenz]] — Kennzeichnung KI-generierter Inhalte
+- [[produkthaftung]]
+- [[p2b-vo]]

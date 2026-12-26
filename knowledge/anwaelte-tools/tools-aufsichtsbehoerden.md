@@ -1,5 +1,6 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
+quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.bfdi.bund.de/DE/Service/Formulare/Formulare_node.html
   - https://www.lda.bayern.de/de/datenpanne.html
@@ -17,7 +18,7 @@ geltungsbereich: [DE]
 > Falsch adressierte oder unvollstaendige Meldungen werden mit Bussgeldern
 > geahndet.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Meldewege an Aufsichtsbehoerden — Portale und Prozesse
 
@@ -240,3 +241,4 @@ Die EU-**Online-Streitbeilegungsplattform (ODR/OS)** unter `ec.europa.eu/consume
 - **2026-11-14** (Batch E3, Live-Pruefung): Portale aktiv abgerufen. BfDI-Formular-Portal `formulare.bfdi.bund.de` erreichbar, aber Anwendung meldete "aktuell nicht zur Verfuegung" — Hinweis in Eintrag ergaenzt. BayLDA-Datenpanne-Seite (`lda.bayern.de/de/datenpanne.html`) und LDI-NRW-Meldeseite erreichbar und Formular-Links aktiv (LDI-Formular jetzt unter `ldi-fms.nrw.de/lip/action/invoke.do?id=Datenschutzverletzung`). ODR-Abschaltung 20.07.2025 gegen `consumer-redress.ec.europa.eu/site-relocation_en` bestaetigt (Rechtsgrundlage VO (EU) 2024/3228). `verifiziert-am` auf 2026-11-14 aktualisiert. Deep-Links der Landesaufsichtsbehoerden-Tabelle bleiben nicht einzeln reverifiziert und tragen weiterhin den Sammel-Marker.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): keine Formbindung, aber Mindestinhalt nach Art. 33 Abs. 3; Abschnitt "Inhalte der Meldung" trennt Pflichtinhalte nach lit. a bis d von Formular-Zusatzfeldern; Benachrichtigungsinhalt an Art. 33 Abs. 3 lit. d angeglichen; Ausnahme Art. 34 Abs. 3 lit. b wortnah gefasst; Kurzpapier 18 statt 19; BfDI-Einstieg ueber die Formularuebersicht, unbelegte Angaben zu Speicherung und Rueckmeldung entfernt; Hinweis auf EDSA-Leitlinien 04/2022 und DSK-Musterrichtlinien ergaenzt (Daten mit Verifikationsmarker, Nachpruefung offen).
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Begruendungspflicht bei verspaeteter Meldung (Art. 33 Abs. 1 Satz 2) und Meldung des Auftragsverarbeiters (Art. 33 Abs. 2) ergaenzt; kirchliche Aufsicht nach Art. 91 Abs. 2 DSGVO gefasst; Ausnahme Art. 34 Abs. 3 lit. a wortnah; Hinweis auf § 36 VSBG beim ODR-Wegfall ergaenzt.
+- **2026-12-25**: `quelle-primaer` ergaenzt (Leitnorm, URL abgerufen); Inhalte nicht neu geprueft. Am 2026-12-26 `teilverifiziert-am` deshalb auf 2026-11-15 zurueckgesetzt.

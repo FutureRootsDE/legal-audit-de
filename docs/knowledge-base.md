@@ -52,15 +52,16 @@ Verbindlich fuer jede Zitat-Verifikation.
 ```text
 knowledge/
 ├── INDEX.md                # einzige immer-geladene Datei
-├── gesetze/                # 14 Dateien, Vollabdeckung des Scope
-├── themen/                 # 25 Dateien, quer-laufende Compliance-Themen
+├── gesetze/                # 17 Dateien, Vollabdeckung des Scope
+├── themen/                 # 28 Dateien, quer-laufende Compliance-Themen
 ├── urteile/                # 9 Dateien, Schluessel-Rechtsprechung
 ├── behoerden/              # 4 Dateien, Aufsichts-Leitlinien
-├── checklisten/            # 6 Dateien, Audit-Checklisten pro Codebase-Typ
-└── anwaelte-tools/         # 7 Dateien, Verifikations-Empfehlungen
+├── checklisten/            # 8 Dateien, Audit-Checklisten pro Codebase-Typ
+├── anwaelte-tools/         # 7 Dateien, Verifikations-Empfehlungen
+└── en/                     # 1 Datei, englische Kurzuebersicht
 ```
 
-Zusammen 65 Dateien plus `INDEX.md` (66 Dateien insgesamt).
+Zusammen 74 Dateien plus `INDEX.md` (75 Dateien insgesamt).
 
 ## Abgedeckte Gesetze
 
@@ -80,6 +81,9 @@ Zusammen 65 Dateien plus `INDEX.md` (66 Dateien insgesamt).
 | UrhG | `gesetze/urhg` | DE |
 | MarkenG | `gesetze/markeng` | DE |
 | NIS2-BSIG | `gesetze/nis2-bsig` | DE/EU |
+| CRA (Cyber Resilience Act) | `gesetze/cra` | DE/EU |
+| Produkthaftung (ProdHaftG) | `gesetze/produkthaftung` | DE/EU |
+| P2B-VO | `gesetze/p2b-vo` | EU |
 
 ## Themen-Cluster
 
@@ -94,6 +98,7 @@ Quer-laufende Compliance-Themen, die mehrere Gesetze beruehren:
 - Barrierefreiheit (BFSG), Werbekennzeichnung, Preisangaben
 - Urheberrecht und Stockfotos, Fotos Dritter (KUG)
 - Meldepflicht bei Datenpannen, Social-Media-Datenschutz
+- Auskunftsanspruch (Artikel 15 DSGVO), automatisierte Entscheidung und Scoring, Beschaeftigtendatenschutz
 - Siegel-Werbung, Zitatrecht, Tool-Katalog (80+ Tools)
 
 ## Schluessel-Urteile
@@ -140,11 +145,13 @@ Sieben Dateien unter `knowledge/anwaelte-tools/`: Fachanwaelte IT-Recht, Datensc
 
 | Marker im Projekt | Checkliste |
 |-------------------|------------|
+| `react-native`/`expo`, `pubspec.yaml`, `AndroidManifest.xml`, `*.xcodeproj` (vor Next.js pruefen) | `checklisten/audit-mobile-app` |
 | `package.json` mit `next` | `checklisten/audit-saas` |
 | `package.json` mit `astro`, reines HTML | `checklisten/audit-landingpage` |
 | `*.workflow.json`, n8n-Export | `checklisten/audit-n8n` |
 | `woocommerce`, `shopify`, Stripe-Checkout | `checklisten/audit-ecommerce` |
 | ueberwiegend `.md` mit `content/` | `checklisten/audit-content-blog` |
+| `openapi.yaml`/`swagger.json`, Express/Fastify/NestJS/FastAPI ohne Frontend | `checklisten/audit-api` |
 | unklar | `checklisten/general-pre-launch` |
 
 Der `legal-auditor`-Agent erkennt den Codebase-Typ ueber die Marker und laedt die passende Checkliste.
@@ -172,29 +179,30 @@ Die optionalen `eli`- und `ecli`-Felder ueberleben URL-Reshuffles der Portale un
 
 ## Kontext-Management
 
-Die 65 KB-Dateien (plus `INDEX.md`) werden **nicht** in jede Claude-Session geladen. Stattdessen:
+Die 74 KB-Dateien (plus `INDEX.md`) werden **nicht** in jede Claude-Session geladen. Stattdessen:
 
-- `SessionStart`-Hook laedt nur `knowledge/INDEX.md` (ca. 1.000 Tokens)
-- `UserPromptSubmit`-Hook matcht den User-Prompt gegen Regex-Trigger in `.claude/hooks/triggers.json` und laedt bis zu drei passende Chunks als `additionalContext`
+- `SessionStart`-Hook laedt nur `knowledge/INDEX.md` (hoechstens 9.500 Zeichen, sonst kontrolliert gekuerzt)
+- `UserPromptSubmit`-Hook matcht den User-Prompt gegen Regex-Trigger in `.claude/hooks/triggers.json` (65 Muster) und gibt als `additionalContext` hoechstens 9.000 Zeichen aus: zu bis zu 4 Dateien Pfad, Pruefstand und Auszug aus dem Kurz-Ueberblick, weitere Treffer als Pfadliste. Den Volltext laedt Claude per Read oder `/legal-kb`
+- Knowledge Base und Trigger kommen immer aus dem Plugin-Ordner, nie aus dem Nutzerprojekt
 - Codex und Copilot haben keine Hooks, dort uebernehmen die Skills das Routing per Auto-Routing-Block
 
 Trigger-Beispiele:
 
-| Schlagwort | geladene Chunks |
+| Schlagwort | genannte Dateien |
 |------------|-----------------|
-| `cookie`, `consent` | `themen/cookie-consent` |
+| `cookie`, `consent` | `themen/cookie-consent`, `urteile/bgh-cookie-einwilligung` |
 | `drittland`, `schrems` | `themen/drittland-transfer`, `urteile/eugh-schrems-ii` |
-| `ai.act`, `ki.vo` | `themen/ki-transparenz`, `gesetze/ai-act` |
-| `impressum`, `tmg` | `themen/impressum`, `gesetze/ddg` |
+| `ai act`, `ki-vo` | `themen/ki-transparenz`, `gesetze/ai-act` |
+| `impressum`, `§ 5 DDG` | `themen/impressum`, `gesetze/ddg` |
 
 Vollstaendiger Trigger-Katalog: `.claude/hooks/triggers.json`.
 
 ## KB-Wartung
 
-Alle 90 Tage `/legal-update --stale-only` ausfuehren. Halbjaehrlich `/legal-update anwaelte-tools`, weil sich Fachanwalts-Profile und Tool-Landschaft langsamer aendern.
+Alle 90 Tage `/legal-update --stale-only` in einem Klon des Repos ausfuehren (im installierten Plugin landen Aenderungen im Plugin-Cache und gehen beim Update verloren). Der Workflow `kb-freshness.yml` meldet faellige Dateien woechentlich als Issue. Halbjaehrlich `/legal-update anwaelte-tools`, weil sich Fachanwalts-Profile und Tool-Landschaft langsamer aendern.
 
-`/legal-status` beurteilt die Frische nach `verifiziert-am` (ersatzweise `aktualisiert`, wenn `verifiziert-am` fehlt oder kein gueltiges Datum ist): aelter als 90 Tage gilt als stale, aelter als 180 Tage als "sehr stale" (Vorschlag `/legal-update --fix-pending`). Eine Datei mit `teilverifiziert-am` ist ein eigener Zustand "teilverifiziert" und nie frisch. Hat eine Datei Frontmatter mit Datumsfeldern, aber kein brauchbares (ungueltiges oder in der Zukunft liegendes) Datum, erscheint sie als "ungueltiges Datum" statt als "ohne Frontmatter". Anfuehrungszeichen um das Datum werden toleriert.
+`/legal-status` beurteilt die Aktualitaet allein nach `verifiziert-am`: aelter als 90 Tage gilt als stale, ab 180 Tagen als "sehr stale"; ein fehlendes, ungueltiges oder in der Zukunft liegendes Datum macht die Datei ebenfalls veraltet. `aktualisiert` (letzte Bearbeitung) und `teilverifiziert-am` (Teilpruefung) ersetzen die Verifikation nicht; Teilverifikationen weist der Report zusaetzlich aus. `INDEX.md` und `en/SUMMARY.md` sind Navigation ohne eigene Rechtsaussagen und gelten nie als veraltet. Anfuehrungszeichen um das Datum werden toleriert.
 
-### Verifikationsstand (Stand 2026-11-15)
+### Verifikationsstand (Stand 2026-12-26)
 
-Das Feld `verifiziert-am` haelt das Datum der letzten Verifikation gegen Primaerquellen fest, `teilverifiziert-am` ist ein eigener Zustand "teilverifiziert" (nie frisch), `aktualisiert` ersetzt `verifiziert-am`, wenn dieses fehlt oder kein gueltiges Datum ist. Aktuell laut `python scripts/legal-status.py --json`: 66 Dateien (65 plus `INDEX.md`), davon 28 frisch (unter 90 Tage), 37 teilverifiziert, 0 stale, 0 sehr stale, 1 ohne Frontmatter (`INDEX.md`). `python scripts/find-placeholders.py` meldet 52 offene Marker `<<VERIFIKATION AUSSTEHEND>>` in 37 Dateien und keinen Marker `<<UNVERIFIZIERT>>`; abweichende oder defekte Marker gibt es derzeit nicht.
+Laut `python scripts/legal-status.py --json`: 75 Dateien (74 plus `INDEX.md`), davon 70 aktuell (Verifikation hoechstens 90 Tage alt), 1 sehr stale (`themen/tool-katalog.md`), 3 ohne `verifiziert-am` (`themen/beschaeftigtendatenschutz.md`, `checklisten/audit-mobile-app.md`, `en/SUMMARY.md`) und 1 ohne Frontmatter (`INDEX.md`); veraltet insgesamt 3 (Navigationsdateien zaehlen nicht mit). 48 Dateien sind zusaetzlich teilverifiziert. `python scripts/find-placeholders.py` meldet 57 offene Marker `<<VERIFIKATION AUSSTEHEND>>` in 38 Dateien und keinen Marker `<<UNVERIFIZIERT>>`; abweichende oder defekte Marker gibt es derzeit nicht.

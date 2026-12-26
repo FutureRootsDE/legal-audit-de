@@ -1,19 +1,19 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf
 quellen-sekundaer:
   - https://www.edpb.europa.eu/
   - https://www.bfdi.bund.de/
   - https://www.dataprivacyframework.gov/list
-  - https://www.gesetze-im-internet.de/tddg/
+  - https://www.gesetze-im-internet.de/ttdsg/
 verifiziert-am: 2026-05-08
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-25
 geltungsbereich: [DE, EU]
 ---
 
 > **Haftungsausschluss — Keine Rechtsberatung**
 > Dieses Dokument wurde mit Unterstützung KI-gestützter Recherche erstellt und dient ausschließlich der internen Orientierung. Es ersetzt keine anwaltliche Beratung. Rechtslage, Behörden-Praxis und Tool-Konfigurationen können sich jederzeit ändern — prüfe im Einzelfall mit aktueller Primärquelle. Die Einordnung einzelner Tools (Einwilligungspflicht, Drittland-Status) hängt stets von der konkreten Konfiguration und vom Einsatzkontext ab.
-> **Stand:** 2026-11-14 (teilverifiziert; Anbieter-Einordnungen und
+> **Stand:** 2026-12-25 (teilverifiziert; Anbieter-Einordnungen und
 > DPF-Status nicht vollstaendig neu geprueft)
 
 # Tool-Katalog — DSGVO-Einordnung gängiger Web-Tools
@@ -33,7 +33,7 @@ Katalog von rund 100 verbreiteten Web-/SaaS-Tools mit Einordnung nach Einwilligu
 | Drittland | Erklärung |
 |---|---|
 | 🇪🇺 EU | Verarbeitung in EU/EWR |
-| 🇺🇸 US-DPF | USA mit EU-US Data Privacy Framework-Zertifizierung (Angemessenheitsbeschluss (EU) 2023/1795 vom 10.07.2023; Nichtigkeitsklage abgewiesen durch EuG, Urt. v. 03.09.2025, T-553/23 (Latombe ./. Kommission); Stand eines Rechtsmittels zum EuGH vor Verwendung prüfen) |
+| 🇺🇸 US-DPF | USA mit EU-US Data Privacy Framework-Zertifizierung (Angemessenheitsbeschluss (EU) 2023/1795 vom 10.07.2023; Nichtigkeitsklage abgewiesen durch EuG, Urt. v. 03.09.2025, T-553/23 (Latombe ./. Kommission); Rechtsmittel C-703/25 P beim EuGH anhängig, Stand 2026-12-25, siehe [[urteile/eug-latombe-dpf]]) |
 | 🇺🇸 US-kritisch | USA ohne aktive DPF-Zertifizierung oder Tool außerhalb des Zertifizierungs-Scopes |
 | 🌐 Drittland | Sonstiges Drittland — SCCs + TIA erforderlich |
 | 🔀 Variabel | Anbieter bietet Region-Wahl (EU oder US) — hängt von Tenant-Konfiguration ab |
@@ -333,8 +333,7 @@ Hinweis zu Kriterium 2: Die Übermittlung an Dritte, die nicht Auftragsverarbeit
 - [[gesetze/tdddg]]
 - [[gesetze/dsgvo]]
 - [[urteile/bgh-google-fonts]]
-- [[urteile/lg-muenchen-google-fonts]]
-- [[checklisten/tool-einfuehrung]]
+- [[checklisten/general-pre-launch]]
 
 ## Aenderungsvermerk 2026-11-14
 
@@ -364,3 +363,7 @@ Hinweis zu Kriterium 2: Die Übermittlung an Dritte, die nicht Auftragsverarbeit
   Drittland UK; Newsletter-Einwilligung nach § 7 UWG; Consent Mode v2 als
   Anbietervorgabe; Stripe-Zeilen ohne Urteilszitat (LG Münster 016 O 103/24
   nicht nachweisbar); LG Köln 23 O 172/22 mit Marker.
+- 2026-12-25: tote Verweise auf nicht vorhandene Dateien entfernt bzw. ersetzt
+  (das Urteil des LG München I steht in [[urteile/bgh-google-fonts]]); Quell-URL
+  des TDDDG berichtigt; Rechtsmittelstand zum DPF ergänzt. Tool-Zeilen nicht
+  geprüft, `verifiziert-am` unverändert.

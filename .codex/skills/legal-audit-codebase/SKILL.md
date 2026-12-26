@@ -5,9 +5,11 @@ description: Fuehrt einen systematischen Rechts-Audit einer Codebase durch (DE/E
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/skills/legal-audit-codebase/SKILL.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # Legal Audit einer Codebase
+
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${CODEX_PLUGIN_ROOT}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit einer fremden Codebase konfrontiert wird.
 
@@ -28,7 +30,10 @@ Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit eine
    b. Bei unklarer Rechtslage: Zwischenfrage an legal-researcher
 5. Zitat-Verifikation via legal-researcher (Tier-1-Primaerquellen)
 6. LegalAudit.md + SUMMARY.md zusammenstellen
-7. Schatten-Kopie nach legal-audit-de/audits/<projektname>-<timestamp>/
+7. Schatten-Kopie nach <archiv>/<projektname>-<JJJJMMTT-HHMMSS>/
+   (<archiv> = Ausgabe von: python "${CODEX_PLUGIN_ROOT}/scripts/audit-compare.py" --print-archive-dir)
+   Bei --compare danach: python "${CODEX_PLUGIN_ROOT}/scripts/audit-compare.py" --auto <pfad> --exclude <archivordner>
+   (<archivordner> = die eben angelegte Schatten-Kopie)
 8. Dem User: Top-3-CRIT/HIGH + Anwalts-/Tool-Empfehlung
 ```
 
@@ -36,16 +41,18 @@ Diese Skill orchestriert den vollstaendigen Audit-Workflow, wenn Claude mit eine
 
 | Codebase-Typ | Checkliste |
 |--------------|------------|
+| Mobile App (`react-native`/`expo`, `pubspec.yaml`, `AndroidManifest.xml`, `*.xcodeproj`), vor Next.js pruefen | `checklisten/audit-mobile-app.md` |
 | Next.js/React SaaS | `checklisten/audit-saas.md` |
 | Marketing-Landingpage | `checklisten/audit-landingpage.md` |
 | n8n-Workflows | `checklisten/audit-n8n.md` |
 | E-Commerce | `checklisten/audit-ecommerce.md` |
 | Content/Blog | `checklisten/audit-content-blog.md` |
+| API/Backend ohne Frontend (`openapi.yaml`/`swagger.json`, Express, Fastify, NestJS, FastAPI) | `checklisten/audit-api.md` |
 | Generisch/unklar | `checklisten/general-pre-launch.md` |
 
 ## Wichtige Regeln
 
-- **Disclaimer-Pflicht:** Jede Output-Datei beginnt mit dem Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft nur Dateien unter `docs/legal-audit/`, `knowledge/`, `templates/` und `audits/` und warnt dort bei fehlendem Disclaimer nur (nicht blockierend): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
+- **Disclaimer-Pflicht:** Jede Output-Datei beginnt mit dem Block aus `templates/disclaimer-block.md`. Der `PostToolUse`-Hook prueft nur Dateien unter `docs/legal-audit/` (dazu `knowledge/`, `templates/` und `audits/` in legal-audit-de-Arbeitsumgebungen) und warnt dort bei fehlendem Disclaimer nur (nicht blockierend): pruefe vor dem Schreiben selbst, dass die Datei mit dem Disclaimer-Block beginnt.
 - **Kein Halluzinieren:** Zitate, Aktenzeichen, Paragraphen werden vom `legal-researcher` verifiziert. Im Zweifel Zitat weglassen.
 - **Scope-Grenze:** Strafrecht, Arbeitsrecht, Steuerrecht, nicht-EU-Jurisdiktionen werden im Audit-Report explizit als "nicht geprueft" ausgewiesen — nie implizit mit abfrtigen.
 - **Severity im Zweifel nach oben:** Lieber CRIT als HIGH, der User kann runtergraden. Grund: Abmahnkosten sind asymmetrisch.
@@ -74,6 +81,6 @@ muss das Skill den Marker vor dem Dispatch eines `legal-*`-Subagents selbst prue
    - `legal-auditor-pro`     statt `legal-auditor`
    - `legal-researcher-pro`  statt `legal-researcher`
    - `legal-text-writer-pro` statt `legal-text-writer`
-3. **Sonst** dispatche die Default-1M-Variante.
+3. **Sonst** dispatche die Default-Variante. Beide Varianten nutzen dasselbe Modell, `-pro` ergaenzt nur das Sparprotokoll.
 
-Aktivieren via: `python3 scripts/legal-audit-pro-mode.py enable`.
+Aktivieren via: `python scripts/legal-audit-pro-mode.py enable`.

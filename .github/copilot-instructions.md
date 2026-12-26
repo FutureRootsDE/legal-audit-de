@@ -33,6 +33,8 @@ Slash-Prompts liegen unter `.github/prompts/`. Aufruf via `gh copilot suggest "f
 | `legal-verify` | Anwalts-/Tool-Empfehlungen |
 | `legal-update` | KB gegen Primaerquellen aktualisieren |
 | `legal-status` | Plugin-Health-Check |
+| `legal-audit-de-update` | Plugin und KB gemeinsam aktualisieren |
+| `legal-pro-mode` | Kontextsparende Agent-Varianten ein- und ausschalten |
 
 ---
 
@@ -40,7 +42,7 @@ Slash-Prompts liegen unter `.github/prompts/`. Aufruf via `gh copilot suggest "f
 
 GitHub Copilot CLI hat **keinen SessionStart-Hook** und **keinen UserPromptSubmit-Hook**. Das Plugin loest das so:
 
-1. Copilot soll bei der ersten KB-relevanten Anfrage `knowledge/INDEX.md` lesen (~200 Zeilen) und merken, welche Schlagworte zu welchen Subdateien gehoeren.
+1. Copilot soll bei der ersten KB-relevanten Anfrage `knowledge/INDEX.md` lesen (~100 Zeilen) und merken, welche Schlagworte zu welchen Subdateien gehoeren.
 2. Bei Bedarf maximal 3 Subdateien aus `knowledge/themen/`, `knowledge/urteile/`, `knowledge/gesetze/` oder `knowledge/checklisten/` per `view` lesen.
 3. Triggers stehen in `.claude/hooks/triggers.json` (gleicher Schlagwort-Katalog gilt fuer Copilot).
 
@@ -68,7 +70,7 @@ Andere Domains erfordern explizite User-Zustimmung.
 | Feature | Claude Code | Copilot CLI |
 |----|----|----|
 | SessionStart-Hook (laedt INDEX.md automatisch) | ✓ | ✗ — Skills laden selbst |
-| UserPromptSubmit-Hook (laedt KB-Chunks per Schlagwort) | ✓ | ✗ — Skills routen selbst |
+| UserPromptSubmit-Hook (zeigt KB-Auszuege per Schlagwort) | ✓ | ✗ — Skills routen selbst |
 | PostToolUse-Hook (validiert Disclaimer) | ✓ | ✗ — Pre-Write-Check im Agent |
 | WebSearch | ✓ | ✗ — nur `web_fetch` auf Whitelist |
 | chrome-devtools-mcp fuer Live-Audit | ✓ (wenn MCP konfiguriert) | nur wenn MCP-Server konfiguriert |

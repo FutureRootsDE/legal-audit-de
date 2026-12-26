@@ -22,6 +22,10 @@ FEDERAL_COURTS = "BGH|BFH|BVerwG|BAG|BSG|BVerfG|BPatG"
 FEDERAL_PATTERNS: list[tuple[re.Pattern[str], str, bool]] = [
     (re.compile(rf"\b{ROMAN}a?\s+(?:ZR|ZB|ZA|StR|KZR|KVR|KRB|EnZR|EnVR|AnwZ|NotZ|StB|ARZ|AR)\s+[0-9]{{1,4}}/[0-9]{{2}}\b"),
      "BGH", False),
+    # Registers without a senate number: cartel, energy, agriculture, professional and service courts, great senates.
+    (re.compile(r"(?<![\w-])(?:KVR|KVZ|KZR|KZB|KRB|EnVR|EnVZ|EnZR|EnZB|EnRB|LwZR|LwZB|BLw|GSZ|GSSt|VGS"
+                r"|(?:AnwZ|AnwSt|NotZ|NotSt|PatAnwZ)(?:\s?\((?:Brfg|B|R|P)\))?"
+                r"|(?:RiZ|RiSt|StbSt|WpSt|PatAnwSt)\s?\((?:R|B)\))\s+[0-9]{1,3}/[0-9]{2}\b"), "BGH", False),
     (re.compile(r"\b[1-6]\s+(?:StR|StB)\s+[0-9]{1,4}/[0-9]{2}\b"), "BGH", False),
     (re.compile(r"\b[0-9]{1,2}\s+Bv[RFLEQC]\s+[0-9]{1,4}/[0-9]{2}\b"), "BVerfG", False),
     (re.compile(r"\b[0-9]{1,2}\s+(?:AZR|AZB|AZN|ABR|ABN)\s+[0-9]{1,4}/[0-9]{2}\b"), "BAG", False),
@@ -68,7 +72,20 @@ DATE_WRITTEN = re.compile(
 DATE_ISO = re.compile(r"\b([0-9]{4})-([0-9]{2})-([0-9]{2})\b")
 DATE_MAX_DISTANCE = 120
 PENDING_RE = re.compile(r"<<\s*VERIFIKATION\s+AUSSTEHEND", re.IGNORECASE)
-CORRECTION_RE = re.compile(r"\b(?:korrigiert|statt|vormals|fälschlich(?:erweise)?|berichtigt)\b", re.IGNORECASE)
+# "statt" is an ordinary word ("an Erfüllungs statt", "findet statt"): it marks a correction only directly before
+# the replaced date, year or file number ("statt vom 09.10.2025", "statt BGH I ZR 218/07").
+_REPLACED = (r"(?:(?:[0-9]{1,2}\.\s?(?:[0-9]{1,2}\.|Januar|Februar|M(?:ä|ae)rz|April|Mai|Juni|Juli|August|September|"
+             r"Oktober|November|Dezember)|[0-9]{4}-[0-9]{2}-[0-9]{2}|(?:19|20)[0-9]{2}\b(?!/))"
+             rf"|(?:[A-Z0-9][A-Za-z0-9]{{0,6}}\s?(?:\([A-Za-z]{{1,4}}\)\s?)?){{1,3}}\s[0-9]{{1,5}}[/.][0-9]{{2}}\b"
+             rf"|[CT]\s?[{HYPHEN}]\s?[0-9]{{1,4}}/[0-9]{{2}}\b)")
+_MARKUP = r"[\"'`„(*_]{0,4}"
+_REPLACED_INTRO = (rf"(?:{_MARKUP}(?:vom|v\.|am|dem|des|der|den|richtig|bisher|zuvor|vorher|früher|ursprünglich|"
+                   rf"(?:irrtümlich|fälschlich|versehentlich)(?:erweise)?|Az\.|Aktenzeichen|Urteil|Urt\.|Beschluss|"
+                   rf"Beschl\.|EuGH|EuG|{FEDERAL_COURTS})[*_]{{0,3}}\s+){{0,4}}")
+CORRECTION_RE = re.compile(
+    r"\b(?:korrigiert|vormals|fälschlich(?:erweise)?|berichtigt)\b"
+    rf"|(?<!findet )(?<!finden )(?<!fand )(?<!fanden )\bstatt\s+{_REPLACED_INTRO}{_MARKUP}{_REPLACED}",
+    re.IGNORECASE)
 
 FALLBACK_MAX_GAP = 30  # characters between AZ and a non-adjacent date for the nearest-date fallback
 _MEMO_WORDS = (r"stand|gepr(?:ü|ue)ft|verifiziert|abgerufen|abruf|aktualisiert|zuletzt\s+ge(?:ä|ae)ndert|"
@@ -133,7 +150,8 @@ def _is_memo_date(line: str, d_start: int, iso: str, today: str) -> bool:
 
 
 def _normalize_az(raw: str) -> str:
-    return re.sub(r"\s+", " ", raw.strip())
+    """Single spaces, and one space before a bracket: "AnwZ(Brfg) 2/20" becomes "AnwZ (Brfg) 2/20"."""
+    return re.sub(r"(?<=\w)\(", " (", re.sub(r"\s+", " ", raw.strip()))
 
 
 def _last_hint(line: str, start: int, pattern: re.Pattern[str]) -> str | None:
@@ -394,7 +412,7 @@ def read_limited(md: Path, rel: str, notes: list[str], base: Path | None = None)
     if len(data) > MAX_FILE_BYTES:
         _note(notes, f"{rel}: Datei groesser als {MAX_FILE_BYTES} Bytes uebersprungen")
         return None
-    return data.decode("utf-8", errors="replace")
+    return data.decode("utf-8", errors="replace").removeprefix("\ufeff")  # a BOM would hide the frontmatter
 
 
 def scan_kb(kb_path: Path, notes: list[str] | None = None, today: str | None = None) -> list[Citation]:

@@ -40,7 +40,7 @@ Solo-Gruender, Indie-Hacker und kleine Teams, die im deutschen oder europaeische
 
 ## Scope
 
-In Scope: DSGVO, BDSG, TDDDG, UWG, PAngV, BGB/AGB, DDG, DSA, DMA, AI Act, BFSG, UrhG, MarkenG, NIS2-BSIG.
+In Scope: DSGVO, BDSG, TDDDG, UWG, PAngV, BGB/AGB, DDG, DSA, DMA, AI Act, BFSG, UrhG, MarkenG, NIS2-BSIG, CRA, ProdHaftG, P2B-VO.
 
 Out of Scope: Strafrecht, Arbeitsrecht, Steuerrecht (ausser HGB Paragraph 257 Retention), Gesellschaftsrecht, nicht-EU-Rechtsordnungen.
 
@@ -63,7 +63,7 @@ Codex CLI und Copilot CLI sind ebenfalls unterstuetzt. Details unter [Setup](set
 
 ## Architektur in einem Satz
 
-Eine Knowledge Base mit 65 kuratierten Artikeln (Gesetze, Themen, Urteile, Behoerden-Leitlinien, Checklisten, Anwalts- und Tool-Empfehlungen) wird **nicht** vollstaendig in die Session geladen, sondern ueber Hooks oder Auto-Routing nur dann gezogen, wenn die Aufgabe sie wirklich braucht. Damit bleibt das Kontextfenster schlank und das Rechtswissen trotzdem zur Hand.
+Eine Knowledge Base mit 74 kuratierten Artikeln (Gesetze, Themen, Urteile, Behoerden-Leitlinien, Checklisten, Anwalts- und Tool-Empfehlungen) wird **nicht** vollstaendig in die Session geladen, sondern ueber Hooks oder Auto-Routing nur dann gezogen, wenn die Aufgabe sie wirklich braucht. Damit bleibt das Kontextfenster schlank und das Rechtswissen trotzdem zur Hand.
 
 ## Naechste Schritte
 

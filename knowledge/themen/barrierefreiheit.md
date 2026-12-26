@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bfsg/
 quellen-sekundaer:
   - https://www.bundesfachstelle-barrierefreiheit.de/DE/Fachwissen/Produkte-und-Dienstleistungen/Barrierefreiheitsstaerkungsgesetz/FAQ/faq_node.html
@@ -7,7 +7,7 @@ quellen-sekundaer:
   - https://www.etsi.org/deliver/etsi_en/301500_301599/301549/
   - https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/barrierefreiheitsstaerkungsgesetz.html
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 
@@ -18,7 +18,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Barrierefreiheit — BFSG-Scope, WCAG 2.1/2.2 AA & Pflicht-Elemente
 
@@ -26,7 +26,7 @@ geltungsbereich: [DE, EU]
 
 Das **BFSG** (gilt seit 28.06.2025) verpflichtet Anbieter bestimmter B2C-Produkte und -Dienstleistungen zur Barrierefreiheit. Massgeblich ist § 4 BFSG: Bei Einhaltung harmonisierter Normen wird die Konformitaet vermutet. In der Praxis herangezogen werden **EN 301 549** (die ihrerseits auf **WCAG 2.1 Level AA** verweist) und die aktuellere W3C-Empfehlung **WCAG 2.2**; eine Vorgabe der BFSGV sind diese Standards nicht. Ob eine Fassung der EN 301 549 als harmonisierte Norm zur RL (EU) 2019/882 im Amtsblatt der EU veroeffentlicht ist: <<VERIFIKATION AUSSTEHEND>>
 
-**Stand 2026-11-14**: Abmahnungen kommen vor. Die MLBF AoeR (gemeinsame Marktueberwachungsstelle der Laender, Magdeburg) hat zum Jahresbeginn 2026 ihre Raeume bezogen und am 29.01.2026 ihre Marktueberwachungsstrategien beschlossen; ein Beginn aktiver Kontrollen im Januar 2026 ist auf der Behoerdenseite nicht dokumentiert. Bussgeld bis **100.000 EUR**, u. a. wenn eine Dienstleistung entgegen § 14 Abs. 1 angeboten wird (§ 37 Abs. 1 Nr. 8, Abs. 2 BFSG); bis **10.000 EUR** bei Verstoessen gegen Informations- und Auskunftspflichten (z. B. § 14 Abs. 4 Satz 2, Abs. 5 Satz 1). Zur UWG-Abmahnfaehigkeit siehe [[../gesetze/bfsg]].
+**Stand 2026-12-25**: Abmahnungen kommen vor. Die MLBF AoeR (gemeinsame Marktueberwachungsstelle der Laender, Magdeburg) hat zum Jahresbeginn 2026 ihre Raeume bezogen und am 29.01.2026 ihre Marktueberwachungsstrategien beschlossen; ein Beginn aktiver Kontrollen im Januar 2026 ist auf der Behoerdenseite nicht dokumentiert. Die Strategie fuer Dienstleistungen sieht anlassunabhaengige Kontrollen und bei webbasierten Diensten automatisierte Vorpruefungen vor; Risikofaktoren sind u. a. Nutzerreichweite, Unternehmensgroesse und Antragsaufkommen. Am 01.06.2026 meldete die MLBF fast 700 eingegangene Meldungen; nach eigener Angabe ueberwacht sie die Umsetzung des BFSG seit Aufnahme ihrer Taetigkeit im September 2025. Bussgeld bis **100.000 EUR**, u. a. wenn eine Dienstleistung entgegen § 14 Abs. 1 angeboten wird (§ 37 Abs. 1 Nr. 8, Abs. 2 BFSG); bis **10.000 EUR** bei Verstoessen gegen Informations- und Auskunftspflichten (z. B. § 14 Abs. 4 Satz 2, Abs. 5 Satz 1). Zur UWG-Abmahnfaehigkeit siehe [[../gesetze/bfsg]].
 
 ## BFSG-Scope — wer ist betroffen?
 
@@ -279,3 +279,7 @@ US-Parallele: **Robles v. Dominos Pizza** (9th Cir. 2019) — ADA Title III fuer
   ausgerichtet; Bundesfachstelle und Ueberwachungsstelle (§ 13 BGG);
   Art. 14 Abs. 1 DSA praezisiert; Kontrollbeginn laut MLBF-Seite praezisiert;
   Kanzleinamen gestrichen; LSG-Aktenzeichen mit Marker versehen.
+- 2026-12-25: Marktueberwachung nach den Strategien und Mitteilungen der MLBF
+  (mlbf-barrierefrei.de, Abruf 2026-12-25) aktualisiert; Rechtsprechungsstand
+  nicht neu geprueft.
+- 2026-12-26: Beginn der Ueberwachung laut MLBF-Mitteilung vom 01.06.2026 ergaenzt.

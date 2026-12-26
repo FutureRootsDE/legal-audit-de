@@ -5,9 +5,11 @@ description: Liefert Empfehlungen fuer Fachanwaelte, Kanzleien und Verifizierung
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/skills/legal-verify-experts/SKILL.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # Legal Verify — Expert & Tool Recommendations
+
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Gibt strukturierte Empfehlungen fuer die menschliche / Tool-basierte Verifikation KI-erstellter Rechts-Analysen.
 
@@ -91,6 +93,6 @@ muss das Skill den Marker vor dem Dispatch eines `legal-*`-Subagents selbst prue
    - `legal-auditor-pro`     statt `legal-auditor`
    - `legal-researcher-pro`  statt `legal-researcher`
    - `legal-text-writer-pro` statt `legal-text-writer`
-3. **Sonst** dispatche die Default-1M-Variante.
+3. **Sonst** dispatche die Default-Variante. Beide Varianten nutzen dasselbe Modell, `-pro` ergaenzt nur das Sparprotokoll.
 
-Aktivieren via: `python3 scripts/legal-audit-pro-mode.py enable`.
+Aktivieren via: `python scripts/legal-audit-pro-mode.py enable`.

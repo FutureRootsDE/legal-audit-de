@@ -13,11 +13,18 @@ permissions:
 jobs:
   sync-check:
     name: Platform-Adapter Sync-Check
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Verify .codex/ and .github/prompts/ are in sync with .claude/
@@ -25,11 +32,18 @@ jobs:
 
   citation-script-tests:
     name: Zitatpruefung Unit-Tests (ohne Netzwerk)
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Run offline unit tests (scripts/verify-citations.py and scripts/citation_check/)
@@ -37,23 +51,37 @@ jobs:
 
   pro-variants-check:
     name: Pro-Mode Agent-Variant Drift-Check
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
-      - name: Verify .claude/agents/*-pro.md are in sync with 1M variants
+      - name: Verify .claude/agents/*-pro.md are in sync with the default variants
         run: python scripts/sync-pro-variants.py --check
 
   pro-mode-toggle-smoke:
     name: Pro-Mode Toggle Smoke-Test
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Roundtrip enable -> status -> disable -> status
@@ -71,11 +99,64 @@ jobs:
           python scripts/legal-status.py --json \
             | python -c "import sys,json; d=json.load(sys.stdin); pm=d['pro_mode']; assert pm['variants_complete'] is True, 'pro variants missing'; assert pm['enabled'] is False, 'state should be off after smoke'; print('legal-status OK')"
 
+  plugin-in-foreign-project:
+    name: Plugin im Fremdprojekt (Hooks)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Plugin im Fremdprojekt
+        shell: python
+        run: |
+          # Run the hooks the way an installed plugin does: cwd and CLAUDE_PROJECT_DIR are an empty foreign project.
+          import json, os, subprocess, sys, tempfile
+          from pathlib import Path
+
+          plugin = Path(os.environ["GITHUB_WORKSPACE"])
+          knowledge = plugin / "knowledge"
+
+          def first_heading(path):
+              lines = path.read_text(encoding="utf-8").splitlines()
+              return next(line for line in lines if line.startswith("# "))
+
+          def run_hook(name, payload, project):
+              env = {**os.environ, "CLAUDE_PROJECT_DIR": project, "CLAUDE_PLUGIN_ROOT": str(plugin)}
+              result = subprocess.run([sys.executable, str(plugin / ".claude" / "hooks" / name)], cwd=project, env=env,
+                                      input=json.dumps(payload), capture_output=True, text=True, encoding="utf-8",
+                                      timeout=60)
+              if result.returncode != 0:
+                  sys.exit(f"FAIL: {name} exit {result.returncode}: {result.stderr}")
+              if not result.stdout.strip():
+                  sys.exit(f"FAIL: {name} produced no output in a foreign project")
+              return json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
+
+          # SessionStart delivers the index itself. UserPromptSubmit delivers an excerpt plus the path of
+          # every matched KB file (not the full text), so the check looks for the slug of the matched file.
+          checks = [
+              ("session_start.py", {"hook_event_name": "SessionStart"}, [first_heading(knowledge / "INDEX.md")]),
+              ("prompt_submit.py", {"hook_event_name": "UserPromptSubmit", "prompt": "Pruefe bitte den cookie banner"},
+               ["themen/cookie-consent.md"]),
+          ]
+          with tempfile.TemporaryDirectory() as project:
+              for name, payload, expected in checks:
+                  context = run_hook(name, payload, project)
+                  missing = [item for item in expected if item not in context]
+                  if missing:
+                      sys.exit(f"FAIL: {name} does not deliver {missing}")
+                  print(f"OK: {name} delivers {expected}")
+
   disclaimer-check:
     name: Disclaimer-Validation (Knowledge Base + Templates)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Verify disclaimer in legally-substantive KB files
         run: |
           # Nur in juristisch substantielle Dateien wird Disclaimer-Pflicht durchgesetzt:
@@ -99,38 +180,34 @@ jobs:
           echo "OK: Disclaimer present in all legally-substantive KB and template files."
 
   placeholder-scan:
+    # Open markers are informational. An unreadable (exit 1) or missing (exit 2) knowledge base fails the job.
     name: Platzhalter-Scan (informational)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Run placeholder scanner
-        run: |
-          if [ -f scripts/find-placeholders.py ]; then
-            python scripts/find-placeholders.py --json || true
-          else
-            echo "scripts/find-placeholders.py not found, skipping"
-          fi
+        run: python scripts/find-placeholders.py --json
 
   markdown-lint:
     name: Markdown-Lint (relaxed)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "20"
       - name: Install markdownlint-cli
+        continue-on-error: true
         run: npm install -g markdownlint-cli
       - name: Lint Markdown
+        continue-on-error: true
         run: |
           markdownlint \
             --disable MD013 MD033 MD034 MD041 MD024 MD036 MD040 MD031 MD032 \
             --ignore "node_modules" \
             --ignore "audits/**" \
-            "**/*.md" || true
+            "**/*.md"

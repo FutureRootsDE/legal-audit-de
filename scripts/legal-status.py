@@ -3,12 +3,12 @@
 legal-audit-de Status-Report.
 
 Zeigt:
-  - KB-Dateienzahl + Aktualitaets-Status (massgeblich ist verifiziert-am, ersatzweise aktualisiert;
-    Dateien mit teilverifiziert-am gelten als eigener Zustand "teilverifiziert" und nie als frisch)
-  - Dateien mit Frontmatter, aber ungueltigem oder zukuenftigem Datum: eigener Zustand "ungueltiges Datum"
+  - KB-Dateienzahl + Aktualitaets-Status: massgeblich ist allein verifiziert-am. Veraltet ist eine Datei,
+    deren verifiziert-am aelter als 90 Tage ist, fehlt oder unbrauchbar ist (ungueltig, in der Zukunft)
+  - Dateien mit teilverifiziert-am: zusaetzlich ausgewiesen, ohne Einfluss auf den Aktualitaets-Status
   - Anzahl <<VERIFIKATION AUSSTEHEND>> / <<UNVERIFIZIERT>>-Platzhalter
-  - Audit-Historie aus audits/
-  - Hook-Konfigurations-Check
+  - Audit-Historie aus dem Schatten-Archiv (Pfad: scripts/legal_paths.py)
+  - Hook-Check: Skript vorhanden und in plugin.json oder .claude/settings.json registriert
 
 Flags:
   --verbose    detaillierte Listen pro Datei
@@ -23,24 +23,24 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from legal_paths import NAVIGATION_FILES, ArchiveUnavailable, audits_dir, plugin_root  # noqa: E402
 from placeholder_check import EXACT_RE, find_deviant  # noqa: E402
 
-STALE_DAYS = 90
+STALE_DAYS = 90  # stale from day 91 on, like kb-freshness.py
 VERY_STALE_DAYS = 180
 
 
-ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[1])
+ROOT = plugin_root()
 KB = ROOT / "knowledge"
-AUDITS = ROOT / "audits"
-HOOKS = ROOT / ".claude" / "hooks"
 AGENTS = ROOT / ".claude" / "agents"
+HOOK_CONFIGS = (".claude-plugin/plugin.json", ".claude/settings.json")
 PRO_MODE_FILENAME = "pro-mode.json"
 FALLBACK_PRO_MODE_FILENAME = "legal-audit-de-pro-mode.json"
 
 
 def kb_categories(kb: Path = KB) -> dict[str, list[Path]]:
     cats = {}
-    for sub in ["gesetze", "themen", "urteile", "behoerden", "checklisten", "anwaelte-tools"]:
+    for sub in ["gesetze", "themen", "urteile", "behoerden", "checklisten", "anwaelte-tools", "en"]:
         d = kb / sub
         cats[sub] = sorted(d.glob("*.md")) if d.exists() else []
     index = kb / "INDEX.md"
@@ -82,29 +82,23 @@ def frontmatter_fields(text: str) -> dict[str, str]:
     return fields
 
 
-def usable_reference(fields: dict[str, str], today: date) -> date | None:
-    """verifiziert-am if it is a valid, non-future date; else aktualisiert under the same conditions."""
-    for key in ("verifiziert-am", "aktualisiert"):
-        parsed = parse_date(fields.get(key, ""))
-        if parsed is not None and parsed <= today:
-            return parsed
-    return None
-
-
 def freshness_state(fields: dict[str, str], today: date) -> tuple[str, int]:
-    """State and verification age: verifiziert-am decides, aktualisiert is the fallback.
+    """State and verification age (-1 without one): only verifiziert-am decides.
 
-    teilverifiziert-am marks a partly verified file: own state, never fresh. A frontmatter with date
-    fields but without any usable (valid, not future) date is "invalid_date"; without date fields
-    (or without frontmatter) it is "no_frontmatter".
+    Neither aktualisiert (last edit) nor teilverifiziert-am (partial check) can replace a full
+    verification. Without date fields the state is "no_frontmatter", without a verifiziert-am value
+    "unverified", with an unusable one (no date or in the future) "invalid_date".
     """
-    reference = usable_reference(fields, today)
-    age = (today - reference).days if reference else -1
-    if "teilverifiziert-am" in fields:
-        return "teilverifiziert", age
-    if reference is None:
-        return ("invalid_date" if fields else "no_frontmatter"), age
-    if age < STALE_DAYS:
+    if not fields:
+        return "no_frontmatter", -1
+    raw = fields.get("verifiziert-am", "")
+    if not raw:
+        return "unverified", -1
+    verified = parse_date(raw)
+    if verified is None or verified > today:
+        return "invalid_date", -1
+    age = (today - verified).days
+    if age <= STALE_DAYS:
         return "fresh", age
     return ("stale" if age < VERY_STALE_DAYS else "very_stale"), age
 
@@ -137,14 +131,24 @@ def scan_file(path: Path, today: date, root: Path = ROOT) -> dict:
     }
 
 
-def audit_history() -> list[dict]:
-    if not AUDITS.exists():
+def _archive() -> tuple[Path | None, str]:
+    """Archive folder and the text shown for it; without a home directory only the reason."""
+    try:
+        path = audits_dir()
+    except ArchiveUnavailable as error:
+        return None, str(error)
+    return path, str(path)
+
+
+def audit_history(archive: Path | None) -> list[dict]:
+    if archive is None or not archive.exists():
         return []
     history = []
-    for entry in sorted(AUDITS.iterdir()):
+    for entry in sorted(archive.iterdir()):
         if entry.is_dir():
             meta = entry / "META.json"
-            info = {"name": entry.name, "path": str(entry.relative_to(ROOT)).replace("\\", "/")}
+            shown = entry.relative_to(ROOT) if entry.is_relative_to(ROOT) else entry
+            info = {"name": entry.name, "path": str(shown).replace("\\", "/")}
             if meta.exists():
                 try:
                     info["meta"] = json.loads(meta.read_text(encoding="utf-8"))
@@ -154,20 +158,44 @@ def audit_history() -> list[dict]:
     return history
 
 
-def hook_status() -> dict:
+def _registered_commands(config: Path, event: str) -> list[str]:
+    """Hook commands (with args) that a plugin manifest or settings file registers for the event."""
+    try:
+        matchers = json.loads(config.read_text(encoding="utf-8"))["hooks"][event]
+        return [" ".join([hook.get("command", ""), *hook.get("args", [])])
+                for matcher in matchers for hook in matcher["hooks"]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return []  # missing, unreadable or without hooks for this event: not registered
+
+
+def hook_status(root: Path = ROOT) -> dict:
+    """A hook is ok when its script has content and a config file registers it for its event.
+
+    Registered in the manifest it runs in the installed plugin, in the settings file when the
+    repository itself is opened as project. This does not execute the hooks.
+    """
+    hooks_dir = root / ".claude" / "hooks"
     status = {}
     for hook_name, script in [
         ("SessionStart", "session_start.py"),
         ("UserPromptSubmit", "prompt_submit.py"),
         ("PostToolUse", "post_write.py"),
     ]:
-        p = HOOKS / script
+        p = hooks_dir / script
+        size = p.stat().st_size if p.is_file() else 0
+        registered_in = [
+            rel for rel in HOOK_CONFIGS
+            if any(f".claude/hooks/{script}" in command.replace("\\", "/")
+                   for command in _registered_commands(root / rel, hook_name))
+        ]
         status[hook_name] = {
             "script": script,
             "exists": p.exists(),
-            "size": p.stat().st_size if p.exists() else 0,
+            "size": size,
+            "registered_in": registered_in,
+            "ok": size > 0 and bool(registered_in),
         }
-    triggers = HOOKS / "triggers.json"
+    triggers = hooks_dir / "triggers.json"
     if triggers.exists():
         try:
             cfg = json.loads(triggers.read_text(encoding="utf-8"))
@@ -177,21 +205,31 @@ def hook_status() -> dict:
     return status
 
 
-def pro_mode_status() -> dict:
-    candidates: list[tuple[str, Path]] = []
+def _home() -> Path | None:
+    try:
+        return Path.home()
+    except RuntimeError:  # no home directory: only the explicit locations are left
+        return None
+
+
+def _pro_mode_candidates() -> list[Path]:
+    home = _home()
+    candidates: list[Path] = []
     plugin_data = os.environ.get("CLAUDE_PLUGIN_DATA")
     if plugin_data:
-        candidates.append(("claude_plugin_data", Path(plugin_data) / PRO_MODE_FILENAME))
-    candidates.append(("claude_fallback", Path.home() / ".claude" / FALLBACK_PRO_MODE_FILENAME))
-    codex_home = os.environ.get("CODEX_HOME") or (Path.home() / ".codex")
-    candidates.append(("codex", Path(codex_home) / FALLBACK_PRO_MODE_FILENAME))
-    copilot_home = os.environ.get("COPILOT_HOME") or (Path.home() / ".copilot")
-    candidates.append(("copilot", Path(copilot_home) / FALLBACK_PRO_MODE_FILENAME))
+        candidates.append(Path(plugin_data) / PRO_MODE_FILENAME)
+    for variable, folder in (("", ".claude"), ("CODEX_HOME", ".codex"), ("COPILOT_HOME", ".copilot")):
+        base = os.environ.get(variable) or (home and home / folder)
+        if base:
+            candidates.append(Path(base) / FALLBACK_PRO_MODE_FILENAME)
+    return candidates
 
+
+def pro_mode_status() -> dict:
     enabled = False
     marker: dict | None = None
     marker_path: str | None = None
-    for _label, path in candidates:
+    for path in _pro_mode_candidates():
         if not path.is_file():
             continue
         try:
@@ -228,6 +266,16 @@ def _in_state(files: list[dict], name: str) -> list[dict]:
     return [f for f in files if f.get("state") == name]
 
 
+def _is_partial(entry: dict) -> bool:
+    return bool(entry.get("teilverifiziert_am"))
+
+
+def _stale_files(files: list[dict]) -> list[dict]:
+    """Everything without a fresh verification; navigation files are no articles and never due."""
+    navigation = {f"knowledge/{rel}" for rel in NAVIGATION_FILES}
+    return [f for f in files if f.get("state") != "fresh" and f["path"] not in navigation]
+
+
 def _kb_section(cats: dict[str, list[Path]], files: list[dict]) -> dict:
     return {
         "total": sum(len(v) for v in cats.values()),
@@ -237,9 +285,11 @@ def _kb_section(cats: dict[str, list[Path]], files: list[dict]) -> dict:
             "stale_90_to_180d": len(_in_state(files, "stale")),
             "very_stale_over_180d": len(_in_state(files, "very_stale")),
             "no_frontmatter": len(_in_state(files, "no_frontmatter")),
-            "teilverifiziert": len(_in_state(files, "teilverifiziert")),
+            "teilverifiziert": len([f for f in files if _is_partial(f)]),
             "invalid_date": len(_in_state(files, "invalid_date")),
-            "basis": "verifiziert-am (ersatzweise aktualisiert); teilverifiziert-am zaehlt nie als frisch",
+            "unverified": len(_in_state(files, "unverified")),
+            "stale_total": len(_stale_files(files)),
+            "basis": "verifiziert-am; teilverifiziert zaehlt zusaetzlich (Ueberschneidung mit den anderen Werten)",
         },
     }
 
@@ -261,11 +311,10 @@ def _placeholder_section(files: list[dict]) -> dict:
 
 
 def _add_verbose(report: dict, files: list[dict]) -> None:
-    stale = _in_state(files, "stale") + _in_state(files, "very_stale")
     with_deviant = [f for f in files if f.get("deviant_placeholders")]
-    report["kb"]["stale_files"] = [{"path": f["path"], "age_days": f["verification_age_days"]} for f in stale]
+    report["kb"]["stale_files"] = [{"path": f["path"], "age_days": f["verification_age_days"]} for f in _stale_files(files)]
     report["kb"]["teilverifiziert_files"] = [
-        {"path": f["path"], "teilverifiziert_am": f["teilverifiziert_am"]} for f in _in_state(files, "teilverifiziert")]
+        {"path": f["path"], "teilverifiziert_am": f["teilverifiziert_am"]} for f in files if _is_partial(f)]
     report["placeholders"]["deviant_files"] = [
         {"path": f["path"], "findings": f["deviant_placeholders"]} for f in with_deviant]
     report["placeholders"]["files"] = [
@@ -280,12 +329,14 @@ def build_report(verbose: bool, today: date | None = None, root: Path = ROOT) ->
     today = today or date.today()
     cats = kb_categories(root / "knowledge")
     files = _scan_all(cats, today, root)
+    archive, archive_text = _archive()
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "project_dir": str(ROOT),
         "kb": _kb_section(cats, files),
         "placeholders": _placeholder_section(files),
-        "audits": audit_history(),
+        "audits": audit_history(archive),
+        "audits_dir": archive_text,
         "hooks": hook_status(),
         "pro_mode": pro_mode_status(),
     }
@@ -300,15 +351,19 @@ def _kb_lines(kb: dict) -> list[str]:
         f"  Gesamt: {kb['total']} Dateien",
         f"  Kategorien: " + ", ".join(f"{k}={v}" for k, v in kb['by_category'].items()),
         f"  Aktualitaet:",
-        "    (Alter der Verifikation: verifiziert-am, ersatzweise aktualisiert)",
-        f"    - Aktuell (<90 Tage):     {kb['aktualitaet']['fresh_under_90d']}",
-        f"    - Stale (90-180 Tage):    {kb['aktualitaet']['stale_90_to_180d']}",
-        f"    - Sehr Stale (>180 Tage): {kb['aktualitaet']['very_stale_over_180d']}",
-        f"    - Teilverifiziert:        {kb['aktualitaet']['teilverifiziert']}",
+        "    (Alter der vollstaendigen Verifikation: verifiziert-am)",
+        f"    - Aktuell (bis 90 Tage):  {kb['aktualitaet']['fresh_under_90d']}",
+        f"    - Stale (91-179 Tage):    {kb['aktualitaet']['stale_90_to_180d']}",
+        f"    - Sehr Stale (ab 180):    {kb['aktualitaet']['very_stale_over_180d']}",
+        f"    - Ohne verifiziert-am:    {kb['aktualitaet']['unverified']}",
         f"    - Ohne Frontmatter:       {kb['aktualitaet']['no_frontmatter']}",
     ]
     if kb["aktualitaet"].get("invalid_date", 0):
         lines.append(f"    - Ungueltiges Datum:      {kb['aktualitaet']['invalid_date']}")
+    lines += [
+        f"  Veraltet insgesamt:         {kb['aktualitaet']['stale_total']}",
+        f"  Zusaetzlich teilverifiziert: {kb['aktualitaet']['teilverifiziert']} (in den Werten oben enthalten)",
+    ]
     return lines
 
 
@@ -328,8 +383,8 @@ def _placeholder_lines(ph: dict) -> list[str]:
     return lines
 
 
-def _audit_lines(audits: list[dict]) -> list[str]:
-    lines = ["", "Audit-Historie:"]
+def _audit_lines(audits: list[dict], archive: str) -> list[str]:
+    lines = ["", "Audit-Historie:", f"  Archiv: {archive}"]
     if not audits:
         return lines + ["  Keine Audits durchgefuehrt (noch)."]
     lines.append(f"  Gesamt: {len(audits)} Audits")
@@ -342,14 +397,21 @@ def _audit_lines(audits: list[dict]) -> list[str]:
     return lines
 
 
+def _hook_verdict(info: dict) -> str:
+    if info["ok"]:
+        return f"OK, registriert in {', '.join(info['registered_in'])}"
+    if not info["exists"]:
+        return "FEHLT"
+    return "LEER" if not info["size"] else "NICHT REGISTRIERT"
+
+
 def _hook_lines(hooks: dict) -> list[str]:
     lines = ["", "Hook-Status:"]
     for hook, info in hooks.items():
         if hook == "trigger_patterns":
             lines.append(f"  Trigger-Patterns: {info}")
         else:
-            ok = "OK" if info["exists"] else "FEHLT"
-            lines.append(f"  {hook}: {ok} ({info['script']})")
+            lines.append(f"  {hook}: {_hook_verdict(info)} ({info['script']})")
     return lines
 
 
@@ -362,7 +424,7 @@ def _pro_mode_lines(pm: dict) -> list[str]:
     lines.append(f"  Agent-Varianten:  {variants} ({'OK' if pm['variants_complete'] else 'INKOMPLETT'})")
     if not pm["variants_complete"]:
         missing = [n for n in pm["variants_expected"] if n not in pm["variants_present"]]
-        lines.append(f"    fehlt: {', '.join(missing)} — Run: python3 scripts/sync-pro-variants.py --apply")
+        lines.append(f"    fehlt: {', '.join(missing)}. Plugin neu installieren, im Repo: python scripts/sync-pro-variants.py --apply")
     return lines
 
 
@@ -371,7 +433,7 @@ def _action_lines(report: dict) -> list[str]:
     lines = ["", "Empfohlene Aktionen:"]
     if ph["total"] > 10:
         lines.append("  - /legal-update --fix-pending  (Platzhalter aufloesen)")
-    if kb["aktualitaet"]["stale_90_to_180d"] + kb["aktualitaet"]["very_stale_over_180d"] > 0:
+    if kb["aktualitaet"]["stale_total"] > 0:
         lines.append("  - /legal-update --stale-only   (veraltete KB-Dateien)")
     if kb["aktualitaet"]["teilverifiziert"] > 0:
         lines.append("  - /legal-update <slug>         (teilverifizierte Dateien vollstaendig verifizieren)")
@@ -386,7 +448,7 @@ def render_text(report: dict) -> str:
     lines = ["=== legal-audit-de Status ===", f"Generiert: {report['generated_at']}",
              f"Pfad: {report['project_dir']}", ""]
     lines += _kb_lines(report["kb"]) + [""] + _placeholder_lines(report["placeholders"])
-    lines += _audit_lines(report["audits"]) + _hook_lines(report["hooks"])
+    lines += _audit_lines(report["audits"], report["audits_dir"]) + _hook_lines(report["hooks"])
     lines += _pro_mode_lines(report["pro_mode"]) + _action_lines(report)
     return "\n".join(lines)
 
@@ -411,7 +473,8 @@ def main() -> int:
             if report["kb"].get("stale_files"):
                 print("\nStale-Dateien:")
                 for f in report["kb"]["stale_files"]:
-                    print(f"  {f['path']} ({f['age_days']} Tage alt)")
+                    age = f"{f['age_days']} Tage alt" if f["age_days"] >= 0 else "keine gueltige Verifikation"
+                    print(f"  {f['path']} ({age})")
             if report["kb"].get("teilverifiziert_files"):
                 print("\nTeilverifizierte Dateien:")
                 for f in report["kb"]["teilverifiziert_files"]:

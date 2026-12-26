@@ -1,5 +1,6 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
+quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://webbkoll.5july.net/
   - https://observatory.mozilla.org/
@@ -20,7 +21,7 @@ geltungsbereich: [DE, EU, weltweit]
 > nicht DSGVO-Konformitaet; ein "rotes" Ergebnis ist nicht automatisch ein
 > DSGVO-Verstoss.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Scanner- und Audit-Tools
 
@@ -237,3 +238,4 @@ auf Codeberg.
 - **2026-11-14** (Batch E, stale-only): Zwei Platzhalter mit Suffixen zu "Dauerhafte Verfuegbarkeit" (PrivacyScore) und "Existenz Pruef-Dich-selbst-Tool" (BayLDA, jeweils Stand 2026-05-08) auf die einheitliche Form des Verifikationsmarkers normiert. BFSG-Anwendungsstichtag 28.06.2025 gegen gesetze-im-internet.de/bfsg bestaetigt.
 - **2026-11-14** (Batch E3, Live-Pruefung): Jeden Scanner-Eintrag live abgerufen. Webbkoll (webbkoll.5july.net), SSL Labs (ssllabs.com/ssltest/), axe DevTools (deque.com/axe/), WAVE (wave.webaim.org), Pa11y (pa11y.org), Cookiebot-Scanner (cookiebot.com/de/cookie-scanner/), Cookiepedia (cookiepedia.co.uk, weiterhin OneTrust), privacyguides.org, Ghostery (ghostery.com) und PrivacyBadger (privacybadger.org) erreichbar und unveraendert. **Mozilla Observatory**: alte URL `observatory.mozilla.org` liefert HTTP 301 permanent auf `developer.mozilla.org/en-US/observatory` — URL im Eintrag korrigiert. **PrivacyScore**: zweiter ECONNREFUSED am 2026-11-14 bestaetigt; Eintrag mit Hinweis verschaerft, Platzhalter bleibt. **securityheaders.com**: Live-WebFetch lieferte HTTP 403 (Bot-Schutz), Dienst im Browser weiterhin erreichbar — kein Markerwechsel. **BayLDA-Checklisten**: PDF `baylda_checkliste_handel_solo.pdf` auf lda.bayern.de weiterhin verlinkt, Platzhalter zum frueheren "Pruef Dich selbst"-Tool bleibt. `aktualisiert` und `verifiziert-am` auf 2026-11-14 gesetzt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): BFSG-Ausnahme auf Kleinstunternehmen bei Dienstleistungen beschraenkt (§ 2 Nr. 17, § 3 Abs. 3 BFSG); Art. 32 DSGVO als Abwaegungsmassstab statt Header-/TLS-Standard; Pa11y-Lizenz LGPL-3.0; Cookiebot-Scanner-URL auf /de/cookie-checker/; Betreiber Snyk bei securityheaders.com; Prozentangabe zur axe-Abdeckung entfernt; Abschnitt privacytools.io (kein Scanner) gestrichen; Abschnitt PrivacyScore samt Marker entfernt (Dienst nicht erreichbar).
+- **2026-12-25**: `quelle-primaer` ergaenzt (Leitnorm, URL abgerufen); Inhalte nicht neu geprueft. Am 2026-12-26 `teilverifiziert-am` deshalb auf 2026-11-15 zurueckgesetzt.

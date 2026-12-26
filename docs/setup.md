@@ -23,7 +23,7 @@ description: "Installation fuer Claude Code, Codex CLI und Copilot CLI, plus Pro
 
 | Komponente | Mindestversion | Notiz |
 |------------|----------------|-------|
-| Python | 3.10 | Fuer Hook-Skripte und Sync-Tool |
+| Python | 3.10 | Fuer Hook-Skripte und Sync-Tool; Aufruf mit `python`, falls nicht vorhanden mit `python3` |
 | Eine CLI | siehe unten | Claude Code, Codex CLI oder Copilot CLI |
 
 Optional:
@@ -56,7 +56,7 @@ cd legal-audit-de
 claude
 ```
 
-Beim ersten Start laedt der SessionStart-Hook nur `knowledge/INDEX.md`. Danach:
+Im Clone registriert `.claude/settings.json` dieselben Hooks wie das installierte Plugin. Beim Start laedt der SessionStart-Hook nur `knowledge/INDEX.md`. Danach:
 
 ```text
 /legal-audit /pfad/zu/deinem-projekt
@@ -65,7 +65,7 @@ Beim ersten Start laedt der SessionStart-Hook nur `knowledge/INDEX.md`. Danach:
 ### Was Claude Code gegenueber Codex und Copilot exklusiv kann
 
 - `SessionStart`-Hook fuer KB-Index-Loading
-- `UserPromptSubmit`-Hook fuer automatisches KB-Routing nach Schlagwoertern
+- `UserPromptSubmit`-Hook fuer automatische KB-Hinweise nach Schlagwoertern (Pfad, Pruefstand, Auszug)
 - `PostToolUse`-Hook fuer Disclaimer-Validierung
 - Native `WebSearch` fuer Aktenzeichen-Recherche
 
@@ -95,7 +95,7 @@ codex
 
 - Kein `SessionStart`- und `UserPromptSubmit`-Hook. Skills uebernehmen das KB-Routing selbst.
 - Kein `WebSearch`-Tool. Tier-1-Verifikation nur ueber `http.get` gegen die Whitelist in `.codex/config.toml`.
-- Modell-Wahl: das Plugin notiert `claude-opus-4-7[1m]` als Original. Codex-User waehlen ein aequivalentes Large-Context-Modell, z. B. `gpt-5`.
+- Modell-Wahl: die Agents nennen den Claude-Alias `opus`. Codex-User waehlen ein aequivalentes Large-Context-Modell, z. B. `gpt-5`.
 
 ## GitHub Copilot CLI
 
@@ -111,9 +111,7 @@ Die Copilot-Adapter liegen unter `.github/agents/`, `.github/prompts/`, `.github
 
 ## Pro-Mode fuer Claude-Pro-Abonnenten
 
-Claude-Pro-Abos (20 USD/mo) haben **keinen** Zugriff auf den 1M-Kontext. Der Default-Dispatch der Agents auf `claude-opus-4-7[1m]` endet bei Pro-Usern mit `1M context requires usage credits or Max plan`.
-
-Loesung: Pro-Mode aktivieren. Damit dispatchen die Commands die `-pro`-Agentenvarianten mit Standard-Kontext (~200 K Tokens).
+Der Pro-Mode ist fuer kleine Kontextfenster oder knappes Nutzungskontingent gedacht, etwa im Claude-Pro-Abo. Die Commands dispatchen dann die `-pro`-Agentenvarianten: gleiches Modell (Alias `opus`), gleicher Prompt, ergaenzt um ein Sparprotokoll (nur passende KB-Chunks, kurze Zitate, Teillaeufe bei grossen Codebases). Das Kontextfenster des Modells aendert der Pro-Mode nicht; wer hart auf 200K begrenzen will, setzt zusaetzlich `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`.
 
 ```text
 /legal-pro-mode enable
@@ -122,7 +120,7 @@ Loesung: Pro-Mode aktivieren. Damit dispatchen die Commands die `-pro`-Agentenva
 oder direkt per Skript:
 
 ```bash
-python3 scripts/legal-audit-pro-mode.py enable
+python scripts/legal-audit-pro-mode.py enable
 ```
 
 Status pruefen:
@@ -131,7 +129,7 @@ Status pruefen:
 /legal-pro-mode status
 ```
 
-Der Marker liegt unter `${CLAUDE_PLUGIN_DATA}/pro-mode.json` und ueberlebt Plugin-Updates und Marketplace-Refreshs.
+Der Marker liegt unter `~/.claude/legal-audit-de-pro-mode.json` und ueberlebt Plugin-Updates und Marketplace-Refreshs.
 
 ## Optional: chrome-devtools-mcp fuer Live-Browser-Checks
 

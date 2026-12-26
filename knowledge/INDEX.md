@@ -1,8 +1,8 @@
-# Anwalt_Claude — Knowledge Base Index
+# legal-audit-de: Knowledge Base Index
 
-**Stand:** 2026-11-14 | **KB-Version:** 1.2 | **Letztes `/legal-update --all`:** 2026-05-08 | **Letztes `/legal-update --stale-only`:** 2026-11-14
+**Stand:** 2026-12-26 | **KB-Version:** 1.3 | **Letztes `/legal-update --all`:** 2026-05-08 | **Letztes `/legal-update --stale-only`:** 2026-11-14
 
-Diese Knowledge Base ist ein **Obsidian-kompatibler Markdown-Vault** mit Primaer-Rechtsinformationen fuer deutsches und europaeisches Recht. Sie wird via Hooks on-demand in Claude-Sitzungen geladen — diese INDEX.md ist die **einzige immer-geladene Datei** (via SessionStart-Hook). Alle anderen Dateien werden nur geladen, wenn der UserPromptSubmit-Hook passende Schlagwoerter erkennt (siehe `.claude/hooks/triggers.json`) oder der User `/legal-kb <slug>` aufruft.
+Obsidian-kompatibler Markdown-Vault zum deutschen und europaeischen Recht. Diese INDEX.md laedt der SessionStart-Hook in jede Sitzung. Bei passenden Schlagwoertern (`.claude/hooks/triggers.json`) nennt der UserPromptSubmit-Hook Pfad, Pruefstand und Auszug der Artikel; die volle Datei kommt per Read oder `/legal-kb <slug>`.
 
 ## Disclaimer (global, gilt fuer alle KB-Dateien)
 
@@ -12,16 +12,19 @@ Diese Knowledge Base ist ein **Obsidian-kompatibler Markdown-Vault** mit Primaer
 
 | Gebiet | Verzeichnis | Kern-Dateien |
 |--------|-------------|--------------|
-| Datenschutz (DSGVO/BDSG/TDDDG) | `gesetze/`, `themen/` | `dsgvo.md`, `bdsg.md`, `tdddg.md`, `avv-muster.md`, `verarbeitungsverzeichnis.md`, `tom.md`, `dsfa.md`, `drittland-transfer.md`, `datenschutzerklaerung.md`, `cookie-consent.md`, `tracking-analytics.md`, `meldepflicht-datenpanne.md` |
+| Datenschutz (DSGVO/BDSG/TDDDG) | `gesetze/`, `themen/` | `dsgvo.md`, `bdsg.md`, `tdddg.md`, `avv-muster.md`, `verarbeitungsverzeichnis.md`, `tom.md`, `dsfa.md`, `drittland-transfer.md`, `datenschutzerklaerung.md`, `cookie-consent.md`, `tracking-analytics.md`, `meldepflicht-datenpanne.md`, `auskunftsanspruch.md` (Art. 15 DSGVO), `automatisierte-entscheidung.md` (Art. 22 DSGVO, § 37a BDSG), `beschaeftigtendatenschutz.md` (§ 26 BDSG) |
 | Marketing (UWG/PAngV) | `gesetze/`, `themen/` | `uwg.md` (inkl. EmpCo-Richtlinie (EU) 2024/825 / Greenwashing-Umsetzung), `pangv.md` (Preisangabengesetz vom 03.12.1984, geaendert durch BGBl. 2026 I Nr. 314; Aenderungen in Kraft ab 01.01.2027), `email-marketing.md`, `werbekennzeichnung.md`, `preisangaben.md` |
 | Vertragsrecht (BGB) | `gesetze/`, `themen/` | `bgb-agb.md`, `agb-muster.md`, `widerrufsbelehrung.md` (§ 356a BGB elektronische Widerrufsfunktion), `button-loesung.md` (§ 312j Abs. 3 + § 312k + § 356a BGB) |
-| Telemedien/Plattform (DDG/DSA/DMA) | `gesetze/`, `themen/` | `ddg.md`, `dsa.md`, `dma.md`, `impressum.md` |
+| Telemedien/Plattform (DDG/DSA/DMA/P2B) | `gesetze/`, `themen/` | `ddg.md`, `dsa.md`, `dma.md`, `p2b-vo.md` (VO (EU) 2019/1150), `impressum.md` |
 | KI / Barrierefreiheit (AI Act / BFSG) | `gesetze/`, `themen/` | `ai-act.md` (VO (EU) 2024/1689 i. d. F. VO (EU) 2026/1744 "Digital Omnibus on AI" seit 27.07.2026), `bfsg.md`, `ki-transparenz.md`, `barrierefreiheit.md`, `ki-content.md` |
 | Urheber/Marken (UrhG/MarkenG) | `gesetze/`, `themen/` | `urhg.md`, `markeng.md`, `urheber-stockfoto.md`, `fotos-dritter-kug.md`, `zitatrecht.md` |
 | IT-Sicherheit (NIS2) | `gesetze/` | `nis2-bsig.md` |
+| Produkt-Cybersicherheit (CRA) | `gesetze/` | `cra.md` (VO (EU) 2024/2847; Kapitel IV (Art. 35 bis 51) seit 11.06.2026, Art. 14 seit 11.09.2026, Rest ab 11.12.2027) |
+| Produkthaftung | `gesetze/` | `produkthaftung.md` (ProdHaftG 2026, BGBl. 2026 I Nr. 321, seit 09.12.2026) |
 | Social Media / Plattform-Pflege | `themen/` | `social-media-datenschutz.md` |
 | Werbung mit Siegeln/Auszeichnungen | `themen/` | `siegel-werbung.md` |
 | Tool-Katalog (DSGVO-Einordnung von ~80 SaaS-Tools) | `themen/` | `tool-katalog.md` |
+| Englische Kurzuebersicht | `en/` | `SUMMARY.md` |
 
 ## Rechtsprechung (Auswahl)
 
@@ -52,6 +55,8 @@ Unter `checklisten/`:
 - `audit-ecommerce.md` — Shop-Systeme
 - `audit-n8n.md` — n8n-Workflows
 - `audit-content-blog.md` — Content/Blog/YouTube
+- `audit-mobile-app.md`: Mobile Apps (iOS, Android, React Native, Flutter)
+- `audit-api.md`: API und Backend ohne Oberflaeche
 - `general-pre-launch.md` — generischer Pre-Launch-Check
 
 ## Anwalts-/Tool-Empfehlungen
@@ -79,7 +84,9 @@ Unter `anwaelte-tools/`:
 
 ## Update-Historie (letzter `--all`-Run)
 
-- **2026-05-08:** `/legal-update --all` ueber alle damals 63 KB-Dateien (historischer Wert, Stichtag 2026-05-08; heute 65 Dateien plus INDEX). Logs:
+- **2026-12-26:** Korrekturen aus unabhaengiger Zweitpruefung in 29 Dateien (u. a. § 312k BGB nach BGH I ZR 243/25, Leitsatz 3, und BT-Drs. 19/30840, S. 18; BSIG-Fassung nach BGBl. 2026 I Nr. 364; Open-Source-Ausnahme Art. 32 Abs. 5 CRA; kuenftiger Art. 30 Abs. 5 DSGVO; BGH VI ZR 97/22). Bestand unveraendert 74 Dateien plus INDEX, 57 offene Verifikationsmarker in 38 Dateien; veraltet sind `tool-katalog.md` sowie (ohne `verifiziert-am`) `beschaeftigtendatenschutz.md` und `audit-mobile-app.md`.
+- **2026-12-25:** Neun neue Dateien (`gesetze/cra.md`, `gesetze/produkthaftung.md`, `gesetze/p2b-vo.md`, `themen/auskunftsanspruch.md`, `themen/automatisierte-entscheidung.md`, `themen/beschaeftigtendatenschutz.md`, `checklisten/audit-mobile-app.md`, `checklisten/audit-api.md`, `en/SUMMARY.md`); Rechtsstand-Delta in 26 Bestandsdateien (u. a. KI-VO-Fristen zum 02.12.2026, BGH VI ZR 97/22, Rechtsmittel C-703/25 P, Art. 30 Abs. 5 DSGVO beschlossen und noch nicht in Kraft), Querverweise ergaenzt. Bestand am 2026-12-25: 74 Dateien plus INDEX, 53 offene Verifikationsmarker in 37 Dateien, veraltet sind `tool-katalog.md` und (ohne `verifiziert-am`) `beschaeftigtendatenschutz.md`.
+- **2026-05-08:** `/legal-update --all` ueber alle damals 63 KB-Dateien (historischer Wert, Stichtag 2026-05-08). Logs:
   - `.claude/logs/kb-updates.log` (62 Eintraege)
   - `.claude/logs/zitate-verifikation-2026-05-08.log` (134 Eintraege)
   - Schatten-Report: `audits/legal-update-2026-05-08-summary.md`

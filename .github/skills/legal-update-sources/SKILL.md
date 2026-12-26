@@ -1,20 +1,22 @@
 ---
 name: legal-update-sources
-description: Aktualisiert KB-Artikel gegen Primaerquellen. Nutze diese Skill wenn /legal-update aufgerufen wird ODER wenn die Verifikation eines im aktuellen Arbeitskontext verwendeten KB-Artikels 90 Tage oder aelter ist (dann zuerst nur den User warnen und /legal-update empfehlen).
+description: Aktualisiert KB-Artikel gegen Primaerquellen. Nutze diese Skill wenn /legal-update aufgerufen wird ODER wenn die Verifikation eines im aktuellen Arbeitskontext verwendeten KB-Artikels aelter als 90 Tage ist (dann zuerst nur den User warnen und /legal-update empfehlen).
 ---
 <!--
   AUTO-GENERATED — DO NOT EDIT DIRECTLY.
   Source: .claude/skills/legal-update-sources/SKILL.md
-  Regenerate via: python3 scripts/sync-platforms.py --apply
+  Regenerate via: python scripts/sync-platforms.py --apply
 -->
 # Knowledge-Base Aktualitaets-Workflow
+
+> **Pfade:** `knowledge/`, `templates/` und `scripts/` liegen im Plugin-Ordner `${GITHUB_WORKSPACE}`, nicht im Projekt des Users. Steht hier statt eines echten Pfads noch ein Platzhalter mit Dollarzeichen, ist das Repo selbst als Projekt geoeffnet: setze dann ueberall die Repo-Wurzel ein. Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`.
 
 Haelt die Rechts-KB aktuell gegen Primaerquellen.
 
 ## Trigger
 
 - Expliziter Aufruf: `/legal-update <slug>` oder `/legal-update --stale-only`
-- Stale-Hinweis: wenn eine verwendete KB-Datei ein `verifiziert-am:` (ersatzweise `aktualisiert:`) hat, das 90 Tage oder aelter ist, warnt Claude den User mit dem tatsaechlichen Alter und empfiehlt `/legal-update <slug>`. Der Hook prueft das Alter nicht — lies es aus dem Frontmatter. Das Update selbst startet erst auf Wunsch des Users.
+- Stale-Hinweis: wenn das `verifiziert-am:` einer verwendeten KB-Datei aelter als 90 Tage ist oder fehlt, warnt Claude den User mit dem tatsaechlichen Alter und empfiehlt `/legal-update <slug>`. Der Hook prueft das Alter nicht — lies es aus dem Frontmatter. Das Update selbst startet erst auf Wunsch des Users.
 
 ## Delegation
 
@@ -33,13 +35,13 @@ Die Recherche- und Verifikations-Arbeit uebernimmt der `legal-researcher`-Agent.
 
 ## Optionaler Vorab-Schritt: API-Sammelpruefung
 
-`python scripts/verify-citations.py [--only-pending]` fragt Bundesgerichts-Aktenzeichen der KB gegen die Rechtsinformations-API des Bundes ab (optional, Testphase, nur sieben Bundesgerichte, gecacht und gedrosselt). Treffer mit ECLI und Datum gelten als Primaerbeleg; NOT_IN_DATASET und NOT_COVERED sind kein Gegenbeweis und fuehren zurueck auf die Tier-1-Kaskade. Das Skript schreibt nie in die KB (ausser explizit mit `--write-ecli`) und entfernt keine Marker.
+`python "${GITHUB_WORKSPACE}/scripts/verify-citations.py" [--only-pending]` fragt Bundesgerichts-Aktenzeichen der KB gegen die Rechtsinformations-API des Bundes ab (optional, Testphase, nur sieben Bundesgerichte, gecacht und gedrosselt). Treffer mit ECLI und Datum gelten als Primaerbeleg; NOT_IN_DATASET und NOT_COVERED sind kein Gegenbeweis und fuehren zurueck auf die Tier-1-Kaskade. Das Skript schreibt nie in die KB (ausser explizit mit `--write-ecli`) und entfernt keine Marker.
 
 ## Stale-Detection
 
-Ein KB-Artikel gilt als "stale", wenn `verifiziert-am:` 90 Tage oder aelter ist (massgeblich ist die Verifikation, nicht die letzte Bearbeitung). Fehlt `verifiziert-am:`, zaehlt `aktualisiert:`. `scripts/legal-status.py` weist 90 bis 180 Tage als "stale" und ab 180 Tagen als "sehr stale" aus.
+Ein KB-Artikel gilt als "stale", wenn `verifiziert-am:` aelter als 90 Tage ist, fehlt oder ungueltig ist. `aktualisiert:` (letzte Bearbeitung) ersetzt die Verifikation nicht. `scripts/legal-status.py` weist 91 bis 179 Tage als "stale" und ab 180 Tagen als "sehr stale" aus.
 
-Dateien mit `teilverifiziert-am:` sind ein eigener Zustand ("teilverifiziert"): sie gelten nie als frisch und werden einzeln per `/legal-update <slug>` vollstaendig verifiziert.
+`teilverifiziert-am:` aendert daran nichts: auch eine teilverifizierte Datei ist veraltet, wenn ihr `verifiziert-am:` es ist. Der Status-Report weist Teilverifikationen zusaetzlich aus; vervollstaendige sie einzeln per `/legal-update <slug>`.
 
 Unabhaengig davon kann ein manueller Trigger (ein verlinktes Urteil oder Gesetz hat sich zwischenzeitlich geaendert) eine Pruefung anstossen; das aendert nicht die Stale-Definition.
 
@@ -81,6 +83,6 @@ muss das Skill den Marker vor dem Dispatch eines `legal-*`-Subagents selbst prue
    - `legal-auditor-pro`     statt `legal-auditor`
    - `legal-researcher-pro`  statt `legal-researcher`
    - `legal-text-writer-pro` statt `legal-text-writer`
-3. **Sonst** dispatche die Default-1M-Variante.
+3. **Sonst** dispatche die Default-Variante. Beide Varianten nutzen dasselbe Modell, `-pro` ergaenzt nur das Sparprotokoll.
 
-Aktivieren via: `python3 scripts/legal-audit-pro-mode.py enable`.
+Aktivieren via: `python scripts/legal-audit-pro-mode.py enable`.

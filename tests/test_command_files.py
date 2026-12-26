@@ -59,7 +59,56 @@ CLIENT_TEST_TOOLS = {
 CLIENT_TEST_FORBIDDEN = ("fill", "fill_form", "type_text", "upload_file", "handle_dialog", "drag",
                          "performance_start_trace", "performance_stop_trace",
                          "performance_analyze_insight", "take_heapsnapshot")
+PYTHON_FALLBACK = "Skriptaufrufe nutzen `python`; falls nicht vorhanden, `python3`."
 QUOTE_RE = re.compile("„([^“”]*)“")
+
+
+class PluginPaths(unittest.TestCase):
+    """In an installed plugin CLAUDE_PROJECT_DIR is the audited project, so plugin files need the plugin root."""
+
+    def setUp(self):
+        base = ROOT / ".claude"
+        self.commands = sorted((base / "commands").glob("*.md"))
+        self.sources = [*self.commands, *sorted((base / "agents").glob("*.md")),
+                        *sorted((base / "skills").glob("*/SKILL.md"))]
+
+    def test_plugin_files_are_never_addressed_via_the_project(self):
+        self.assertGreater(len(self.sources), 15)
+        for path in self.sources:
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("${CLAUDE_PROJECT_DIR}", text, path)
+            self.assertEqual(text.count("python3"), text.count(PYTHON_FALLBACK), path)
+            self.assertNotRegex(text, r"python scripts/(?!sync-pro-variants)", path)
+
+    def test_every_file_explains_the_paths(self):
+        for path in self.sources:
+            text = path.read_text(encoding="utf-8")
+            self.assertEqual(text.count("> **Pfade:** `knowledge/`"), 1, path)
+            notice = next(line for line in text.splitlines() if line.startswith("> **Pfade:**"))
+            self.assertTrue(notice.endswith(PYTHON_FALLBACK), path)
+
+    def test_audit_excludes_its_own_shadow_copy(self):
+        for rel in ("commands/legal-audit.md", "skills/legal-audit-codebase/SKILL.md"):
+            text = (ROOT / ".claude" / rel).read_text(encoding="utf-8")
+            self.assertRegex(text, r'audit-compare\.py" --auto <\w+> --exclude <archivordner>', rel)
+
+    def test_called_scripts_exist(self):
+        for path in self.sources:
+            for rel in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/(scripts/[\w.-]+\.py)", path.read_text(encoding="utf-8")):
+                self.assertTrue((ROOT / rel).is_file(), f"{path}: {rel}")
+
+    def test_codex_agents_carry_the_model_note(self):
+        for path in (ROOT / ".codex/agents").glob("*.md"):
+            self.assertIn("Codex-User waehlt", command_frontmatter(path).get("model_note", ""), path)
+
+    def test_kb_update_warns_about_the_plugin_cache(self):
+        text = (ROOT / ".claude/commands/legal-update.md").read_text(encoding="utf-8")
+        self.assertIn("`plugins/cache`", text)
+        self.assertIn("beim naechsten Plugin-Update verloren", text)
+
+    def test_agents_use_the_model_alias(self):
+        for path in (ROOT / ".claude/agents").glob("*.md"):
+            self.assertEqual(command_frontmatter(path)["model"], "opus", path)
 
 
 class ClientTestCommand(unittest.TestCase):
@@ -123,8 +172,9 @@ class ClientTestCommand(unittest.TestCase):
         self.assertIn("höchstens `notice`", rule)
 
     def test_button_and_notice_only_rules(self):
-        self.assertIn("**SHOP-02 (Bestellbutton), SHOP-04 (Widerrufsfunktion), SHOP-05 (Kündigungsschaltfläche):** "
+        self.assertIn("**SHOP-02 (Bestellbutton) und SHOP-04 (Widerrufsfunktion):** "
                       "`defect` nur, wenn die Schaltfläche fehlt.", self.text)
+        self.assertIn("**SHOP-05 (Kündigungsschaltfläche):** höchstens `notice`, nie `defect`", self.text)
         self.assertIn("**SEC-02 (HSTS) und SEC-08 (Sicherheitsmerkmale von Cookies):** höchstens `notice`", self.text)
 
     def test_scripts_addressed_via_plugin_root(self):

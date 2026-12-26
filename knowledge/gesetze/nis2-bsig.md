@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
 quelle-primaer: https://www.gesetze-im-internet.de/bsig_2025/
 quellen-sekundaer:
   - https://www.bundestag.de/dokumente/textarchiv/2025/kw46-de-nis-2-1123138
@@ -7,10 +7,11 @@ quellen-sekundaer:
   - https://www.bsi.bund.de/DE/Themen/Regulierte-Wirtschaft/NIS-2-regulierte-Unternehmen/NIS-2-Pflichten/nis-2-pflichten.html
   - https://eur-lex.europa.eu/eli/dir/2022/2555/oj
   - https://www.recht.bund.de/bgbl/1/2025/301/VO.html
+  - https://www.recht.bund.de/bgbl/1/2026/364/VO.html
   - https://www.gesetze-im-internet.de/bsig_2025/__33.html
   - https://www.gesetze-im-internet.de/bsig_2025/__65.html
 verifiziert-am: 2026-10-24
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
 
@@ -21,7 +22,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-10-24
+> **Stand:** 2026-12-26
 
 # BSIG / NIS-2-Umsetzungsgesetz (NIS2UmsuCG)
 
@@ -38,7 +39,13 @@ Quellen: Bundesregierung, Bundestag-Pressearchiv (2025-11), BGBl. 2025 I Nr. 301
 
 Art. 1 des Gesetzes erlaesst ein neues BSI-Gesetz (BSIG); das BSI-Gesetz vom 14.08.2009 ist nach Art. 29 am Tag nach der Verkuendung ausser Kraft getreten.
 
-Fassung: BSIG vom 02.12.2025, zuletzt geaendert durch Art. 8 G v. 22.10.2026 (BGBl. 2026 I Nr. 318).
+Fassung: BSIG vom 02.12.2025, zuletzt geaendert durch Art. 2 des Gesetzes zur Staerkung der Cybersicherheit vom 30.11.2026 (BGBl. 2026 I Nr. 364, verkuendet 02.12.2026, in Kraft seit 03.12.2026). Davor: Gesetz zur Durchfuehrung der Verordnung (EU) 2024/2847 vom 20.11.2026 (BGBl. 2026 I Nr. 355), das gestaffelt in Kraft tritt; Einzelheiten und die spaetere Umnummerierung der Bussgeldvorschriften in [[cra]]. Davor: Art. 8 G v. 22.10.2026 (BGBl. 2026 I Nr. 318).
+
+Wesentliche Aenderungen durch BGBl. 2026 I Nr. 364 (Art. 2), soweit fuer Unternehmen relevant:
+- **§ 31 Abs. 2 bis 6 BSIG (nur Betreiber kritischer Anlagen):** Systeme zur Angriffserkennung bleiben Pflicht (Abs. 2). Neu ist die automatisierte Uebermittlung von Verfuegbarkeits- und Angriffsindikatoren sowie Informationen zu Schwachstellen an das BSI, innerhalb von zwoelf Monaten nach der Einstufung als Betreiber, jedoch nicht frueher als zwoelf Monate nach Veroeffentlichung der BSI-Anforderungen (Abs. 3 und 6). `<<VERIFIKATION AUSSTEHEND>>`: Pruefauftrag, ob und wann das BSI die Anforderungen nach § 31 Abs. 6 BSIG veroeffentlicht hat (Fristbeginn).
+- **§ 39 Abs. 1 Satz 1 BSIG:** Die turnusmaessige Nachweispflicht nimmt nur noch auf § 31 Abs. 1 BSIG Bezug, nicht mehr auf die Angriffserkennung nach § 31 Abs. 2.
+- **§§ 16, 16a, 17 und 50 BSIG:** Anordnungsbefugnisse des BSI (§§ 16 bis 17) und Zugang zu Domain-Registrierungsdaten (§ 50) neu gefasst oder geaendert.
+- **Bussgeld:** Das Gesetz ergaenzt Tatbestaende zu §§ 16, 16a, 17 und § 31 Abs. 2 und 3, richtet den Aenderungsbefehl aber an "§ 68" BSIG. So heissen die Bussgeldvorschriften erst ab 11.12.2027; § 65 BSIG in der Fassung auf gesetze-im-internet.de (Abruf 2026-12-26) enthaelt die neuen Tatbestaende nicht. `<<VERIFIKATION AUSSTEHEND>>`: Pruefauftrag, ab wann die neuen Tatbestaende anwendbar sind.
 
 ## Schluesselparagraphen / Kernaussagen
 
@@ -97,6 +104,13 @@ Pflichten der Geschaeftsleitungen (Geschaeftsfuehrer, Vorstand) nach § 38 BSIG:
 
 Betroffene Einrichtungen muessen sich **beim BSI registrieren** (3-Monats-Frist nach Feststellung der Betroffenheit). Eine Registrierungspflicht "beim Markteintritt" besteht nicht; auch fuer digitale Infrastruktur-Anbieter gilt eine Frist von drei Monaten.
 
+BSI-Praxis (Stand 2026-12-25, bsi.bund.de):
+- **Zweistufiges Verfahren**: zuerst "Mein Unternehmenskonto" (MUK) mit ELSTER-Organisationszertifikat, dann Registrierung im BSI-Portal (portal.bsi.bund.de). Einzelheiten legt das BSI durch Mitteilung auf seiner Internetseite fest (§ 33 Abs. 6 BSIG).
+- Fuer Einrichtungen, die schon bei Inkrafttreten erfasst waren, weist das BSI darauf hin, dass die gesetzliche Frist abgelaufen ist und die Registrierung **umgehend nachzuholen** ist.
+- Aenderungen der Angaben: unverzueglich, spaetestens binnen **zwei Wochen** ab Kenntnis (§ 33 Abs. 5 BSIG).
+- Bei unterbliebener Registrierung kann das BSI die Einrichtung selbst registrieren (§ 33 Abs. 3) und Unterlagen sowie Auskunft verlangen (§ 33 Abs. 4 BSIG).
+- Bis 30.09.2026 waren 20.141 Einrichtungen registriert (13.252 wichtige, 6.837 besonders wichtige), bei nach BSI-Angabe ca. 29.500 erfassten Einrichtungen.
+
 ## Typische Fallstricke in Codebases
 
 - **Supply-Chain-Security ignoriert**: Dependencies ohne CVE-Monitoring, keine SBOM (Software Bill of Materials)
@@ -138,9 +152,16 @@ Indirekt relevant aus NIS-1-Ära / IT-Sicherheitsgesetz:
 - **VG Koeln, Urt. v. 11.10.2019 — 1 L 861/19** (zu KRITIS-Einstufungsbescheiden)
 - **BGH, Urt. v. 16.03.2021 — VI ZR 260/20** (Haftungsmassstab bei Datenpannen, DSGVO-nahe Anwendung)
 
-**Stand 2026-10-24**: Das NIS2UmsuCG ist am 05.12.2025 verkuendet (BGBl. 2025 I Nr. 301) und seit 06.12.2025 in Kraft (keine Uebergangsfrist). Die Registrierung beim BSI ist nach § 33 Abs. 1 BSIG spaetestens **drei Monate** nach erstmaliger Einstufung als (besonders) wichtige Einrichtung vorzunehmen; fuer bei Inkrafttreten bereits erfasste Einrichtungen lief diese Frist also bis Anfang Maerz 2026. Eine fehlende oder verspaetete Registrierung ist nach § 65 Abs. 2 Nr. 6 i.V.m. Abs. 5 Nr. 5 BSIG mit Geldbusse bis 500.000 EUR bewehrt; Verstoesse gegen Risikomanagement- und Meldepflichten bis 10 Mio. EUR (besonders wichtige Einrichtungen) bzw. 7 Mio. EUR (wichtige Einrichtungen), bei Gesamtumsatz ueber 500 Mio. EUR bis 2 % bzw. 1,4 % des weltweiten Umsatzes (§ 65 Abs. 5 bis 7 BSIG). `<<VERIFIKATION AUSSTEHEND>>` — konkrete BSI-Bussgeldbescheide unter § 65 BSIG waren bis 2026-10-24 nicht oeffentlich dokumentiert; naechste Pruefung: 2027-01.
+**Stand 2026-10-24 (Registrierungspraxis 2026-12-25, siehe oben)**: Das NIS2UmsuCG ist am 05.12.2025 verkuendet (BGBl. 2025 I Nr. 301) und seit 06.12.2025 in Kraft (keine Uebergangsfrist). Die Registrierung beim BSI ist nach § 33 Abs. 1 BSIG spaetestens **drei Monate** nach erstmaliger Einstufung als (besonders) wichtige Einrichtung vorzunehmen; fuer bei Inkrafttreten bereits erfasste Einrichtungen lief diese Frist also bis Anfang Maerz 2026. Eine fehlende oder verspaetete Registrierung ist nach § 65 Abs. 2 Nr. 6 i.V.m. Abs. 5 Nr. 5 BSIG mit Geldbusse bis 500.000 EUR bewehrt; Verstoesse gegen Risikomanagement- und Meldepflichten bis 10 Mio. EUR (besonders wichtige Einrichtungen) bzw. 7 Mio. EUR (wichtige Einrichtungen), bei Gesamtumsatz ueber 500 Mio. EUR bis 2 % bzw. 1,4 % des weltweiten Umsatzes (§ 65 Abs. 5 bis 7 BSIG). `<<VERIFIKATION AUSSTEHEND>>` — konkrete BSI-Bussgeldbescheide unter § 65 BSIG waren bis 2026-10-24 nicht oeffentlich dokumentiert; naechste Pruefung: 2027-01.
 
 ## Siehe auch
 
 - [[dsa]] — ueberschneidende Kontaktstelle (Art. 11/12 DSA); Security-Anforderungen an Hosting
 - [[ai-act]] — Cybersicherheitsaspekte bei Hochrisiko-KI (Art. 15)
+- [[cra]]
+- [[produkthaftung]]
+
+## Aenderungsvermerk
+
+- **2026-12-26**: Fassungsangabe auf BGBl. 2026 I Nr. 364 berichtigt. Aenderungsgesetz (Art. 2) im BGBl. gelesen; §§ 28, 31, 32, 33, 38, 39, 61 und 65 BSIG, soweit hier zitiert, mit der Fassung auf gesetze-im-internet.de abgeglichen. Zwei Pruefauftraege gesetzt (Anforderungen nach § 31 Abs. 6, Geltung der neuen Bussgeldtatbestaende).
+- **2026-12-25**: BSI-Registrierungspraxis ergaenzt (bsi.bund.de: NIS-2-regulierte Unternehmen, NIS-2-Pflichten, NIS-2 in Zahlen; § 33 BSIG im Volltext geprueft). Bussgeldpraxis nicht neu geprueft, Marker bleibt.

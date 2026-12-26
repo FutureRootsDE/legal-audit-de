@@ -1,17 +1,18 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
+quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 gilt-fuer: generische Pre-Launch-Pruefung (jedes Web-Projekt in DE/EU)
 verifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) erstellt. Es ist
 > **keine Rechtsberatung** im Sinne des § 2 RDG. Diese Generalist-Checkliste
 > ersetzt nicht die Pruefung durch einen Fachanwalt vor Launch.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Generische Pre-Launch-Checkliste
 
@@ -79,7 +80,7 @@ Pflichtenkatalog.
 - [ ] **AGB** (falls Leistungsabgabe) mit Einbeziehungs-Mechanismus, AGB-Kontrolle §§ 305-309 BGB — [[themen/agb-muster]]
 - [ ] **Widerrufsbelehrung** bei B2C nach § 355 BGB + Art. 246a EGBGB — [[themen/widerrufsbelehrung]]
 - [ ] **Button-Loesung** (§ 312j Abs. 3 BGB) bei entgeltlichen Services: Pflichtwortlaut nach § 312j Abs. 3 Satz 2 BGB; bei Verstoss ist der Vertrag endgueltig unwirksam (§ 312j Abs. 4 BGB; BGH, Urt. v. 09.10.2025, I ZR 159/24) — [[themen/button-loesung]]
-- [ ] **Kuendigungsbutton § 312k BGB** bei entgeltlichen Dauerschuldverhaeltnissen mit Verbrauchern: Schaltflaeche "Vertraege hier kuendigen" + Bestaetigungsseite mit "jetzt kuendigen", staendig verfuegbar; Folge bei Verstoss: fristlose Kuendigung jederzeit (§ 312k Abs. 6 BGB) — Severity CRIT
+- [ ] **Kuendigungsbutton § 312k BGB** bei entgeltlichen Dauerschuldverhaeltnissen mit Verbrauchern: Schaltflaeche "Vertraege hier kuendigen" + Bestaetigungsseite mit "jetzt kuendigen", staendig verfuegbar; Folge bei Verstoss: fristlose Kuendigung jederzeit (§ 312k Abs. 6 BGB). Die Pflicht entsteht grundsaetzlich erst mit Abschluss eines solchen Vertrags (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 3); auf der Website muessen beide Schaltflaechen und die Bestaetigungsseite nach der Gesetzesbegruendung jederzeit ohne vorherige Anmeldung erreichbar sein (BT-Drs. 19/30840, S. 18, zu § 312k Abs. 2 Satz 4 BGB); zur App siehe [[themen/button-loesung]]. Severity CRIT (eigene Einstufung), wenn sie für Verbraucher mit bestehendem Vertrag fehlt oder für sie auf der Website erst nach einem Login erreichbar ist; sonst Einzelfall
 - [ ] **Elektronische Widerrufsfunktion / "Widerrufsbutton" nach § 356a BGB** (gesetze-im-internet.de/bgb/__356a.html) bei **allen** Fernabsatzvertraegen, die ueber eine Online-Benutzeroberflaeche geschlossen werden (nicht nur Finanzdienstleistungen): Schaltflaeche "Vertrag widerrufen" (oder eine andere gleichbedeutende eindeutige Formulierung), waehrend der gesamten Widerrufsfrist erreichbar, mit Bestaetigungsschaltflaeche "Widerruf bestaetigen" (oder eine andere gleichbedeutende eindeutige Formulierung) und Eingangsbestaetigung auf dauerhaftem Datentraeger inkl. Datum und Uhrzeit (§ 356a Abs. 1 bis 4 BGB); anzuwenden seit **19.06.2026** (Umsetzung der RL (EU) 2023/2673, CELEX:32023L2673 — Umsetzung bis 19.12.2025, Anwendung ab 19.06.2026) — Severity CRIT
 - [ ] **Harmonisierte Mitteilung zum gesetzlichen Gewaehrleistungsrecht** bei Fernabsatz-Warenkauf mit Verbrauchern (Art. 246a § 1 Abs. 1 Satz 1 Nr. 11 EGBGB i. V. m. Anhang I DVO (EU) 2025/1960); bei Haltbarkeitsgarantie ggf. Nr. 11a
 - [ ] **Preisangaben** transparent (PAngV; § 11 PAngV: 30-Tage-Tiefstpreis bei Preisermaessigungen fuer **Waren** (gilt nicht fuer Dienstleistungen); EuGH, Urt. v. 26.09.2024, C-330/23 (Aldi Sued); BGH, Urt. v. 09.10.2025, I ZR 183/24 (Jacobs Kroenung)) — [[themen/preisangaben]]
@@ -120,12 +121,12 @@ Je nach Branche weitere Pflichten:
 
 ## 8. KI / AI Act (Verordnung (EU) 2024/1689)
 
-Anwendbarkeit (Stand 2026-11-14, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote ab 02.12.2026); **KI-Kompetenz** (Art. 4) seit **02.02.2025**, seit 27.07.2026 Verhaltenspflicht; GPAI-Pflichten seit **02.08.2025**; **Art. 50 Transparenz seit 02.08.2026 anwendbar** (Altbestand-Markierung bis 02.12.2026, Art. 111 Abs. 4); Hochrisiko Anhang III **verschoben auf 02.12.2027**, Anhang I **verschoben auf 02.08.2028**.
+Anwendbarkeit (Stand 2026-12-25, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote seit 02.12.2026); **KI-Kompetenz** (Art. 4) seit **02.02.2025**, seit 27.07.2026 Verhaltenspflicht; GPAI-Pflichten seit **02.08.2025**; **Art. 50 Transparenz seit 02.08.2026 anwendbar** (auch fuer Altbestand: Uebergangsfrist fuer die Markierung nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen); Hochrisiko Anhang III **verschoben auf 02.12.2027**, Anhang I **verschoben auf 02.08.2028**.
 
-- [ ] **Verbotene Praktiken** (Art. 5) ausgeschlossen (inkl. NCII/CSAM-Generatoren ab 02.12.2026)
+- [ ] **Verbotene Praktiken** (Art. 5) ausgeschlossen (inkl. NCII/CSAM-Generatoren, seit 02.12.2026)
 - [ ] **KI-Kompetenz** Art. 4 KI-VO n. F. (seit 27.07.2026 i. d. F. VO (EU) 2026/1744): Anbieter und Betreiber ergreifen **Massnahmen zur Unterstuetzung** der KI-Kompetenz; **keine Pflicht**, ein bestimmtes Kompetenzniveau zu **garantieren** (Art. 4 Abs. 1 Satz 2 n. F.) — Foerdermassnahmen und Schulungsnachweise dennoch dokumentieren
 - [ ] KI-Komponenten klassifiziert (Verboten / Hoch / Begrenzt / Minimal)
-- [ ] Transparenzpflichten erfuellt (Art. 50 AI Act), getrennt nach Rolle: maschinenlesbare Markierung nach Art. 50 Abs. 2 seit 02.08.2026 (Altbestand bis 02.12.2026) ist Pflicht des Anbieters; Betreiber treffen die Pflichten nach Art. 50 Abs. 4 (Deepfakes; Texte zu Angelegenheiten von oeffentlichem Interesse ohne menschliche Ueberpruefung und redaktionelle Verantwortung)
+- [ ] Transparenzpflichten erfuellt (Art. 50 AI Act), getrennt nach Rolle: maschinenlesbare Markierung nach Art. 50 Abs. 2 seit 02.08.2026 (Altbestand seit Fristablauf am 02.12.2026) ist Pflicht des Anbieters; Betreiber treffen die Pflichten nach Art. 50 Abs. 4 (Deepfakes; Texte zu Angelegenheiten von oeffentlichem Interesse ohne menschliche Ueberpruefung und redaktionelle Verantwortung)
 - [ ] High-Risk: Konformitaetsbewertung eingeleitet
 - [ ] GPAI-Provider-Compliance bei verwendeten Modellen
 - [ ] [[gesetze/ai-act]], [[themen/ki-transparenz]], [[themen/ki-content]]
@@ -227,6 +228,8 @@ das Abmahn-Risiko auf ein beherrschbares Niveau.
 - [[anwaelte-tools/fachanwaelte-it-recht]]
 - [[anwaelte-tools/datenschutzbeauftragte]]
 - [[anwaelte-tools/tools-generatoren]]
+- [[checklisten/audit-mobile-app]]
+- [[checklisten/audit-api]]
 
 ---
 
@@ -244,3 +247,8 @@ das Abmahn-Risiko auf ein beherrschbares Niveau.
 
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): Kleinstunternehmen-Definition (§ 2 Nr. 17 BFSG) und BFSGV § 3 berichtigt; DSB-Pflicht nach § 38 Abs. 1 BDSG und Art. 37 Abs. 1 lit. b, c DSGVO; I ZR 159/24 nur fuer die endgueltige Unwirksamkeit nach § 312j Abs. 4 BGB; 30-Tage-Tiefstpreis mit EuGH C-330/23 und BGH I ZR 183/24 statt I ZR 183/22; VSBG-Ausnahme § 36 Abs. 3; Influencer-Kennzeichnung nur bei Gegenleistung bzw. eigenem kommerziellen Zweck; EmpCo-Umsetzung durch G v. 12.02.2026 (BGBl. 2026 I Nr. 43), § 15b UWG nur Uebergangsvorschrift (berichtigt den EmpCo-Vermerk oben); Art. 50 KI-VO nach Anbieter und Betreiber getrennt; Aufbewahrungsfristen 8/10/6 Jahre; Crossposting-Hinweis nur bei personenaehnlichen Konten. Die Bestandspruefung oben ("alle bestaetigt", "konsistent zu KB") traf insoweit nicht zu.
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Projekt-Klassifikation um DSA, Data Act und NIS2 ergaenzt; Anschrift der Niederlassung (§ 5 Abs. 1 Nr. 1 DDG); TOM-Dokument mit Art. 32, Art. 30 Abs. 1 Satz 2 lit. g, Art. 5 Abs. 2; Ablehnoption einheitlich nach DSK, OH Digitale Dienste, Rn. 124, 125, 135; Widerrufsfunktion § 356a BGB auf CRIT; neuer Punkt harmonisierte Gewaehrleistungsmitteilung (DVO (EU) 2025/1960); 30-Tage-Tiefstpreis nur fuer Waren; NIS2/BSIG nach § 28 BSIG statt nur KRITIS; Kuendigungsbutton und Widerrufsfunktion im Go-Live-Block; Anwaltsbudget gestrichen.
+
+## Aenderungsvermerk (2026-12-25)
+
+- Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).
+- 2026-12-26: § 312k BGB: Entstehung der Pflicht grundsaetzlich erst nach Vertragsschluss (BGH I ZR 243/25, Leitsatz 3, Volltext gelesen); Severity entsprechend differenziert; Erreichbarkeit auf der Website ohne Anmeldung nach BT-Drs. 19/30840, S. 18, richtiggestellt.

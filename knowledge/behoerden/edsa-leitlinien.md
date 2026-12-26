@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://www.edpb.europa.eu/
 quellen-sekundaer:
   - https://www.edpb.europa.eu/documents_en
@@ -16,7 +16,7 @@ geltungsbereich: [EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # EDSA / EDPB — Europäischer Datenschutzausschuss
 
@@ -103,7 +103,7 @@ Der Europäische Datenschutzausschuss (EDSA, englisch: European Data Protection 
 - **Guidelines 02/2025 on Blockchain Technologies** (final 07.07.2026)
 - **Guidelines 3/2025 on DSA-GDPR Interplay** (final 17.09.2026)
 - **Leitlinien 1/2024 zu Art. 6 Abs. 1 lit. f DSGVO** (Fassung vom 10.11.2026)
-- **Leitlinien 01/2022 zum Auskunftsrecht** (final 17.04.2023, Version 2.1)
+- **Leitlinien 01/2022 zum Auskunftsrecht** (angenommen am 28.03.2023, Version 2.1 vom 30.05.2024)
 - **Leitlinien 8/2020 zum Targeting von Social-Media-Nutzern** (final 13.04.2021)
 
 **Konsultation abgeschlossen, Endfassung noch nicht angenommen:**

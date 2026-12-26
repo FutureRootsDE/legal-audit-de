@@ -1,18 +1,18 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
+quelle-primaer: https://www.gesetze-im-internet.de/ttdsg/__25.html
 gilt-fuer: statische Marketing-Sites (Astro, Next.js-SSG, HTML, WordPress, Jekyll, Hugo)
 verifiziert-am: 2026-11-14
-teilverifiziert-am: 2026-11-15
+teilverifiziert-am: 2026-12-26
 geltungsbereich: [DE, EU]
 ---
-
 > **Haftungsausschluss — Keine Rechtsberatung**
 >
 > Dieses Dokument wurde von einer KI (Claude, Anthropic) erstellt. Es ist
 > **keine Rechtsberatung** im Sinne des § 2 RDG. Vor Live-Gang Pruefung durch
 > einen Fachanwalt fuer IT-Recht bzw. einen Datenschutzbeauftragten.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Audit-Checkliste: Landingpage / Marketing-Website
 
@@ -68,13 +68,13 @@ Landingpages sind hier typisch schlampig — teuerster Abmahn-Vektor.
 - [ ] **Datenschutzerklaerung** nach Art. 13 DSGVO: jede Drittanbieter-Kategorie genannt, Rechtsgrundlagen, Speicherdauer, Betroffenenrechte, Beschwerderecht an Aufsichtsbehoerde
 - [ ] **Werbekennzeichnung** § 5a Abs. 4 UWG bei kommerziellen Inhalten ohne klare Werbe-Indizes
 - [ ] **Barrierefreiheitserklaerung** falls B2C-Online-Dienstleistung im Anwendungsbereich des BFSG (seit 28.06.2025 anwendbar)
-- [ ] **Kuendigungsbutton § 312k BGB** falls die Landingpage den Abschluss eines entgeltlichen Dauerschuldverhaeltnisses mit Verbrauchern ermoeglicht (Abo, Mitgliedschaft, SaaS-Plan): Schaltflaeche "Vertraege hier kuendigen" + Bestaetigungsseite mit "jetzt kuendigen", staendig verfuegbar; Folge bei Verstoss: jederzeitige fristlose Kuendigung (§ 312k Abs. 6 BGB) — Severity CRIT
+- [ ] **Kuendigungsbutton § 312k BGB** falls die Landingpage den Abschluss eines entgeltlichen Dauerschuldverhaeltnisses mit Verbrauchern ermoeglicht (Abo, Mitgliedschaft, SaaS-Plan): Schaltflaeche "Vertraege hier kuendigen" + Bestaetigungsseite mit "jetzt kuendigen", staendig verfuegbar; Folge bei Verstoss: jederzeitige fristlose Kuendigung (§ 312k Abs. 6 BGB). Die Pflicht entsteht grundsaetzlich erst mit Abschluss eines solchen Vertrags (BGH, Urt. v. 21.10.2026, I ZR 243/25, Leitsatz 3); auf der Website muessen beide Schaltflaechen und die Bestaetigungsseite nach der Gesetzesbegruendung jederzeit ohne vorherige Anmeldung erreichbar sein (BT-Drs. 19/30840, S. 18, zu § 312k Abs. 2 Satz 4 BGB); zur App siehe [[themen/button-loesung]]. Severity CRIT (eigene Einstufung), wenn sie für Verbraucher mit bestehendem Vertrag fehlt oder für sie auf der Website erst nach einem Login erreichbar ist; sonst Einzelfall
 - [ ] **Elektronische Widerrufsfunktion nach § 356a BGB** falls die Landingpage einen Verbraucher-Fernabsatzvertrag ueber eine Online-Benutzeroberflaeche ermoeglicht (nicht nur Finanzdienstleistungen): Pflichtschaltflaeche "Vertrag widerrufen" (oder eine andere gleichbedeutende eindeutige Formulierung) + Bestaetigungsschaltflaeche "Widerruf bestaetigen" (oder eine andere gleichbedeutende eindeutige Formulierung) + Eingangsbestaetigung auf dauerhaftem Datentraeger mit Datum und Uhrzeit (§ 356a Abs. 1-4 BGB; gesetze-im-internet.de/bgb/__356a.html); anzuwenden seit **19.06.2026** (Umsetzung RL (EU) 2023/2673, CELEX:32023L2673) — Severity CRIT
 - [ ] Kein AGB-Pflicht bei reiner Marketing-Landingpage ohne Kaufoption
 
 ## Pass 5: KI-Spezifisch (AI Act-Stufung)
 
-Anwendbarkeit (Stand 2026-11-14, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote ab 02.12.2026), KI-Kompetenz (Art. 4) seit **02.02.2025** (seit 27.07.2026 Verhaltenspflicht), GPAI-Pflichten seit **02.08.2025**, **Art. 50 Transparenz seit 02.08.2026 anwendbar** (Altbestand-Markierung bis 02.12.2026, Art. 111 Abs. 4).
+Anwendbarkeit (Stand 2026-12-25, inkl. VO (EU) 2026/1744 Digital Omnibus on AI): Verbotene Praktiken (Art. 5) seit **02.02.2025** (neue NCII/CSAM-Verbote seit 02.12.2026), KI-Kompetenz (Art. 4) seit **02.02.2025** (seit 27.07.2026 Verhaltenspflicht), GPAI-Pflichten seit **02.08.2025**, **Art. 50 Transparenz seit 02.08.2026 anwendbar** (auch fuer Altbestand: Uebergangsfrist fuer die Markierung nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen).
 
 - [ ] **KI-Kompetenz** Art. 4 KI-VO n. F. (seit 27.07.2026 i. d. F. VO (EU) 2026/1744): "Massnahmen ergreifen" zur Unterstuetzung der KI-Kompetenz; **keine Pflicht** zur **Garantie** eines bestimmten Niveaus (Art. 4 Abs. 1 Satz 2 n. F.) — Nachweis geeigneter Foerdermassnahmen fuer Mitarbeiter mit KI-Beruehrung dennoch dokumentieren
 - [ ] KI-Chatbot eingebunden? → Art. 50 Abs. 1 AI Act Transparenzpflicht gilt seit 02.08.2026 ("Sie interagieren mit einer KI")
@@ -241,3 +241,8 @@ Landingpages blenden gern "Wie in der Presse" ein — § 51 UrhG + Markenrecht k
 
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): Double-Opt-In mit BGH I ZR 164/09 statt I ZR 218/07, I ZR 25/19 dort gestrichen; Impressum-Kontaktangaben nach § 5 Abs. 1 Nr. 2 DDG; KI-Content: Betreiber nur Art. 50 Abs. 4, Abs. 2 trifft den Anbieter; BFSG-Schwelle und BFSGV § 3 berichtigt; Cookie-Einwilligung II ist I ZR 7/16; Newsletter-Finding auf nachweisbare Einwilligung umgestellt; I ZR 163/19 gestrichen und mit Marker versehen.
 - 2026-11-15: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Landingpage-Begriff an § 5 DDG, § 18 Abs. 1 MStV angelehnt; Cookie-Banner-Ablehnoption einheitlich nach DSK, OH Digitale Dienste, Rn. 124, 125, 135 (Pruefpunkte zusammengefasst, Finding angepasst); Einwilligungsnachweis neutral nach Art. 7 Abs. 1 DSGVO; GTM, Google Ads Conversion, Fashion ID, Impressum-Datum, Team-Fotos, Pressezitate (§ 63 UrhG), Siegel und Aufbewahrungsangaben berichtigt; Widerrufsfunktion § 356a BGB auf CRIT; fluechtige Anbieterangaben (GA4, hCaptcha, Stock-Lizenzen) durch Pruefhinweise ersetzt.
+
+## Aenderungsvermerk (2026-12-25)
+
+- Rechtsstand-Delta: KI-VO-Zeile auf Stand 2026-12-25 (Verbote NCII/CSAM seit 02.12.2026 anwendbar, Art. 113 Abs. 3 Buchst. a; Uebergangsfrist nach Art. 111 Abs. 4 am 02.12.2026 abgelaufen), Beleg Cellar CELEX:32026R1744. `quelle-primaer` ergaenzt (Leitnorm der Checkliste; Einzelbelege stehen am Pruefpunkt).
+- 2026-12-26: § 312k BGB: Entstehung der Pflicht grundsaetzlich erst nach Vertragsschluss (BGH I ZR 243/25, Leitsatz 3, Volltext gelesen); Severity entsprechend differenziert; Erreichbarkeit auf der Website ohne Anmeldung nach BT-Drs. 19/30840, S. 18, richtiggestellt.

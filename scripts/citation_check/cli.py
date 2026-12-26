@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 from datetime import date
 from pathlib import Path
 from typing import Callable
+
+from legal_paths import plugin_root  # scripts/ is on sys.path, see verify-citations.py
 
 from .api import ApiClient, FetchFn
 from .cache import default_cache_dir_vetted, prepare_cache_dir
@@ -17,20 +18,24 @@ from .ecli_writer import EcliOutcome, apply_updates, plan_ecli_updates
 from .eu_client import EU_RATE, EU_TIMEOUT, EuClient
 from .extract import scan_kb
 from .fsutil import is_under
-from .models import DEFAULT_CACHE_TTL_DAYS
+from .models import DEFAULT_CACHE_TTL_DAYS, EXIT_UNCHECKED
 from .bgbl import DEFAULT_MAX_BGBL
 from .norm_client import NORM_RATE
 from .norm_run import run_norm_mode
 from .report import json_payload, render_ecli, render_report
 
-ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2])
+
+ROOT = plugin_root().resolve()
 MAX_RATE_PER_SECOND = 10.0
 EXIT_USAGE = 2
 EXIT_WRITE_FAILED = 3
 DEFAULT_TIMEOUT = 15.0
 TIMEOUT_HELP = (f"Gesamtzeit je Anfrage in Sekunden (inkl. Lesen der Antwort; Standard {DEFAULT_TIMEOUT:g}, mit "
                 "--check-norms 60 fuer gesetze-im-internet.de und 30 fuer recht.bund.de)")
-STRICT_HELP = "Exit 1 bei DATE_MISMATCH; mit --check-norms Exit 1 bei NORM_MISSING, ABSATZ_MISSING oder BGBL_MISSING"
+STRICT_HELP = ("Exit 1 bei DATE_MISMATCH; mit --check-norms Exit 1 bei NORM_MISSING, ABSATZ_MISSING oder BGBL_MISSING. "
+               f"Exit {EXIT_UNCHECKED}, wenn sonst kein Fehler vorliegt, aber Zitate nicht pruefbar waren (ERROR oder "
+               "UNCHECKED, z.B. Quelle nicht erreichbar oder --offline ohne Cache); BGBl.-Fundstellen zaehlen "
+               "dafuer nur mit --max-bgbl > 0")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -167,7 +172,12 @@ def _emit(args: argparse.Namespace, out, results, summary, warnings, ecli: EcliO
 def _exit_code(args: argparse.Namespace, summary: dict, ecli: EcliOutcome | None) -> int:
     if ecli is not None and ecli.failed:
         return EXIT_WRITE_FAILED
-    return 1 if args.strict and summary["counts"]["DATE_MISMATCH"] else 0
+    if not args.strict:
+        return 0
+    counts = summary["counts"]
+    if counts["DATE_MISMATCH"]:
+        return 1
+    return EXIT_UNCHECKED if counts["ERROR"] or counts["UNCHECKED"] else 0
 
 
 def main(argv: list[str] | None = None, fetch: FetchFn | None = None,

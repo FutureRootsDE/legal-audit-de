@@ -1,5 +1,6 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-26
+quelle-primaer: https://www.gesetze-im-internet.de/bdsg_2018/__38.html
 quellen-sekundaer:
   - https://www.bvdnet.de/
   - https://www.udis.de/
@@ -21,7 +22,7 @@ geltungsbereich: [DE]
 > illustrative Beispiele aus oeffentlich zugaenglichen Quellen. Das ist keine
 > Vermittlung. Pruefe Zertifikate und Qualifikation selbststaendig.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-26
 
 # Datenschutzbeauftragte (DSB) — Zertifikate und externe Anbieter
 
@@ -199,3 +200,4 @@ Die Kontaktdaten des DSB sind der zustaendigen Aufsichtsbehoerde mitzuteilen und
   - Frontmatter `aktualisiert` und `verifiziert-am` sowie Stand-Datum auf 2026-11-14 gesetzt.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 1): "in der Regel" bei § 38 Abs. 1 Satz 1 BDSG ergaenzt; Art. 37 Abs. 1 lit. a bis c praezisiert; Benennung und Mitteilung nach Art. 37 Abs. 7 DSGVO statt § 38 Abs. 1 Satz 2 BDSG, Veroeffentlichungspflicht ergaenzt, keine gesetzliche Frist; Weisungsfreiheit gilt fuer interne und externe DSB; GDDcert. EU nach GDD-Bezeichnung; activeMind-Sitz aus Impressum; ISiCO als Unternehmensverbund mit SRD, Hinweis auf alte URL entfernt; TUEV-Rheinland-URL aktualisiert.
 - **2026-11-15**: Korrekturen aus doppelter unabhaengiger Pruefung (Runde 2): Konzern-DSB mit Art. 37 Abs. 2 DSGVO und Erreichbarkeitsvoraussetzung praezisiert; Abberufungs- und Kuendigungsschutz (§ 38 Abs. 2 i. V. m. § 6 Abs. 4 BDSG) ergaenzt.
+- **2026-12-25**: `quelle-primaer` ergaenzt (Leitnorm, URL abgerufen); Inhalte nicht neu geprueft. Am 2026-12-26 `teilverifiziert-am` deshalb auf 2026-11-15 zurueckgesetzt.

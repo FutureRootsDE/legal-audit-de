@@ -1,5 +1,5 @@
 ---
-aktualisiert: 2026-11-15
+aktualisiert: 2026-12-25
 quelle-primaer: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679
 quellen-sekundaer:
   - https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/it-grundschutz_node.html
@@ -16,7 +16,7 @@ geltungsbereich: [DE, EU]
 > des § 2 RDG. Eine Pruefung durch einen zugelassenen Rechtsanwalt ist zwingend
 > erforderlich, bevor Inhalte produktiv eingesetzt werden.
 >
-> **Stand:** 2026-11-14
+> **Stand:** 2026-12-25
 
 # TOM — Technische und organisatorische Maßnahmen (Art. 32 DSGVO)
 
@@ -148,6 +148,8 @@ Genehmigte Verhaltensregeln (Art. 40) und Zertifizierungen (Art. 42) können als
 - [[themen/verarbeitungsverzeichnis]]
 - [[themen/avv-muster]]
 - [[urteile/bgh-vi-zr-10-24-kontrollverlust]]
+- [[gesetze/cra]]
+- [[checklisten/audit-api]]
 
 ## Aenderungsvermerk 2026-11-14
 

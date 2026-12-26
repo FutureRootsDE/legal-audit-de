@@ -6,6 +6,63 @@ Alle nennenswerten Aenderungen am Plugin **legal-audit-de** werden in diesem Dok
 
 ---
 
+## [1.6.0] (2026-12-26)
+
+Minor-Release: Hooks arbeiten im installierten Plugin zuverlässig, neun neue KB-Dateien, Release-Gate in der CI.
+
+### Behoben
+
+- **Hooks:** Knowledge Base und Trigger kommen immer aus dem Plugin-Ordner, nie aus dem Projekt des Nutzers. Bisher suchten die Hooks beides unter `CLAUDE_PROJECT_DIR` und fanden im installierten Plugin nichts. Pfade außerhalb der Knowledge Base werden abgewiesen, und keine Umgebungsvariable kann den Plugin-Ordner der Hooks umlenken (`LEGAL_AUDIT_PLUGIN_ROOT` gilt nur für die Skripte).
+- **Hook-Ausgabe:** `prompt_submit.py` gibt höchstens 9.000 Zeichen aus (Pfad, Prüfstand und Auszug für bis zu 4 Dateien, weitere Treffer als Pfadliste), `session_start.py` hält den INDEX unter 9.500 Zeichen. Claude Code lagert längere Ausgaben aus und zeigt nur eine Vorschau.
+- **`post_write.py`:** Warnungen erreichen Claude jetzt als JSON-Ausgabe; `knowledge/`, `templates/` und `audits/` werden nur in legal-audit-de-Arbeitsumgebungen geprüft. Finding-IDs werden als ganze Tokens verglichen, `F-100` und `F-1000` gelten nicht mehr als doppelt.
+- **Befehle, Agents und Skills:** Skripte und Vorlagen werden über `${CLAUDE_PLUGIN_ROOT}` adressiert. Agents nutzen den Modell-Alias `opus` statt fester Modell-IDs.
+- **`audit-compare.py`:** vergleicht nur Audits mit exakt demselben Projektnamen und nie mit der Kopie des laufenden Audits; `--exclude <archivordner>` benennt diese Kopie ausdrücklich. Finding-IDs mit mehr als drei Ziffern werden erkannt.
+- **`legal-status.py`:** veraltet ist eine Datei, deren `verifiziert-am` älter als 90 Tage ist, fehlt oder ungültig ist (dieselbe Grenze wie in `kb-freshness.py`); Teilverifikationen werden zusätzlich ausgewiesen.
+- **Zitatprüfung:** `§§`-Aufzählungen und BGH-Aktenzeichen ohne Senatszahl werden erkannt; leere API-Antworten und HTTP 404 gelten als Fehler. Mehrdeutige Zahlen in `§§`-Listen erhalten den neuen Status `NORM_AMBIGUOUS`: gemeldet, nicht nachgeschlagen, auch unter `--strict` kein Fehler. Ersetzte Aktenzeichen in Korrekturvermerken („statt …“) werden zuverlässiger erkannt.
+- **Anwalts-Briefing:** Roh-HTML aus den Audit-Dateien wird gefiltert, die HTML-Datei hat eine Content Security Policy. Links mit Leerzeichen im Pfad bleiben gültig.
+- **Pre-Commit-Hook für Zielprojekte:** Das Audit-Alter stammt aus dem Datum im Audit statt aus dem Änderungsdatum der Datei.
+- **Codex-Agents:** Der Modellhinweis (`model_note`) erscheint wieder.
+- **Ohne Home-Verzeichnis:** `session_start.py` liefert den INDEX auch dann, wenn sich kein Home-Verzeichnis ermitteln lässt; `legal-audit-pro-mode.py` meldet den Fehler verständlich statt mit einem Traceback.
+
+### Neu
+
+- **`scripts/legal_paths.py`:** gemeinsame Pfadlogik; das Audit-Archiv liegt außerhalb des Plugin-Cache (`LEGAL_AUDIT_HOME` als absoluter Pfad, vorhandener Ordner `audits/`, `CLAUDE_PLUGIN_DATA`, sonst `~/.legal-audit-de/audits`).
+- **`scripts/kb-freshness.py`** und Workflow `kb-freshness.yml`: meldet wöchentlich KB-Dateien, deren Verifikation fällig ist.
+- **Trigger:** 65 Muster, enger gefasst und gegen Fehlalarme getestet; jede KB-Datei ist erreichbar. Hooks sind auch im Clone-Modus registriert und 10 Sekunden lang je Sitzung und Prompt gegen doppelte Ausgaben geschützt; der Ordner für die Markerdateien wird nicht genutzt, wenn er eine Verknüpfung ist oder einem anderen Nutzer gehört. Erkannt werden auch „Kündigungsbutton“, „Kündigungsschaltfläche“, § 312a bis § 312m BGB, „Recht auf Auskunft“, „Haftung für Softwarefehler“ und „API rechtlich prüfen“; das englische Wort „legal“ allein lädt die Checklisten für Mobile App und API nicht mehr.
+- **Codebase-Typen:** Mobile App und API/Backend werden erkannt und mit eigener Checkliste geprüft.
+- **`/legal-update`** weist im installierten Plugin darauf hin, dass Änderungen im Plugin-Cache landen.
+- **CI:** Release-Gate (Tests, Sync-Checks, Tag gleich Version), Actions per Commit-SHA gepinnt, Tests auf Ubuntu und Windows, Job „Plugin im Fremdprojekt“, `.gitattributes` für einheitliche Zeilenenden. Eine unlesbare oder fehlende Knowledge Base lässt den Platzhalter-Scan scheitern.
+
+### Wissensdatenbank
+
+- **Neue Dateien:** `gesetze/cra.md` (VO (EU) 2024/2847), `gesetze/produkthaftung.md` (ProdHaftG 2026), `gesetze/p2b-vo.md` (VO (EU) 2019/1150), `themen/auskunftsanspruch.md`, `themen/automatisierte-entscheidung.md`, `themen/beschaeftigtendatenschutz.md`, `checklisten/audit-mobile-app.md`, `checklisten/audit-api.md` und die englische Kurzübersicht `en/SUMMARY.md`.
+- **Rechtsstand 2026-12-25 in 26 Bestandsdateien:** KI-VO-Fristen zum 02.12.2026 als eingetreten gefasst, BGH VI ZR 97/22, EuGH C-655/23 und C-703/25 P, Art. 30 Abs. 5 DSGVO als unterzeichnet und noch nicht im Amtsblatt veröffentlicht (Prüfstand 2026-12-26), tote Links behoben.
+- **Weitere Korrekturen:** § 37a BDSG und Wegfall von § 31 BDSG, Fassungsangabe zum BSIG (zuletzt geändert durch BGBl. 2026 I Nr. 364, in Kraft seit 03.12.2026; zwei offene Punkte dazu tragen Verifikationsmarker), Datum der EDSA-Leitlinien 01/2022, Querverweise auf die neuen Dateien.
+- **Kündigungsschaltfläche (§ 312k BGB), Korrektur eines Fehlers, der schon in v1.5.1 stand:** Nach BGH I ZR 243/25 (Leitsatz 3) entsteht die Pflicht grundsätzlich erst nach Vertragsschluss. Auf der Website muss die Schaltfläche nach der Gesetzesbegründung (BT-Drs. 19/30840, S. 18) ohne vorherige Anmeldung erreichbar sein. Berichtigt in `themen/button-loesung.md`, `gesetze/bgb-agb.md` und den Checklisten.
+- **Weitere Korrekturen aus unabhängiger Zweitprüfung:** CRA (Open-Source-Ausnahme nach Art. 32 Abs. 5, Berichtigungen der deutschen Fassung, Eigenmarken, Verbandsklagen), § 20 Abs. 3 ProdHaftG, BGH VI ZR 97/22, Reichweite des künftigen Art. 30 Abs. 5 DSGVO.
+- **Bestand:** 74 Dateien plus `INDEX.md`, 57 offene Verifikationsmarker in 38 Dateien.
+
+### Verhaltensänderungen
+
+- **`/legal-client-test`, Prüfkatalog 2026.12-1:** SHOP-05 (Kündigungsschaltfläche) ergibt höchstens einen Hinweis mit Prüffrage, weil die passive Prüfung nur öffentliche Seiten ohne Anmeldung sieht. Angefangene Läufe mit Katalog 2026.11-1 nimmt das Skript nicht mehr an; bitte neu starten.
+- `LEGAL_AUDIT_HOME` wirkt nur als absoluter Pfad; ein relativer wird mit Warnung ignoriert.
+- Der UserPromptSubmit-Hook zeigt Auszüge statt ganzer KB-Dateien. Den Volltext lädt Claude per Read oder `/legal-kb`.
+- Bilder erscheinen im Anwalts-Briefing als Text.
+- Neue Exit-Codes: `verify-citations.py --strict` endet mit 4, wenn Zitate nicht prüfbar waren; `find-placeholders.py` endet mit 1 bei unlesbaren Dateien und mit 2 bei fehlender oder leerer Knowledge Base.
+- Die Check-Namen in GitHub tragen bei Jobs mit Matrix den Zusatz des Betriebssystems, etwa `(ubuntu-latest)`. Regeln für geschützte Branches müssen angepasst werden.
+- Die Shell-Wrapper der Hooks (`.sh`) sind entfernt.
+
+### Bekannte Grenzen
+
+- In einer echten Sitzung getestet: Claude Code 2.1.358 unter Windows, Plugin per `--plugin-dir` in einem leeren Projekt geladen; SessionStart und UserPromptSubmit liefern Kontext.
+- Nicht getestet: die Installation über den Marketplace, echte Sitzungen unter macOS und Linux (die Hook-Tests liefen in einem Linux-Container), die Workflows `release.yml` und `kb-freshness.yml` (`validate.yml` lief im Pull Request auf Ubuntu und Windows grün) und die Zitatprüfung gegen die echten Rechtsprechungs-APIs.
+- `/legal-update` schreibt im installierten Plugin in den Plugin-Cache; diese Änderungen gehen beim Update verloren. KB-Pflege gehört in einen Klon des Repos.
+- Der Status `NORM_AMBIGUOUS` erfasst auch Listen, in denen eine Zahl bis 99 in keiner Lesart eine gültige Norm ergibt (Beispiel: `§§ 8 Abs. 1, 95 UWG`). Solche Fälle werden gemeldet, aber nicht als Fehler gewertet; v1.5.1 prüfte diese Stellen ebenfalls nicht. Geplant ist, beide Lesarten nachzuschlagen.
+- Der Pro-Mode nutzt dasselbe Modell wie der Default und ändert dessen Kontextfenster nicht.
+- Drei KB-Dateien gelten als veraltet: `themen/tool-katalog.md` sowie `themen/beschaeftigtendatenschutz.md` und `checklisten/audit-mobile-app.md`, die nur teilverifiziert sind. 70 Dateien sind aktuell, 48 tragen eine Teilverifikation, 57 Verifikationsmarker in 38 Dateien sind offen.
+
+---
+
 ## [1.5.1] (2026-12-23)
 
 Patch-Release: Frontmatter der Agents und Befehle, Textkorrekturen.

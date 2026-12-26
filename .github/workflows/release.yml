@@ -6,66 +6,90 @@ on:
       - "v*.*.*"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
     name: Pre-Release Validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
-      - name: Sync-Check
+      - name: Tag matches plugin and marketplace version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import json, os, re, sys
+
+          tag = os.environ["TAG"]
+          if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+              sys.exit(f"FAIL: tag {tag!r} is not of the form vX.Y.Z")
+          with open(".claude-plugin/plugin.json", encoding="utf-8") as fh:
+              plugin = json.load(fh)
+          with open(".claude-plugin/marketplace.json", encoding="utf-8") as fh:
+              market = json.load(fh)
+          versions = {"plugin.json": plugin["version"], "marketplace.json metadata": market["metadata"]["version"]}
+          versions.update({f"marketplace.json plugin {p['name']}": p["version"] for p in market["plugins"]})
+          wrong = {name: version for name, version in versions.items() if version != tag[1:]}
+          if wrong:
+              sys.exit(f"FAIL: tag {tag} does not match {wrong}")
+          print(f"OK: {tag} matches {len(versions)} version fields")
+          PY
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+      - name: Platform adapter sync check
         run: python scripts/sync-platforms.py --check
+      - name: Pro variants sync check
+        run: python scripts/sync-pro-variants.py --check
 
   bundle-and-release:
     name: Build Bundles and Create Release
     needs: validate
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      # The tag name only ever reaches shell code as an environment variable, never via template expansion.
+      TAG: ${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
-
-      - name: Determine version
-        id: version
-        run: echo "version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
 
       - name: Build platform bundles
         run: |
           mkdir -p dist
           # Claude Code bundle
-          zip -r dist/legal-audit-de-claude-${{ steps.version.outputs.version }}.zip \
+          zip -r "dist/legal-audit-de-claude-${TAG}.zip" \
             .claude .claude-plugin knowledge templates scripts \
             CLAUDE.md AGENTS.md README.md README.en.md \
             CHANGELOG.md LICENSE
           # Codex bundle
-          zip -r dist/legal-audit-de-codex-${{ steps.version.outputs.version }}.zip \
+          zip -r "dist/legal-audit-de-codex-${TAG}.zip" \
             .codex knowledge templates scripts \
             AGENTS.md README.md README.en.md \
             CHANGELOG.md LICENSE
           # Copilot bundle
-          zip -r dist/legal-audit-de-copilot-${{ steps.version.outputs.version }}.zip \
+          zip -r "dist/legal-audit-de-copilot-${TAG}.zip" \
             .github knowledge templates scripts \
             AGENTS.md README.md README.en.md \
             CHANGELOG.md LICENSE
 
       - name: Extract changelog section
-        id: changelog
         run: |
-          VERSION="${{ steps.version.outputs.version }}"
           # Strip leading 'v' for changelog match
-          STRIP="${VERSION#v}"
+          STRIP="${TAG#v}"
           awk -v ver="$STRIP" '
             $0 ~ "^## \\[" ver "\\]" { found=1; print; next }
             found && /^## \[/ { exit }
             found { print }
           ' CHANGELOG.md > release-notes.md
           if [ ! -s release-notes.md ]; then
-            echo "WARN: no changelog section for $VERSION found, using full CHANGELOG.md head"
+            echo "WARN: no changelog section for $TAG found, using full CHANGELOG.md head"
             head -50 CHANGELOG.md > release-notes.md
           fi
 
@@ -73,7 +97,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ steps.version.outputs.version }}"
           ASSETS=(
             "dist/legal-audit-de-claude-${TAG}.zip"
             "dist/legal-audit-de-codex-${TAG}.zip"
