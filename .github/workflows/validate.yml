@@ -137,16 +137,20 @@ jobs:
                   sys.exit(f"FAIL: {name} produced no output in a foreign project")
               return json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
 
+          # SessionStart delivers the index itself. UserPromptSubmit delivers an excerpt plus the path of
+          # every matched KB file (not the full text), so the check looks for the slug of the matched file.
           checks = [
-              ("session_start.py", {"hook_event_name": "SessionStart"}, knowledge / "INDEX.md"),
+              ("session_start.py", {"hook_event_name": "SessionStart"}, [first_heading(knowledge / "INDEX.md")]),
               ("prompt_submit.py", {"hook_event_name": "UserPromptSubmit", "prompt": "Pruefe bitte den cookie banner"},
-               knowledge / "themen" / "cookie-consent.md"),
+               ["themen/cookie-consent.md"]),
           ]
           with tempfile.TemporaryDirectory() as project:
-              for name, payload, source in checks:
-                  if first_heading(source) not in run_hook(name, payload, project):
-                      sys.exit(f"FAIL: {name} does not deliver the content of {source.name}")
-                  print(f"OK: {name} delivers {source.name}")
+              for name, payload, expected in checks:
+                  context = run_hook(name, payload, project)
+                  missing = [item for item in expected if item not in context]
+                  if missing:
+                      sys.exit(f"FAIL: {name} does not deliver {missing}")
+                  print(f"OK: {name} delivers {expected}")
 
   disclaimer-check:
     name: Disclaimer-Validation (Knowledge Base + Templates)
